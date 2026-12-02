@@ -101,6 +101,24 @@ select.sel{padding:5px 8px;border:1px solid #cfd6dd;border-radius:6px;font:inher
 .dn-l{list-style:none;margin:0;padding:0;font-size:12.5px;flex:1}.dn-l li{display:flex;align-items:center;gap:6px;padding:2px 0}.dn-l .sw{width:11px;height:11px;border-radius:3px;flex:none}.dn-l .nm{flex:1}.dn-l .mny{color:#666;min-width:96px;text-align:right}
 .mtr-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:12px}.mtr-h{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}.mtr-b{position:relative;height:12px;background:#eef2f6;border-radius:4px}.mtr-b>div{height:12px;border-radius:4px}.mtr-b>i{position:absolute;top:-4px;height:20px;border-left:2px dashed #111}
 .hb{display:flex;flex-direction:column;gap:6px}.hb-r{display:grid;grid-template-columns:minmax(180px,1.3fr) 2fr minmax(150px,auto);gap:10px;align-items:center;font-size:13px}.hb-t{background:#eef2f6;border-radius:4px;height:16px}.hb-t>div{height:16px;border-radius:0 4px 4px 0;background:#9aa4b2}.hb-r.rec .hb-t>div{background:#257de0}.hb-r.rec .hb-n{font-weight:700}.hb-v{display:flex;gap:8px;justify-content:flex-end}
+.ngrp{align-self:center;font-size:10px;letter-spacing:.06em;color:#8a97a6;font-weight:700;padding:0 4px 0 12px;border-left:1px solid var(--line);white-space:nowrap}
+.stepbar{border:1px solid #c9d6e3;background:#f6f9fc;border-radius:10px;padding:10px 14px;margin-bottom:14px}.sb-h{display:flex;gap:10px;align-items:baseline;margin-bottom:6px}.sb-h b{font-size:17px;color:var(--pri)}.sb-g{font-size:11px;font-weight:700;letter-spacing:.05em;color:#fff;background:#0b3d91;border-radius:5px;padding:2px 8px}
+.sb-r{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 16px;font-size:13px;line-height:1.45}.sb-r span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.05em;color:#5a6b7d;text-transform:uppercase}
+.sb-more{margin-top:8px;font-size:13px}.sb-more summary{cursor:pointer;color:var(--pri);font-weight:600}.guide.in{margin:8px 0 0}
+.stepfoot{display:flex;justify-content:space-between;align-items:center;margin:18px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+.cflow .cf-p{height:6px;background:#e6ebf0;border-radius:4px;margin-bottom:10px}.cflow .cf-p>div{height:6px;background:#1a7f37;border-radius:4px}
+.cf-row{display:flex;align-items:stretch;gap:4px;overflow-x:auto;padding:4px 2px}.cf-a{align-self:center;color:#9aa4b2;font-size:18px}
+.cf-s{flex:1;min-width:150px;display:flex;gap:8px;border:2px solid #d5dde6;border-radius:10px;padding:8px 10px;background:#fff;cursor:pointer;font-size:12.5px;line-height:1.35}
+.cf-b{min-width:0;overflow-wrap:anywhere}.cf-n{flex:none;width:26px;height:26px;border-radius:50%;background:#d5dde6;color:#425466;display:flex;align-items:center;justify-content:center;font-weight:800}
+.cf-l{font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#7b8794}.cf-d{color:#4a5a6a;margin-top:2px}
+.cf-s.done{border-color:#9fd8ae;background:#f1faf3}.cf-s.done .cf-n{background:#1a7f37;color:#fff}.cf-s.done .cf-l{color:#1a7f37}
+.cf-s.cur{border:3px solid #0b5fff;background:#eaf2ff;box-shadow:0 0 0 4px rgba(11,95,255,.15);animation:cfpulse 1.6s ease-in-out infinite}.cf-s.cur .cf-n{background:#0b5fff;color:#fff}.cf-s.cur .cf-l{color:#0b5fff}
+.cf-s.warn{border:3px solid #d97706;background:#fff7ea;animation:cfpulse 1.6s ease-in-out infinite}.cf-s.warn .cf-n{background:#d97706;color:#fff}.cf-s.warn .cf-l{color:#b45309}
+.cf-s.pend{opacity:.7}
+@keyframes cfpulse{0%,100%{box-shadow:0 0 0 3px rgba(11,95,255,.12)}50%{box-shadow:0 0 0 8px rgba(11,95,255,.04)}}
+.cf-x{margin-top:10px;border-radius:8px;padding:8px 12px;font-size:13.5px;background:#eaf2ff;border:1px solid #b9d0ff}.cf-x.warn{background:#fff7ea;border-color:#f2c48a}.cf-x.done{background:#f1faf3;border-color:#9fd8ae}.cf-x .btn{padding:3px 12px;margin-left:6px}
+.cflow.compact .cf-s{min-width:120px;padding:6px 8px}.cflow.compact .cf-x{font-size:13px}
+.apibtn{font-size:16px !important;font-weight:800 !important;padding:12px 22px !important;background:#d97706 !important;color:#fff !important;border-radius:10px !important;box-shadow:0 0 0 4px rgba(217,119,6,.25);letter-spacing:.01em}.apibtn:hover{background:#b45309 !important}.apibtn:disabled{opacity:.75}
 .dropz{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:2px dashed #9aa4b2;border-radius:10px;padding:12px 14px;background:#f8fafc}.dropz.drag{background:#dbeafe;border-color:#257de0}.flowmap{margin:8px 0 12px;font-size:13px;line-height:2}.flowmap span{background:#eef2f6;border-radius:6px;padding:3px 8px;white-space:nowrap}
 .syn{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}@media(max-width:900px){.syn{grid-template-columns:1fr}}.syn-l{margin:0;padding:0;list-style:none;line-height:1.55}.syn-l li{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #eef2f6}.syn-w{margin-top:2px}.syn-a{margin-top:4px;background:#eef6ff;border-radius:6px;padding:4px 8px}.syn-a span{font-weight:700;color:#0b3d91}
 @media(max-width:900px){.weights{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -182,7 +200,7 @@ a.btn.sec{background:#e8edf2;color:var(--pri)}
 <body>
 <header>
   <div>
-    <h1>Compulsa de Precios — Pedido, Scoring y Riesgo <span style="font-size:.6em;background:#0b3d91;color:#fff;border-radius:6px;padding:2px 8px;vertical-align:middle">VERSIÓN 3</span></h1>
+    <h1>Compulsa de Precios — Pedido, Scoring y Riesgo</h1>
     <div class="sub" id="hdrSub"></div>
   </div>
   <div class="hctl">
@@ -241,14 +259,14 @@ a.btn.sec{background:#e8edf2;color:var(--pri)}
   </div>
   <section class="card concard"><h2>Acciones a seguir</h2><ol class="steps" id="conAct"></ol></section>
   <section class="card concard"><h2>Qué pedirle a cada uno de los demás para igualar o mejorar</h2><div id="conOthers"></div></section>
-  <section class="card concard"><h2>Circuito de la compulsa: dónde estamos</h2><div id="conFlow"></div></section>
+  <section class="card concard"><h2>📍 Dónde está la compulsa</h2><div id="conFlow"></div></section>
   <p class="foot">Las demás pestañas tienen el detalle de cada cálculo. Esta pestaña se actualiza sola con cada cambio: pesos, estrellas, datos cargados, propuestas recibidas, tasa de la API, empresa y rubro.</p>
 </div>
 
 <!-- ===== PEDIDO DE PRECIOS (etapa 1 del Word) ===== -->
 <div class="tab" data-p="ped">
-  <div class="guide"><b>Qué se hace acá:</b> la etapa 1 del procedimiento. (A) subís el Excel de compulsa del mes; (B) se genera el código del pedido y la fecha de vencimiento en día hábil; (C/D) se comparan los productos de ECOCLEAN y CORPAL; se descarga el Excel del pedido para los proveedores; (E/F) se cargan emisor, email destino y participantes, se arma el mail de invitación y se registra cuándo llegó cada propuesta; (G) se suben juntos los Excel que devuelven los proveedores y se arma la compulsa con sus precios.</div>
-  <div class="flowmap"><b>Circuito completo:</b> <span>A · subir compulsa del mes (o la anterior)</span> → <span>B · código y vencimiento</span> → <span>Descargar Excel del pedido</span> → <span>E/F · invitar y enviar</span> → <span>proveedores devuelven el mismo Excel completado</span> → <span>G · subir propuestas y armar la compulsa</span> → <span>Conclusión y 🧾 Órdenes de compra</span></div>
+  <div id="pedFlow" style="margin-bottom:12px"></div>
+  <div class="guide"><b>Qué se hace acá:</b> la etapa 1 del procedimiento. (A) subís el Excel de compulsa del mes; (B) se genera el código del pedido y la fecha de vencimiento en día hábil; (C) se comparan los productos de ECOCLEAN y CORPAL; (D) se descarga el Excel del pedido para los proveedores; (E) se cargan emisor, email destino y participantes, se arma el mail de invitación y se envía; (F) se suben juntos los Excel que devuelven los proveedores y se arma la compulsa con sus precios.</div>
   <section class="card">
     <div class="row" style="justify-content:space-between;align-items:flex-start">
       <div><h2>A · Archivo de la compulsa</h2>
@@ -283,7 +301,7 @@ a.btn.sec{background:#e8edf2;color:var(--pri)}
   </section>
 
   <section class="card">
-    <h2>C/D · Equivalencias entre ECOCLEAN y CORPAL</h2>
+    <h2>C · Equivalencias entre ECOCLEAN y CORPAL</h2>
     <p class="desc">Por producto (mismo código o, si el código falta, misma descripción) y por proveedor (qué cotizó a cada empresa y a qué precio).</p>
     <div class="grid g6" id="eqKpis"></div>
     <h3 style="font-size:14px;margin:16px 0 6px">Comparación por proveedor</h3>
@@ -292,7 +310,7 @@ a.btn.sec{background:#e8edf2;color:var(--pri)}
   </section>
 
   <section class="card">
-    <h2>Generar archivos</h2>
+    <h2>D · Descargar el Excel del pedido para los proveedores</h2>
     <div class="row small"><label><input type="checkbox" id="pSoloQ"> Solo ítems con cantidad a comprar</label></div>
     <div class="row" style="margin-top:10px">
       <button class="btn" id="btnXlsGen">⬇ Pedido general (.xlsx)</button>
@@ -304,7 +322,7 @@ a.btn.sec{background:#e8edf2;color:var(--pri)}
   </section>
 
   <section class="card">
-    <h2>E/F · Emails: emisor, destino de propuestas y participantes</h2>
+    <h2>E · Invitar a los proveedores y enviar el pedido</h2>
     <div class="row small">
       <label>Emisor (nombre) <input class="in t" id="eEmN" style="width:180px" placeholder="Compras EcoClean"></label>
       <label>Emisor (email) <input class="in t" id="eEmE" style="width:220px" placeholder="compras@empresa.com"></label>
@@ -405,12 +423,12 @@ a.btn.sec{background:#e8edf2;color:var(--pri)}
   </section>
 
   <section class="card" id="prSec">
-    <h2>G · Recibir las propuestas de los proveedores</h2>
+    <h2>F · Recibir las propuestas de los proveedores</h2>
     <div class="alert"><b>Cómo funciona:</b> cada proveedor devuelve <b>el mismo Excel del pedido</b> que recibió (pestañas CARÁTULA, PEDIDO ÚNICO y CODIGOS NO EQUIVALENTES), con sus datos en la carátula y su precio en la columna “Precio unitario sin IVA”. Guardá los archivos que llegan por mail en una carpeta, por ejemplo <code>Compulsas/2026-12/Propuestas/</code>, y subilos <b>todos juntos</b> acá (selección múltiple o arrastrándolos). No hace falta renombrarlos: cada archivo se reconoce por su carátula (código del pedido y proveedor). Si la carátula no lo dice, se usa el nombre del archivo (<code>Propuesta_&lt;código&gt;_&lt;proveedor&gt;.xlsx</code>), y si tampoco, la página te pide elegir el proveedor.</div>
     <ol class="small" style="line-height:1.7;margin:8px 0 12px">
       <li><b>Subí las propuestas.</b> Se registra cada una con fecha y hora de recepción (la del archivo; corregila en la tabla de participantes con la hora real del mail si hace falta). Las que llegan después del vencimiento quedan marcadas <span class="late">FUERA DEL PLAZO</span> y no entran al scoring.</li>
       <li><b>Revisá la tabla:</b> cuántos ítems cotizó cada uno, precios ilegibles, códigos que no son del pedido, plazo de pago, validez y entrega. Si un proveedor manda una versión corregida, subila de nuevo: reemplaza a la anterior.</li>
-      <li><b>Armá la compulsa</b> con el botón verde: se arma la planilla comparativa (como la de la pestaña A) con los precios recibidos, y se recalculan scoring, riesgo, conclusión y órdenes de compra. El plazo de entrega y la validez de cada propuesta se cargan solos en Datos y supuestos, y el CUIT en Riesgo y dependencia.</li>
+      <li><b>Armá la compulsa</b> con el botón verde: se arma la planilla comparativa (como la de la sección A) con los precios recibidos, y se recalculan scoring, riesgo, conclusión y órdenes de compra. El plazo de entrega y la validez de cada propuesta se cargan solos en Datos y supuestos, y el CUIT en Datos y supuestos → Datos de riesgo.</li>
       <li><b>Guardá el respaldo:</b> descargá la compulsa consolidada en Excel y grabá la versión (botón Grabar de arriba).</li>
     </ol>
     <div id="prDrop" class="dropz">
@@ -436,7 +454,7 @@ a.btn.sec{background:#e8edf2;color:var(--pri)}
   <section class="card">
     <div class="row" style="justify-content:space-between;align-items:flex-start">
       <div style="flex:1;min-width:300px"><div id="apiBanner" class="apiban bad" style="margin:0">Consultando fuentes…</div></div>
-      <div class="row"><span id="apiStatus" class="chip">—</span><button class="btn" id="btnRefresh">Actualizar ahora</button></div>
+      <div class="row"><span id="apiStatus" class="chip">—</span><button class="btn apibtn" id="btnRefresh" title="Vuelve a consultar ahora las tasas, la inflación y el dólar (BCRA y fuentes alternativas). Funciona con el archivo abierto en el navegador">🔄 Actualizar datos del mercado</button></div>
     </div>
     <div class="grid g6" id="macroMini" style="margin-top:12px"></div>
     <div class="small muted" id="apiTime" style="margin-top:6px"></div>
@@ -446,7 +464,7 @@ a.btn.sec{background:#e8edf2;color:var(--pri)}
     <div class="winner" id="winnerBox"></div>
     <div class="row" style="justify-content:space-between;margin:16px 0 6px">
       <h2 style="margin:0">Matriz de scoring</h2>
-      <div class="row small"><label title="Porcentaje mínimo de los ítems a comprar que debe cotizar un proveedor para poder ser la mejor opción global">Cobertura mínima para adjudicar <input class="in" id="inMinCov" type="number" min="0" max="100" step="5" style="width:60px">%</label><span id="wSum" class="chip"></span><button class="btn sec" id="btnWReset">Pesos 40/10/20/20/10</button></div>
+      <div class="row small"><label title="Porcentaje mínimo de los ítems a comprar que debe cotizar un proveedor para poder ser la mejor opción global">Cobertura mínima para adjudicar <input class="in" id="inMinCov" type="number" min="0" max="100" step="5" style="width:60px">%</label><span id="wSum" class="chip"></span><button class="btn sec" id="btnWReset">Pesos por defecto (40/10/15/15/10/10)</button></div>
     </div>
     <div class="weights" id="weights"></div>
     <div class="tbl-wrap" style="margin-top:12px"><table class="mx" id="mx"></table></div>
@@ -666,7 +684,7 @@ a.btn.sec{background:#e8edf2;color:var(--pri)}
 
 <!-- ===== v3: RIESGO Y DEPENDENCIA ===== -->
 <div class="tab" data-p="rsk">
-  <div class="guide"><b>Qué se ve acá:</b> cuánto depende la compra de cada proveedor y qué cuesta reducir esa dependencia. (A) cómo se reparte el gasto entre proveedores, con gráficos; (B) tope de dependencia y cuánto cuesta cada forma de adjudicar; (C) matriz de Kraljic: qué estrategia corresponde a cada ítem; (D) ítems con una sola fuente; (E) datos de riesgo de cada proveedor (situación en el BCRA, documentación, dependencia, flete). Todo se recalcula con la empresa, el rubro, los pesos y los datos cargados.</div>
+  <div class="guide"><b>Qué se ve acá:</b> cuánto depende la compra de cada proveedor y qué cuesta reducir esa dependencia. (A) cómo se reparte el gasto entre proveedores, con gráficos; (B) tope de dependencia: primero se fija el tope, después se ve qué ítems mover y cuánto cuesta cada forma de adjudicar; (C) matriz de Kraljic: qué estrategia corresponde a cada ítem; (D) ítems con una sola fuente. Los datos de riesgo de cada proveedor (BCRA, documentación, dependencia, flete) se cargan en el paso 2, Datos y supuestos. Todo se recalcula con la empresa, el rubro, los pesos y los datos cargados.</div>
   <section class="card">
     <div class="row" style="justify-content:space-between;align-items:flex-start">
       <div><h2>A · Concentración del gasto</h2><p class="desc">Escenario de adjudicación a analizar:</p>
@@ -694,7 +712,7 @@ a.btn.sec{background:#e8edf2;color:var(--pri)}
     <div id="rkSingle"></div>
   </section>
   <section class="card">
-    <h2>E · Datos de riesgo de cada proveedor</h2>
+    <h2>Datos de riesgo de cada proveedor</h2>
     <p class="desc">Alimentan el pilar Riesgo del scoring. Con el CUIT, el botón consulta la Central de Deudores del BCRA (funciona con el archivo abierto en el navegador; dentro de Claude, elegí la situación a mano). El flete se carga solo si el proveedor no entrega en planta: se suma al precio en todo el cálculo.</p>
     <div class="tbl-wrap"><table id="rdTbl"></table></div><div id="rdMsg" class="small" style="margin-top:6px"></div>
   </section>
@@ -1228,7 +1246,7 @@ async function refreshMacro(){
   $('apiStatus').textContent = META.lastResult==='ok'?'en línea':ok>0?`parcial (${ok}/${Object.keys(SOURCES).length})`:'sin conexión · valores de respaldo';
   $('apiTime').textContent='Fuentes: BCRA → ArgentinaDatos / DolarAPI · se actualiza cada 15 min';
   try{localStorage.setItem(LS+'_macro',JSON.stringify(M)); localStorage.setItem(LS+'_meta',JSON.stringify(META));}catch(e){}
-  BUSY=false; b.disabled=false; b.textContent='Actualizar ahora';
+  BUSY=false; b.disabled=false; b.textContent='🔄 Actualizar datos del mercado';
   clearTimeout(window.__retryT);
   if(META.lastResult!=='ok') window.__retryT=setTimeout(refreshMacro,2*60*1000); // reintento automático a los 2 min si algo falló
   render();
@@ -1916,7 +1934,7 @@ function renderConc(R){
   $('conConf').innerHTML=cf.join('');
   // acciones
   const ac=[]; const act=(t,d,tab,lab)=>ac.push(`<li><b>${t}</b><div class="why2">${d}${tab?` <span class="lnk" onclick="goTab('${tab}')">→ ${lab}</span>`:''}</div></li>`);
-  if(META.lastResult!=='ok') act('Actualizar los datos macro','la TAMAR define el valor actual de cada propuesta. Presioná “Actualizar ahora” abriendo el archivo en el navegador.','fin','ver datos macro');
+  if(META.lastResult!=='ok') act('Actualizar los datos macro','la TAMAR define el valor actual de cada propuesta. Presioná “🔄 Actualizar datos del mercado” abriendo el archivo en el navegador.','fin','ver datos macro');
   if(O.out.length) act(`Pedirle a ${esc(W.n)} que iguale el mejor precio en ${O.out.length} ítems (ahorro ${money(oN)})`,`principales: ${O.out.slice(0,4).map(x=>`${esc(x.it.d)} −${pct(x.dN,0)}`).join('; ')}. Descargá el Excel para negociar y pedí una única contraoferta con fecha límite.`,'neg','ver detalle y Excel');
   if(tie||!agree) act(`Ronda final con ${esc(W.n)} y ${esc(tie?S2.n:P.best.s.n)}`,'pedí a ambos su mejor oferta final sobre los mismos ítems y adjudicá al que quede con menor costo en valor actual, salvo que calidad y servicio inclinen la balanza.','neg','ver qué pedir');
   act(`Adjudicar a ${esc(W.n)} los ítems que cotiza${O.out.length?' (con los precios igualados)':''}`,`emitir la orden de compra. Los ítems que no cotiza se compran al mejor precio de otro proveedor (pestaña Ítems).`,'itm','ver ítems');
@@ -1951,7 +1969,7 @@ function renderNext(R){
   const calcK=['tamarTEA','inflM','rem'], stale=calcK.filter(isStale);
   if(META.lastResult!=='ok'||stale.length) step('Validar los datos macro antes de decidir',
     `la TAMAR (${fmt(M.tamarTEA.v,2)}% TEA, dato al ${fd(M.tamarTEA.f)}) es la tasa con la que se calcula el valor actual de cada propuesta y el pilar financiero. ${META.lastResult==='fail'?'La última consulta a la API no respondió y se están usando valores de respaldo.':''} ${P.sens.every(x=>x===P.best.s)?'El análisis de sensibilidad muestra que con ±5 puntos de tasa el ganador no cambia, así que el riesgo es bajo, pero el dato debe estar al día para el informe.':'Con ±5 puntos de tasa el ganador cambia: el dato es determinante.'}`,
-    `abrir el archivo HTML en el navegador y presionar “Actualizar ahora”, o cargar la tasa a mano en Económico-financiero.`);
+    `abrir el archivo HTML en el navegador y presionar “🔄 Actualizar datos del mercado”, o cargar la tasa a mano en Económico-financiero.`);
   // 2 decisión
   const bpv=P.best.s;
   if(bpv===W) step(`Adjudicar a ${esc(W.n)} como proveedor principal`,
@@ -2447,7 +2465,7 @@ function setTab(k){ st.tab=k; save(); document.querySelectorAll('.tab').forEach(
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{setTab(b.dataset.tab);window.scrollTo(0,0);});
 
 /* =====================================================================================
-   VERSIÓN 3 (Argentina): pilar Riesgo, reparto del gasto y tope de dependencia, Kraljic,
+   MÓDULO (Argentina): pilar Riesgo, reparto del gasto y tope de dependencia, Kraljic,
    fuente única, desarrollo de proveedores, síntesis ejecutiva con gráficos.
    Multipaís fuera de alcance por ahora (se puede agregar más adelante).
    ===================================================================================== */
@@ -2728,7 +2746,7 @@ function renderSynth(R,X){
     `invitar a nuevos proveedores para esos ítems en la próxima compulsa, pedir muestras y homologar una segunda fuente, empezando por los de mayor gasto. Para los estratégicos, contrato con precio ajustado por un índice público y stock de seguridad.`));
   li.push(pt('6. Riesgo de los proveedores',
     rkOk?`${rkOk} de ${A.length} proveedores tienen datos de riesgo cargados.${rkBad.length?` Con puntaje bajo (menos de 60): ${rkBad.map(s=>`${esc(s.n)} (${fmt(s.sc.R,0)}: ${esc((s.risk.why||[]).join(', '))})`).join('; ')}.`:' Ninguno muestra señales de alerta.'}`:`Ningún proveedor tiene datos de riesgo: el pilar Riesgo está en puntaje neutro para todos. Hoy no se sabe si ${esc(W.n)} tiene deudas en situación irregular o documentación vencida.`,
-    `cargar el CUIT de los proveedores principales (al menos ${esc(W.n)}${S2?' y '+esc(S2.n):''}) y consultar su situación en el BCRA; pedir constancias fiscales, seguros y ART vigentes (Riesgo y dependencia → E).`));
+    `cargar el CUIT de los proveedores principales (al menos ${esc(W.n)}${S2?' y '+esc(S2.n):''}) y consultar su situación en el BCRA; pedir constancias fiscales, seguros y ART vigentes (Datos y supuestos → Datos de riesgo).`));
   const miss=[nd('Q')?`calidad (${nd('Q')})`:'',nd('S')?`servicio (${nd('S')})`:'',nd('R')?`riesgo (${nd('R')})`:''].filter(Boolean);
   li.push(pt('7. Qué tan sólido es el resultado',
     `${miss.length?`Hay proveedores sin datos de ${miss.join(', ')}: esos pilares (${wPct('Q','S','R')} del peso) usan un puntaje neutro igual para todos, así que hoy la decisión se apoya en precio, costo económico y plazo de pago.`:'Todos los pilares tienen datos.'} ${META.lastResult==='ok'?'Los datos macro están actualizados.':`Los datos macro no están actualizados (TAMAR al ${fd(M.tamarTEA.f)}): el resultado no cambia con ±5 puntos de tasa, pero hay que actualizarlos para el informe.`}${st.seg==='ALL'?' El ranking mezcla rubros: para adjudicar conviene confirmar el ganador de cada rubro.':''}`,
@@ -2809,7 +2827,7 @@ function renderSupRisk(R,X){
   w.push(`<div class="alert"><b>Segmento: ${sg.n}.</b> Se lleva el ${pct(sh.sh,1)} del gasto analizado (${money(sh.v)}) en el escenario “${X.base==='win'?'todo al ganador':'menor costo por ítem'}”. Revisión: ${sg.rev.toLowerCase()}.</div>`);
   if(sh.sh>X.cap) w.push(`<div class="alert bad">⚠ Supera el tope de dependencia del ${fmt(X.cap*100,0)}%: no conviene darle más volumen sin una alternativa calificada.</div>`);
   if(ex.length) w.push(`<div class="alert">Es la <b>única fuente de ${ex.length} ítem(s)</b> (${money(ex.reduce((a,l)=>a+l.q*l.o[0].p,0))}): ${ex.slice(0,4).map(l=>esc(l.it.d)).join('; ')}${ex.length>4?'…':''}. Mientras no haya otra cotización, cuidar la relación y acordar precio y disponibilidad por escrito.</div>`);
-  w.push(s.nd.R?`<div class="alert">Riesgo sin datos: cargar CUIT, situación en el BCRA y documentación en Riesgo y dependencia → E.</div>`:`<div class="alert ${s.sc.R<60?'bad':'good'}">Riesgo ${fmt(s.sc.R,0)} pts: ${esc((s.risk.why||[]).join('; '))}.</div>`);
+  w.push(s.nd.R?`<div class="alert">Riesgo sin datos: cargar CUIT, situación en el BCRA y documentación en Datos y supuestos → Datos de riesgo.</div>`:`<div class="alert ${s.sc.R<60?'bad':'good'}">Riesgo ${fmt(s.sc.R,0)} pts: ${esc((s.risk.why||[]).join('; '))}.</div>`);
   if(sr&&sr.gaps.length) w.push(`<div class="alert"><b>Plan de mejora:</b> ${sr.gaps.map(k=>`${PIL.find(p=>p.k===k).n} (${fmt(s.sc[k],0)} pts): ${GAP_ACT[k]}`).join(' ')}</div>`);
   el.insertAdjacentHTML('beforeend',`<h3 style="margin:12px 0 6px;font-size:15px">Dependencia, riesgo y desarrollo</h3>${w.join('')}`);
 }
@@ -2817,7 +2835,7 @@ function renderSupRisk(R,X){
 /* ---------- checklist ---------- */
 function glChecklist(R){
   const el=$('checklist'); if(!el) return; const nR=R.act.filter(s=>s.nd.R).length; if(!nR) return;
-  el.innerHTML=el.innerHTML.replace(/<div class="alert good">Todos los insumos[^<]*<\/div>/,'')+`<div class="alert"><b>Riesgo sin datos</b> en ${nR} de ${R.act.length} proveedores → puntaje neutro ${st.neutral}. Pesa ${fmt(100*Number(st.w.R||0)/R.wt,0)}% del score. Cargá CUIT y consultá al BCRA en Riesgo y dependencia → E.</div>`; }
+  el.innerHTML=el.innerHTML.replace(/<div class="alert good">Todos los insumos[^<]*<\/div>/,'')+`<div class="alert"><b>Riesgo sin datos</b> en ${nR} de ${R.act.length} proveedores → puntaje neutro ${st.neutral}. Pesa ${fmt(100*Number(st.w.R||0)/R.wt,0)}% del score. Cargá CUIT y consultá al BCRA en Datos y supuestos → Datos de riesgo.</div>`; }
 
 /* ---------- Excel de riesgo y desarrollo ---------- */
 async function downloadRiskXls(R,X){
@@ -2972,12 +2990,104 @@ function initProps(){
 }
 initProps();
 
+
+/* =====================================================================================
+   CIRCUITO DE LA COMPULSA (dónde estamos) + ORDEN DE LECTURA POR PASOS
+   ===================================================================================== */
+function trkOf(){ st.ped.trk=st.ped.trk&&typeof st.ped.trk==='object'?st.ped.trk:{}; const c=pedCode(); st.ped.trk[c]=st.ped.trk[c]||{}; return st.ped.trk[c]; }
+function flowModel(R){
+  const T=trkOf(), V=vencimiento(), now=new Date(), closed=now>V.lim, inv=allSuppliers().filter(n=>partOf(n).inv);
+  const mail=inv.filter(n=>emailOk(partOf(n).email)), sent=inv.filter(n=>partOf(n).sent&&partOf(n).sent.estado==='ENVIADO');
+  const P=propsNow(), nP=Object.keys(P).length, recv=inv.filter(n=>partOf(n).rec||P[normN(n)]), late=inv.filter(n=>partOf(n).rec&&new Date(partOf(n).rec)>V.lim);
+  const built=FILEINFO.src==='propuestas', venc=`${fd(iso(V.v))} ${st.ped.hora} h`;
+  const S=[
+    {k:'ped',t:'Preparar el pedido',done:!!T.ped,det:T.ped?`Excel descargado el ${fdt(T.ped)}`:'falta descargar el Excel del pedido',go:'ped',sec:'D',todo:'Revisá el archivo base y el vencimiento (secciones A y B) y descargá el Excel del pedido (sección D).',man:'ped'},
+    {k:'env',t:'Invitar y enviar',done:sent.length>0||!!T.env,det:`${inv.length} invitados · ${mail.length} con email<br>${sent.length?sent.length+' enviados':T.env?'enviados (marcado a mano)':'sin enviar'}`,go:'ped',sec:'E',
+      todo:mail.length?'Enviá las invitaciones (sección E): con el lote automático, subiendo después el comprobante, o desde tu correo y marcando este paso como hecho.':'Cargá el email de cada invitado (sección E).',man:'env'},
+    {k:'rec',t:'Recibir propuestas',done:(closed&&recv.length>0)||(inv.length>0&&recv.length>=inv.length),warn:closed&&!recv.length,det:`${recv.length} de ${inv.length} recibidas${late.length?` · <b style="color:var(--bad)">${late.length} fuera de plazo</b>`:''}<br>${closed?'plazo cerrado':'vence '+venc}`,go:'ped',sec:'F',
+      todo:closed?(recv.length?'El plazo cerró: subí las propuestas que falten y armá la compulsa (sección F).':'El plazo cerró sin propuestas: extendé el vencimiento con una nueva versión o invitá a más proveedores.'):`Subí cada propuesta a medida que llega (sección F). El plazo vence el ${venc}.`},
+    {k:'arm',t:'Armar compulsa y completar datos',done:built,det:built?`${nP} propuestas cargadas${R&&R.nRed?`<br><b style="color:var(--bad)">${R.nRed} datos críticos faltan</b>`:''}`:`hoy se analizan los precios del archivo de compulsa en uso`,go:built?'dat':'ped',sec:built?'':'F',
+      todo:built?'Completá los datos que faltan (paso 2) y calificá con estrellas (paso 3).':'Con las propuestas subidas, tocá “Armar la compulsa con las propuestas” (sección F). Después completá los datos que faltan (paso 2).'},
+    {k:'neg',t:'Analizar y renegociar',done:!!T.neg,det:R&&R.act[0]?`gana ${esc(R.act[0].n)}<br>${T.neg?'ronda final pedida':'falta la ronda final'}`:'—',go:'neg',
+      todo:'Revisá Scoring y Riesgo (pasos 4 y 5) y descargá el Excel para negociar la ronda final con el ganador (paso 7).',man:'neg'},
+    {k:'oc',t:'Emitir órdenes de compra',done:!!T.oc,det:T.oc?`órdenes descargadas el ${fdt(T.oc)}`:'con el criterio recomendado ★',go:'oc',todo:'Descargá los borradores de órdenes de compra con el criterio recomendado (paso 8) y cargalos en el sistema.',man:'oc'}];
+  let cur=S.findIndex(s=>!s.done); const closedAll=cur<0; if(closedAll) cur=S.length;
+  S.forEach((s,i)=>{ s.state=i<cur&&s.done?'done':i===cur?(s.warn?'warn':'cur'):s.done?'done':'pend'; });
+  return {S,cur,closedAll}; }
+function flowHTML(F,compact){
+  const lbl={done:'✓ Hecho',cur:'📍 ESTAMOS ACÁ',warn:'⚠ ESTAMOS ACÁ',pend:'Pendiente'};
+  const steps=F.S.map((s,i)=>`<div class="cf-s ${s.state}" data-cfgo="${s.go}" data-cfsec="${s.sec||''}" title="Ir a: ${esc(s.t)}"><div class="cf-n">${i+1}</div><div class="cf-b"><div class="cf-l">${lbl[s.state]}</div><b>${s.t}</b>${compact?'':`<div class="cf-d">${s.det}</div>`}</div></div>`).join('<div class="cf-a">➜</div>');
+  const c=F.S[F.cur], pc=Math.round(100*F.S.filter(s=>s.state==='done').length/F.S.length);
+  const nxt=F.closedAll?`<div class="cf-x done">✔ <b>Compulsa cerrada.</b> Próximo paso: subir la compulsa del mes siguiente y generar un pedido nuevo (paso 1, sección A).</div>`
+    :`<div class="cf-x ${c.state}"><b>Paso ${F.cur+1} de ${F.S.length}: ${c.t}.</b> Para avanzar: ${c.todo} <button class="btn" data-cfgo="${c.go}" data-cfsec="${c.sec||''}" title="Abre la pestaña y la sección donde se hace este paso">Ir →</button>${c.man?` <button class="btn sec" data-cfman="${c.man}" title="Usalo si este paso se hizo fuera de la página (por ejemplo, el mail se mandó desde tu correo)">Marcar como hecho</button>`:''}</div>`;
+  return `<div class="cflow${compact?' compact':''}"><div class="cf-p"><div style="width:${pc}%"></div></div><div class="cf-row">${steps}</div>${nxt}</div>`; }
+function renderFlow(R){
+  const F=flowModel(R);
+  ['conFlow','pedFlow'].forEach(id=>{ const el=$(id); if(el) el.innerHTML=flowHTML(F,id==='pedFlow'); });
+  const pre=$('conPrelim'); if(pre) pre.innerHTML=FILEINFO.src==='propuestas'?'':`<div class="alert" style="margin:0 0 12px"><b>Resultado preliminar.</b> La decisión de abajo usa los precios del archivo de compulsa en uso (<i>${esc(FILEINFO.name)}</i>), no las propuestas de este pedido. Cuando se suban las propuestas y se arme la compulsa (paso 4 del circuito), todo se recalcula solo.</div>`;
+  document.querySelectorAll('[data-cfgo]').forEach(b=>b.onclick=()=>{ goTab(b.dataset.cfgo); const s=b.dataset.cfsec; if(s){ const h=[...document.querySelectorAll('.tab[data-p="ped"] h2')].find(x=>x.textContent.trim().startsWith(s+' ·')); if(h) setTimeout(()=>h.scrollIntoView({block:'start'}),60); } });
+  document.querySelectorAll('[data-cfman]').forEach(b=>b.onclick=()=>{ trkOf()[b.dataset.cfman]=Date.now(); save(); render(); });
+}
+// registrar automáticamente los hitos del circuito
+[['btnTbXls','ped'],['btnXlsGen','ped'],['btnXlsSup','ped'],['btnLote','ped'],['btnOptXls','neg'],['btnOcXls','oc']].forEach(([id,k])=>{ const b=$(id); if(b) b.addEventListener('click',()=>{ trkOf()[k]=Date.now(); save(); setTimeout(()=>{ try{render();}catch(e){} },300); }); });
+
+/* ---------- orden de lectura: pasos numerados, “para qué / antes / leé primero / siguiente” ---------- */
+const STEPS=[
+ {k:'con',g:'RESUMEN',t:'Conclusión',para:'ver en un minuto en qué etapa está la compulsa, qué decidir, por qué y qué hacer.',antes:'nada: se actualiza sola con todo lo que se carga en los pasos.',primero:'el recuadro “Dónde está la compulsa” y después el título verde con la decisión.',next:'ped'},
+ {k:'ped',n:1,g:'PREPARAR',t:'Pedido y propuestas',para:'armar el pedido, invitar a los proveedores y recibir sus propuestas.',antes:'tener el Excel de compulsa del mes con los ítems y cantidades a comprar.',primero:'seguí las secciones en orden, de la A a la F; no saltees ninguna.',next:'dat'},
+ {k:'dat',n:2,g:'COMPLETAR DATOS',t:'Datos y supuestos',para:'cargar lo que las propuestas no traen: rechazos, entregas a tiempo, lead time, anticipos, y los datos de riesgo (situación BCRA, documentación).',antes:'haber armado la compulsa con las propuestas (paso 1, sección F).',primero:'la lista de datos faltantes (arriba); después cargá, en orden, desempeño y datos de riesgo.',next:'eva'},
+ {k:'eva',n:3,g:'COMPLETAR DATOS',t:'Evaluación con estrellas',para:'calificar a cada proveedor (con motivo) en lo que no se puede medir con datos.',antes:'paso 2: las estrellas complementan los datos, no los reemplazan.',primero:'la columna “Puntaje final” y cómo cambia el scoring.',next:'res'},
+ {k:'res',n:4,g:'ANALIZAR',t:'Scoring',para:'comparar a todos los proveedores en 6 pilares y ver quién gana y por qué.',antes:'pasos 2 y 3 (si faltan datos, esos pilares usan un puntaje neutro).',primero:'los pesos y la cobertura mínima (arriba), después la mejor opción, la matriz y “Qué hacer ahora”.',next:'rsk'},
+ {k:'rsk',n:5,g:'ANALIZAR',t:'Riesgo y dependencia',para:'ver cuánto depende la compra de un solo proveedor y cuánto cuesta repartir.',antes:'paso 4 (los datos de riesgo se cargan en el paso 2).',primero:'las tortas de reparto y la alerta roja si alguien supera el tope; después fijá el tope (sección B).',next:'fin'},
+ {k:'fin',n:6,g:'ANALIZAR',t:'Económico-financiero',para:'ver el efecto del plazo de pago, el capital de trabajo y las tasas del mercado.',antes:'datos macro actualizados (banner de arriba en verde).',primero:'que las tasas estén actualizadas (primer cuadro) y después el costo de cada forma de adjudicar.',next:'neg'},
+ {k:'neg',n:7,g:'DECIDIR Y COMPRAR',t:'Renegociación',para:'preparar la ronda final: qué descuento pedirle a cada proveedor, ítem por ítem.',antes:'pasos 4 y 5.',primero:'el ahorro total si el ganador iguala y el botón del Excel para negociar.',next:'oc'},
+ {k:'oc',n:8,g:'DECIDIR Y COMPRAR',t:'Órdenes de compra',para:'saber qué comprarle a cada proveedor, ítem por ítem, y descargar los borradores de orden.',antes:'cerrar la ronda final (paso 7).',primero:'el menú de criterio (dejá el recomendado ★), los ítems sin proveedor y la tabla de órdenes por proveedor.',next:'dev'},
+ {k:'dev',n:9,g:'GESTIONAR',t:'Desarrollo de proveedores',para:'plan de mejora y seguimiento de cada proveedor después de comprar.',antes:'paso 8.',primero:'la columna “Segmento” y el plan de 90 días.',next:'con'},
+ {k:'sup',g:'CONSULTA',t:'Ficha por proveedor',para:'ver todo sobre un proveedor en una sola pantalla.',antes:'—',primero:'elegí el proveedor con los botones.'},
+ {k:'itm',g:'CONSULTA',t:'Detalle por ítem',para:'buscar un insumo y ver todas sus cotizaciones.',antes:'—',primero:'el buscador.'}];
+const STEPK=Object.fromEntries(STEPS.map(s=>[s.k,s])), stepLbl=s=>s.n?`${s.n} · ${s.t}`:s.t;
+(function buildNav(){
+  const nav=$('nav'); if(!nav) return; const ico={con:'✅ ',rsk:'🛡️ ',oc:'🧾 ',eva:'⭐ ',dev:'🤝 '}; let g='', h='';
+  STEPS.forEach(s=>{ if(s.g!==g){ g=s.g; if(s.k!=='con') h+=`<span class="ngrp">${g}</span>`; }
+    h+=`<button data-tab="${s.k}"${s.k==='con'?' class="ntab-con"':''}>${s.k==='con'?'✅ CONCLUSIÓN':(ico[s.k]||'')+stepLbl(s)}${s.k==='dat'?' <span id="chkCount" class="chip err" style="margin-left:4px"></span>':''}</button>`; });
+  nav.innerHTML=h; nav.querySelectorAll('button').forEach(b=>b.onclick=()=>{ setTab(b.dataset.tab); window.scrollTo(0,0); });
+  STEPS.forEach(s=>{ const tab=document.querySelector(`.tab[data-p="${s.k}"]`); if(!tab) return; const gd=tab.querySelector(':scope > .guide'), nx=s.next?STEPK[s.next]:null;
+    const bar=document.createElement('div'); bar.className='stepbar';
+    bar.innerHTML=`<div class="sb-h"><span class="sb-g">${s.n?`PASO ${s.n} DE 9 · `:''}${s.g}</span><b>${s.k==='con'?'Conclusión':stepLbl(s)}</b></div>
+      <div class="sb-r"><div><span>Para qué</span>${s.para}</div><div><span>Antes de esto</span>${s.antes}</div><div><span>Leé primero</span>${s.primero}</div>${nx?`<div><span>Después</span><a class="lnk" data-sbgo="${nx.k}">${nx.k==='con'?'volver a la Conclusión':stepLbl(nx)} →</a></div>`:''}</div>`;
+    if(gd){ const d=document.createElement('details'); d.className='sb-more'; d.innerHTML='<summary>Qué hay en esta pestaña, sección por sección</summary>'; gd.classList.add('in'); d.appendChild(gd); bar.appendChild(d); }
+    tab.insertBefore(bar,tab.firstChild);
+    if(nx||s.n){ const pv=STEPS.find(x=>x.next===s.k&&x.k!=='dev'), ft=document.createElement('div'); ft.className='stepfoot';
+      ft.innerHTML=`${pv?`<a class="lnk" data-sbgo="${pv.k}">← ${pv.k==='con'?'Conclusión':stepLbl(pv)}</a>`:'<span></span>'}${nx?`<button class="btn" data-sbgo="${nx.k}" title="Pasa al paso siguiente del proceso, en orden">Siguiente: ${nx.k==='con'?'volver a la Conclusión':stepLbl(nx)} →</button>`:''}`; tab.appendChild(ft); } });
+  document.querySelectorAll('[data-sbgo]').forEach(a=>a.onclick=()=>goTab(a.dataset.sbgo));
+  // Conclusión: primero dónde estamos, después la decisión, la síntesis y las acciones; el detalle al final
+  const con=document.querySelector('.tab[data-p="con"]'), head=con&&con.querySelector('.conhead'), fl=$('conFlow')&&$('conFlow').closest('section'), act=$('conAct')&&$('conAct').closest('section'), two=con&&con.querySelector(':scope > .two'), oth=$('conOthers')&&$('conOthers').closest('section');
+  // orden interno de cada pestaña: arriba lo que se hace o se verifica primero, abajo lo último
+  const sec=id=>{ const e=$(id); return e?e.closest('section,details.card'):null; }, tabEl=k=>document.querySelector(`.tab[data-p="${k}"]`);
+  const place=(k,ids)=>{ const T=tabEl(k); if(!T) return; const foot=T.querySelector(':scope > .stepfoot'); ids.map(sec).filter(Boolean).forEach(x=>T.insertBefore(x,foot)); };
+  // 2 · Datos: faltantes → desempeño → datos de riesgo → metodología
+  { const T=tabEl('dat'), rd=sec('rdTbl'); if(T&&rd){ const dets=[...T.querySelectorAll(':scope > details.card')]; place('dat',['checklist','perf','rdTbl']); dets.forEach(d=>T.insertBefore(d,T.querySelector(':scope > .stepfoot'))); } }
+  // 4 · Scoring: pesos → mejor opción → matriz → qué hacer → vista solo económica
+  { const mxS=sec('mx'), wb=$('winnerBox'), hr=$('weights'); if(mxS&&wb&&hr){ const hdr=hr.previousElementSibling; mxS.insertBefore(hdr,wb); mxS.insertBefore(hr,wb); const h2=hdr.querySelector('h2'); if(h2) h2.textContent='Pesos de cada pilar y matriz de scoring'; }
+    place('res',['apiBanner','mx','nextSteps','pvSvg']); }
+  // 5 · Riesgo: tope primero, después su resultado y la comparación de escenarios
+  { const B=sec('rkCap'), cap=$('rkCap')&&$('rkCap').closest('.row'), sc=$('rkScen'); if(B&&cap&&sc){ const h3=sc.previousElementSibling; const desc=B.querySelector('p.desc'); B.insertBefore(cap,desc?desc.nextSibling:B.firstChild); B.appendChild(h3); B.appendChild(sc); }
+    const hB=B&&B.querySelector('h2'); if(hB) hB.textContent='B · Tope de dependencia: qué repartir y cuánto cuesta'; }
+  // 6 · Económico-financiero: tasas → costo de cada adjudicación → capital de trabajo
+  place('fin',['macroKpis','scen','cash']);
+  // 8 · Órdenes: criterio → ítems sin proveedor (pendiente) → órdenes por proveedor → matriz
+  place('oc',['ocSel','ocNoq','ocSup','ocMat']); { const T=tabEl('oc'), d=T&&T.querySelector(':scope > details.card'); if(d) T.insertBefore(d,T.querySelector(':scope > .stepfoot')); }
+  // 3 · Evaluación: reglas → tabla de estrellas → mensaje → explicación del cálculo al final
+  { const h=$('evHow'), m=$('starMsg'); if(h&&m) m.parentNode.insertBefore(h,m.nextSibling); }
+  if(con&&head&&fl){ con.insertBefore(fl,head); const pr=document.createElement('div'); pr.id='conPrelim'; con.insertBefore(pr,head); if(act&&two) con.insertBefore(act,two); if(oth&&two&&two.nextSibling) con.insertBefore(oth,two.nextSibling); }
+})();
+
 /* ---------- enganche con el render principal ---------- */
 const __render=render;
 render=function(){
   __render(); const R=window.__R; if(!R) return; let X=null;
   try{ X=riskModel(R); window.__X=X; }catch(e){ console.error(e); }
-  [()=>renderRisk(R,X),()=>renderDev(R,X),()=>renderWC(),()=>renderSynth(R,riskModel(R,'win')),()=>renderSupRisk(R,X),()=>renderOC(R),()=>renderProps(),()=>glChecklist(R)].forEach(f=>{ try{f();}catch(e){console.error(e);} });
+  [()=>renderRisk(R,X),()=>renderDev(R,X),()=>renderWC(),()=>renderSynth(R,riskModel(R,'win')),()=>renderSupRisk(R,X),()=>renderOC(R),()=>renderProps(),()=>renderFlow(R),()=>glChecklist(R)].forEach(f=>{ try{f();}catch(e){console.error(e);} });
 };
 
 if(!document.querySelector('#nav button[data-tab="'+st.tab+'"]')) st.tab='con';

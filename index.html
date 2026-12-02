@@ -101,6 +101,7 @@ select.sel{padding:5px 8px;border:1px solid #cfd6dd;border-radius:6px;font:inher
 .dn-l{list-style:none;margin:0;padding:0;font-size:12.5px;flex:1}.dn-l li{display:flex;align-items:center;gap:6px;padding:2px 0}.dn-l .sw{width:11px;height:11px;border-radius:3px;flex:none}.dn-l .nm{flex:1}.dn-l .mny{color:#666;min-width:96px;text-align:right}
 .mtr-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:12px}.mtr-h{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}.mtr-b{position:relative;height:12px;background:#eef2f6;border-radius:4px}.mtr-b>div{height:12px;border-radius:4px}.mtr-b>i{position:absolute;top:-4px;height:20px;border-left:2px dashed #111}
 .hb{display:flex;flex-direction:column;gap:6px}.hb-r{display:grid;grid-template-columns:minmax(180px,1.3fr) 2fr minmax(150px,auto);gap:10px;align-items:center;font-size:13px}.hb-t{background:#eef2f6;border-radius:4px;height:16px}.hb-t>div{height:16px;border-radius:0 4px 4px 0;background:#9aa4b2}.hb-r.rec .hb-t>div{background:#257de0}.hb-r.rec .hb-n{font-weight:700}.hb-v{display:flex;gap:8px;justify-content:flex-end}
+.dropz{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:2px dashed #9aa4b2;border-radius:10px;padding:12px 14px;background:#f8fafc}.dropz.drag{background:#dbeafe;border-color:#257de0}.flowmap{margin:8px 0 12px;font-size:13px;line-height:2}.flowmap span{background:#eef2f6;border-radius:6px;padding:3px 8px;white-space:nowrap}
 .syn{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}@media(max-width:900px){.syn{grid-template-columns:1fr}}.syn-l{margin:0;padding:0;list-style:none;line-height:1.55}.syn-l li{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #eef2f6}.syn-w{margin-top:2px}.syn-a{margin-top:4px;background:#eef6ff;border-radius:6px;padding:4px 8px}.syn-a span{font-weight:700;color:#0b3d91}
 @media(max-width:900px){.weights{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .w{padding:6px 10px}.w .h{display:none}
@@ -246,7 +247,8 @@ a.btn.sec{background:#e8edf2;color:var(--pri)}
 
 <!-- ===== PEDIDO DE PRECIOS (etapa 1 del Word) ===== -->
 <div class="tab" data-p="ped">
-  <div class="guide"><b>Qué se hace acá:</b> la etapa 1 del procedimiento. (A) subís el Excel de compulsa del mes; (B) se genera el código del pedido y la fecha de vencimiento en día hábil; (C/D) se comparan los productos de ECOCLEAN y CORPAL; se descarga el Excel del pedido para los proveedores; (E/F) se cargan emisor, email destino y participantes, se arma el mail de invitación y se registra cuándo llegó cada propuesta.</div>
+  <div class="guide"><b>Qué se hace acá:</b> la etapa 1 del procedimiento. (A) subís el Excel de compulsa del mes; (B) se genera el código del pedido y la fecha de vencimiento en día hábil; (C/D) se comparan los productos de ECOCLEAN y CORPAL; se descarga el Excel del pedido para los proveedores; (E/F) se cargan emisor, email destino y participantes, se arma el mail de invitación y se registra cuándo llegó cada propuesta; (G) se suben juntos los Excel que devuelven los proveedores y se arma la compulsa con sus precios.</div>
+  <div class="flowmap"><b>Circuito completo:</b> <span>A · subir compulsa del mes (o la anterior)</span> → <span>B · código y vencimiento</span> → <span>Descargar Excel del pedido</span> → <span>E/F · invitar y enviar</span> → <span>proveedores devuelven el mismo Excel completado</span> → <span>G · subir propuestas y armar la compulsa</span> → <span>Conclusión y 🧾 Órdenes de compra</span></div>
   <section class="card">
     <div class="row" style="justify-content:space-between;align-items:flex-start">
       <div><h2>A · Archivo de la compulsa</h2>
@@ -400,6 +402,32 @@ a.btn.sec{background:#e8edf2;color:var(--pri)}
       </div>
       <div id="loteMsg" style="margin-top:8px"></div>
     </div>
+  </section>
+
+  <section class="card" id="prSec">
+    <h2>G · Recibir las propuestas de los proveedores</h2>
+    <div class="alert"><b>Cómo funciona:</b> cada proveedor devuelve <b>el mismo Excel del pedido</b> que recibió (pestañas CARÁTULA, PEDIDO ÚNICO y CODIGOS NO EQUIVALENTES), con sus datos en la carátula y su precio en la columna “Precio unitario sin IVA”. Guardá los archivos que llegan por mail en una carpeta, por ejemplo <code>Compulsas/2026-12/Propuestas/</code>, y subilos <b>todos juntos</b> acá (selección múltiple o arrastrándolos). No hace falta renombrarlos: cada archivo se reconoce por su carátula (código del pedido y proveedor). Si la carátula no lo dice, se usa el nombre del archivo (<code>Propuesta_&lt;código&gt;_&lt;proveedor&gt;.xlsx</code>), y si tampoco, la página te pide elegir el proveedor.</div>
+    <ol class="small" style="line-height:1.7;margin:8px 0 12px">
+      <li><b>Subí las propuestas.</b> Se registra cada una con fecha y hora de recepción (la del archivo; corregila en la tabla de participantes con la hora real del mail si hace falta). Las que llegan después del vencimiento quedan marcadas <span class="late">FUERA DEL PLAZO</span> y no entran al scoring.</li>
+      <li><b>Revisá la tabla:</b> cuántos ítems cotizó cada uno, precios ilegibles, códigos que no son del pedido, plazo de pago, validez y entrega. Si un proveedor manda una versión corregida, subila de nuevo: reemplaza a la anterior.</li>
+      <li><b>Armá la compulsa</b> con el botón verde: se arma la planilla comparativa (como la de la pestaña A) con los precios recibidos, y se recalculan scoring, riesgo, conclusión y órdenes de compra. El plazo de entrega y la validez de cada propuesta se cargan solos en Datos y supuestos, y el CUIT en Riesgo y dependencia.</li>
+      <li><b>Guardá el respaldo:</b> descargá la compulsa consolidada en Excel y grabá la versión (botón Grabar de arriba).</li>
+    </ol>
+    <div id="prDrop" class="dropz">
+      <label class="btn xl" style="cursor:pointer" title="Elegí uno o varios Excel de propuestas a la vez (Ctrl o Shift para seleccionar varios)">⬆ Subir propuestas (.xlsx, varias a la vez)<input type="file" id="prUp" accept=".xlsx,.xls" multiple style="display:none"></label>
+      <span class="small muted">o arrastrá los archivos acá</span>
+      <button class="btn sec" id="btnPrEx" title="Descarga el Excel del pedido en curso completado por un proveedor inventado, para ver cómo tiene que volver">⬇ Ejemplo de propuesta completada</button>
+    </div>
+    <div id="prMsg" class="small" style="margin:6px 0"></div>
+    <div id="prLog"></div><div id="prUnid" style="margin-top:8px"></div>
+    <div class="grid g6" id="prKpis" style="margin:12px 0"></div>
+    <div class="tbl-wrap" style="max-height:420px"><table id="prTbl"></table></div>
+    <div id="prPend" style="margin-top:8px"></div>
+    <div class="row" style="margin-top:12px;gap:10px">
+      <button class="btn xl" id="btnPrBuild" style="background:#1a7f37" title="Arma la compulsa con los precios recibidos y recalcula todo el artefacto. Las propuestas fuera de plazo quedan excluidas del scoring">✔ Armar la compulsa con las propuestas</button>
+      <button class="btn sec" id="btnPrComp" title="Descarga la compulsa consolidada (pestañas ECOCLEAN y CORPAL, un proveedor por columna). Es el mismo formato que se puede volver a subir en A">⬇ Compulsa consolidada (.xlsx)</button>
+    </div>
+    <div id="prBuildNote" class="small" style="margin-top:6px"></div>
   </section>
 </div>
 
@@ -1908,7 +1936,7 @@ function renderConc(R){
   const F=[
     ['done','1. Pedido emitido',`${esc(pedCode())}<br>vence ${fd(iso(Vn.v))} ${st.ped.hora} h`],
     [withMail.length?'done':'warn','2. Invitaciones',`${inv.length} invitados · ${withMail.length} con email · ${inv.filter(n=>partOf(n).sent&&partOf(n).sent.estado==='ENVIADO').length} enviados${withMail.length?'':'<br><span class="lnk" onclick="goTab(\'ped\')">cargar emails</span>'}`],
-    [rec.length?(now>Vn.lim?'done':'now'):(now>Vn.lim?'warn':'now'),'3. Propuestas',`${rec.length} recibidas${late.length?`<br><b style="color:var(--bad)">${late.length} fuera de plazo</b>`:''}${now>Vn.lim?'<br>plazo cerrado':'<br>plazo abierto'}`],
+    [rec.length?(now>Vn.lim?'done':'now'):(now>Vn.lim?'warn':'now'),'3. Propuestas',`${rec.length} recibidas · ${Object.keys(propsNow()).length} archivo(s) subidos<br><span class="lnk" onclick="goTab('ped');setTimeout(()=>document.getElementById('prSec').scrollIntoView(),50)">subir propuestas</span>${late.length?`<br><b style="color:var(--bad)">${late.length} fuera de plazo</b>`:''}${now>Vn.lim?'<br>plazo cerrado':'<br>plazo abierto'}`],
     [evNow?'done':'now','4. Evaluación',`${evNow} cambio(s) de estrellas este mes<br><span class="lnk" onclick="goTab('eva')">evaluar</span>`],
     ['now','5. Decisión',`${esc(W.n)}<br>${O.out.length?`renegociar ${O.out.length} ítems`:'listo para adjudicar'}`]
   ];
@@ -2140,7 +2168,14 @@ const XLS_COLS=['Precio unitario sin IVA','Marca','Presentación','Plazo de pago
 function aoaSheet(rows,widths){ const ws=XLSX.utils.aoa_to_sheet(rows); if(widths) ws['!cols']=widths.map(w=>({wch:w})); return ws; }
 function caratula(code,prov){ const V=vencimiento(), P=st.ped;
   return aoaSheet([[ 'PEDIDO DE PRECIOS — COMPULSA MENSUAL' ],[],['Código',code],['Empresas','EcoClean / Corpal'],['Proveedor',prov||'(todos los invitados)'],['Fecha de emisión',fd(P.fecha)],['Vencimiento',`${DIAS[V.v.getDay()]} ${fd(iso(V.v))} ${P.hora} h`],['Enviar propuesta a',P.dest||''],['Emisor',`${P.emN} ${P.emE}`.trim()],[],
-    ['Instrucciones'],['1. Completar las columnas sombreadas de las pestañas PEDIDO ÚNICO y CODIGOS NO EQUIVALENTES.'],['2. Precios unitarios sin IVA, en pesos.'],['3. Indicar plazo de pago, validez de la oferta y plazo de entrega.'],['4. Las propuestas recibidas fuera del plazo establecido quedan fuera de la compulsa.']],[26,70]); }
+    ['DATOS A COMPLETAR POR EL PROVEEDOR'],['Razón social del proveedor',''],['CUIT',''],['Contacto (nombre)',''],['Email de contacto',''],['Teléfono',''],['Fecha de la propuesta',''],['Plazo de pago (general)',''],['Validez de la oferta (días)',''],['Plazo de entrega (días)',''],['Observaciones generales',''],[],
+    ['Instrucciones'],
+    ['1. Completar los datos de arriba y la columna “Precio unitario sin IVA” de las pestañas PEDIDO UNICO y CODIGOS NO EQUIVALENTES. Si no cotiza un ítem, dejar el precio vacío.'],
+    ['2. Precios unitarios sin IVA, en pesos, por la unidad o presentación del insumo. Si cotiza otra presentación, indicarlo en “Presentación” y “Observaciones”.'],
+    ['3. Plazo de pago, validez y plazo de entrega: completar el general de arriba; usar las columnas de cada ítem solo si algún ítem tiene condiciones distintas.'],
+    ['4. No cambiar el nombre de las pestañas, los códigos, los títulos ni el orden de las columnas. Devolver este mismo archivo en Excel (no PDF ni foto).'],
+    [`5. Nombre sugerido del archivo: Propuesta_${code}_<razón social>.xlsx`],
+    ['6. Las propuestas recibidas fuera del plazo establecido quedan fuera de la compulsa.']],[30,70]); }
 function pedidoRows(){
   const Q=equivalencias(), solo=st.ped.soloQ;
   if(!Q){ // compulsa con una sola empresa: todos sus ítems van al pedido, sin equivalencias
@@ -2803,12 +2838,146 @@ async function downloadRiskXls(R,X){
   msg.innerHTML=esc(await saveFile(name,XLSX.write(wb,{type:'array',bookType:'xlsx'})));
 }
 
+
+/* =====================================================================================
+   G · RECEPCIÓN DE PROPUESTAS: el proveedor devuelve el mismo Excel del pedido completado.
+   Se suben todos juntos; cada archivo se identifica por su carátula (código de pedido y proveedor).
+   ===================================================================================== */
+let PROP={}; try{ PROP=JSON.parse(localStorage.getItem(LS+'_prop')||'{}')||{}; if(typeof PROP!=='object') PROP={}; }catch(e){ PROP={}; }
+let PROP_LOG=[], PROP_UNID=[];
+function propsNow(){ const c=pedCode(); if(!PROP[c]||typeof PROP[c]!=='object') PROP[c]={}; return PROP[c]; }
+function saveProp(){ try{ localStorage.setItem(LS+'_prop',JSON.stringify(PROP)); }catch(e){ PROP_LOG.unshift({ok:false,t:'No se pudo guardar en el navegador (espacio lleno): '+e.message}); } }
+function parseNumAR(v){ if(typeof v==='number') return isFinite(v)?v:null; if(v==null) return null; let s=String(v).trim().replace(/[^\d,.\-]/g,''); if(!s||s==='-') return null;
+  if(s.includes(',')&&s.includes('.')){ s=s.lastIndexOf(',')>s.lastIndexOf('.')?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,''); }
+  else if(s.includes(',')) s=s.replace(/\./g,'').replace(',','.');
+  else if((s.match(/\./g)||[]).length>1||/^\d{1,3}\.\d{3}$/.test(s)) s=s.replace(/\./g,'');
+  const n=Number(s); return isFinite(n)?n:null; }
+const modeOf=a=>{ const m=new Map(); a.filter(x=>x!=null&&String(x).trim()!=='').forEach(x=>{ const k=String(x).trim(); m.set(k,(m.get(k)||0)+1); }); let b=null,c=0; m.forEach((v,k)=>{ if(v>c){c=v;b=k;} }); return b; };
+function matchSup(name){ if(!name) return null; const k=normN(name); if(!k) return null; const L=allSuppliers();
+  return L.find(n=>normN(n)===k)||L.find(n=>normN(n).length>=4&&(k.includes(normN(n))||normN(n).includes(k)))||null; }
+// índice del pedido: se busca cada fila por código (si es válido y único) y, si no, por descripción
+function pedIndex(){ const Q=equivalencias(), D=realData(), eq=[], no=[];
+  if(Q){ Q.eq.forEach(x=>eq.push({e:x.e,c:x.c,code:String(x.e.c),d:x.e.d})); Q.onlyE.forEach(i=>no.push({co:'ECOCLEAN',it:i,code:String(i.c),d:i.d})); Q.onlyC.forEach(i=>no.push({co:'CORPAL',it:i,code:String(i.c),d:i.d})); }
+  else { const k=Object.keys(D)[0]; D[k].items.forEach(i=>eq.push({e:i,c:null,co:k,code:String(i.c),d:i.d})); }
+  const mk=(L,key)=>{ const byC=new Map(), byD=new Map(); L.forEach(x=>{ const kc=key(x)+'|'+x.code; byC.set(kc,(byC.get(kc)||[]).concat([x])); byD.set(key(x)+'|'+normD(x.d),x); }); return {byC,byD}; };
+  const E=mk(eq,()=>''), N=mk(no,x=>x.co);
+  const find=r=>{ const I=r.kind==='eq'?E:N, pre=r.kind==='eq'?'':r.co; const l=validCode(r.c)?I.byC.get(pre+'|'+r.c):null; return (l&&l.length===1)?l[0]:(I.byD.get(pre+'|'+normD(r.d))||null); };
+  return {Q,eq,no,find,n:eq.length+no.length}; }
+function parseProp(wb,fname){
+  const sh=n=>{ const k=wb.SheetNames.find(s=>normN(s)===normN(n)); return k?XLSX.utils.sheet_to_json(wb.Sheets[k],{header:1,raw:true,defval:null}):null; };
+  const car=sh('CARATULA'); if(!car) throw new Error('no tiene la pestaña CARATULA: no es el Excel del pedido completado');
+  const kv={}; car.forEach(r=>{ if(r&&r[0]!=null&&r[1]!=null&&String(r[1]).trim()!=='') kv[normN(r[0])]=r[1]; });
+  const get=(...ks)=>{ for(const k of ks){ const v=kv[normN(k)]; if(v!=null&&String(v).trim()!=='') return String(v).trim(); } return ''; };
+  const code=get('Código'), pre=get('Proveedor'), rs=get('Razón social del proveedor');
+  const rows=[];
+  const read=(name,kind)=>{ const R=sh(name); if(!R) return; const hi=R.findIndex(r=>r&&r.some(v=>normN(v)==='INSUMO')); if(hi<0) return; const H=R[hi].map(v=>normN(v)), ix=t=>H.indexOf(normN(t));
+    const iC=ix('Código'), iD=ix('Insumo'), iP=ix(XLS_COLS[0]), iM=ix('Marca'), iPr=ix('Presentación'), iT=ix('Plazo de pago'), iV=ix('Validez oferta (días)'), iE=ix('Plazo de entrega (días)'), iO=ix('Observaciones'), iS=ix('Solo en');
+    if(iC<0||iP<0) throw new Error(`la pestaña ${name} no tiene las columnas “Código” y “${XLS_COLS[0]}” (no cambiar los títulos)`);
+    R.slice(hi+1).forEach(r=>{ if(!r||r[iC]==null||String(r[iC]).trim()==='') return; const raw=r[iP], p=parseNumAR(raw);
+      rows.push({c:String(r[iC]).trim(),d:iD>=0?String(r[iD]||'').trim():'',kind,co:iS>=0?String(r[iS]||'').trim().toUpperCase():'',p:p!=null&&p>0?Math.round(p*100)/100:null,bad:raw!=null&&String(raw).trim()!==''&&!(p>0),raw:raw==null?'':String(raw),
+        m:iM>=0?r[iM]??'':'',pr:iPr>=0?r[iPr]??'':'',t:iT>=0?r[iT]??'':'',v:iV>=0?r[iV]??'':'',e:iE>=0?r[iE]??'':'',o:iO>=0?r[iO]??'':''}); }); };
+  read('PEDIDO UNICO','eq'); read('CODIGOS NO EQUIVALENTES','no');
+  if(!rows.length) throw new Error('no se encontraron filas de ítems en PEDIDO ÚNICO ni en CODIGOS NO EQUIVALENTES');
+  const PI=pedIndex(), unk=rows.filter(r=>!PI.find(r));
+  const fnSup=String(fname||'').replace(/\.xlsx?$/i,'').replace(/^Propuesta_/i,'').replace(code||'§','').replace(/Pedido_Precios_AR\d{4}_\d{2}_\d{2}_version_\d+/i,'').replace(/[_\-]+/g,' ').trim();
+  const sup=(pre&&!/todos los invitados/i.test(pre)&&matchSup(pre))||matchSup(rs)||matchSup(fnSup)||null;
+  const pr=rows.filter(r=>r.p!=null);
+  const term=get('Plazo de pago (general)')||modeOf(pr.map(r=>r.t))||'';
+  const val=parseNumAR(get('Validez de la oferta (días)'))??parseNumAR(modeOf(pr.map(r=>r.v)));
+  const lt=parseNumAR(get('Plazo de entrega (días)'))??parseNumAR(modeOf(pr.map(r=>r.e)));
+  return {code,sup,cand:rs||(pre&&!/todos los invitados/i.test(pre)?pre:'')||fnSup,file:fname,rows:rows.filter(r=>r.p!=null||r.bad),nRows:rows.length,nP:pr.length,nBad:rows.filter(r=>r.bad).length,unk:unk.map(r=>r.c),
+    term,val,lt,cuit:get('CUIT'),contacto:[get('Contacto (nombre)'),get('Email de contacto'),get('Teléfono')].filter(Boolean).join(' · '),fecha:get('Fecha de la propuesta'),obsG:get('Observaciones generales')};
+}
+const isoLocal=ms=>{ const d=new Date(ms); const z=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`; };
+function storeProp(x,name,lastMod){
+  const P=propsNow(), k=normN(name), prev=P[k];
+  if(!allSuppliers().some(n=>normN(n)===k)){ st.ped.extra.push(name); }
+  const n=allSuppliers().find(z=>normN(z)===k)||name, pt=partOf(n); pt.inv=true; if(!pt.rec) pt.rec=isoLocal(lastMod||Date.now());
+  P[k]={n,file:x.file,up:Date.now(),rows:x.rows,nRows:x.nRows,nP:x.nP,nBad:x.nBad,unk:x.unk,term:x.term,val:x.val,lt:x.lt,cuit:x.cuit,contacto:x.contacto,fecha:x.fecha,obsG:x.obsG,codeOk:!x.code||x.code===pedCode()};
+  if(x.cuit){ const g=st.gl.sup[normN(n)]=st.gl.sup[normN(n)]||{}; if(!g.cuit) g.cuit=x.cuit; }
+  saveProp(); save(); return {n,replaced:!!prev};
+}
+async function uploadProps(files){
+  if(typeof XLSX==='undefined'){ PROP_LOG.unshift({ok:false,t:'No cargó la librería de Excel (sin conexión a cdnjs).'}); render(); return; }
+  for(const f of files){
+    try{ const x=parseProp(XLSX.read(await f.arrayBuffer(),{type:'array'}),f.name);
+      if(x.code&&x.code!==pedCode()){ PROP_LOG.unshift({ok:false,t:`${f.name}: es una propuesta del pedido ${x.code}, no del pedido en curso (${pedCode()}). No se cargó. Si es correcta, elegí ese pedido en “Grabados anteriores”.`}); continue; }
+      if(!x.sup){ PROP_UNID.push({x,lm:f.lastModified}); PROP_LOG.unshift({ok:false,t:`${f.name}: no se pudo identificar al proveedor (${x.cand||'sin nombre'}). Elegilo abajo, en “Archivos sin identificar”.`}); continue; }
+      const r=storeProp(x,x.sup,f.lastModified);
+      PROP_LOG.unshift({ok:true,t:`${f.name} → ${r.n}: ${x.nP} ítems cotizados${x.nBad?`, ${x.nBad} con precio ilegible`:''}${x.unk.length?`, ${x.unk.length} códigos que no están en el pedido`:''}${x.code?'':' (sin código de pedido en la carátula)'}${r.replaced?' · reemplazó la propuesta anterior de este proveedor':''}.`});
+    }catch(err){ PROP_LOG.unshift({ok:false,t:`${f.name}: ${err.message||err}`}); }
+  }
+  PROP_LOG=PROP_LOG.slice(0,40); render();
+}
+function buildFromProps(){
+  const P=propsNow(), list=Object.values(P); if(!list.length) throw new Error('no hay propuestas cargadas para este pedido');
+  const PI=pedIndex(), Q=PI.Q, out={}, M_=['ENERO','FEBRERO','MARZO','ABRIL','MAYO','JUNIO','JULIO','AGOSTO','SEPTIEMBRE','OCTUBRE','NOVIEMBRE','DICIEMBRE'], f=new Date(st.ped.fecha+'T12:00');
+  for(const co of Object.keys(realData())){
+    const D=DATA[co], idx=new Map(D.items.map((it,i)=>[it,i])), items=D.items.map(it=>({c:it.c,d:it.d,s:it.s,q:it.q,p:{}}));
+    list.forEach((x,k)=>x.rows.forEach(r=>{ if(r.p==null) return; const f=PI.find(r); if(!f) return; let it=null;
+      if(r.kind==='eq') it=Q?(co==='ECOCLEAN'?f.e:f.c):(f.co===co?f.e:null);
+      else if(f.co===co) it=f.it;
+      const i=it?idx.get(it):null; if(i!=null) items[i].p[k]=r.p; }));
+    out[co]={mes:`Mes Relevado: ${M_[f.getMonth()]} ${f.getFullYear()}`,sups:list.map(x=>({n:x.n,t:x.term||''})),items};
+    list.forEach(x=>{ const pf=perfOf(co,x.n); if(x.lt!=null) pf.lt=String(x.lt); if(x.val!=null) pf.val=String(x.val); });
+  }
+  allSuppliers().forEach(n=>{ if(!st.ped.extra.some(x=>normN(x)===normN(n))) st.ped.extra.push(n); }); // los invitados que no respondieron siguen en la lista (para marcar “No presentó”)
+  UNDO.push(core()); DATA=out; FILEINFO={name:`Propuestas recibidas · ${pedCode()} (${list.length} proveedores)`,ts:Date.now(),src:'propuestas'};
+  try{ localStorage.setItem(LS+'_data',JSON.stringify({data:DATA,info:FILEINFO})); }catch(e){}
+  addAmbas(); if(!DATA[st.co]) st.co=Object.keys(DATA)[0]; initCoSel(); save(); render();
+  return list.length;
+}
+function compulsaWB(){ const wb=XLSX.utils.book_new();
+  Object.entries(realData()).forEach(([co,D])=>{ const rows=[[`COMPULSA DE PRECIOS ${co} · ${pedCode()}`],['',D.mes||'','','Plazo de pago →',...D.sups.map(s=>s.t||'')],['Código','INSUMO','','Rubro',...D.sups.map(s=>s.n),'Cantidad','Mejor precio']];
+    D.items.forEach(it=>{ const ps=Object.values(it.p); rows.push([it.c,it.d,'',it.s||'',...D.sups.map((s,k)=>it.p[k]??''),it.q||0,ps.length?Math.min(...ps):'']); });
+    XLSX.utils.book_append_sheet(wb,aoaSheet(rows,[10,55,2,8,...D.sups.map(()=>14),10,12]),co); });
+  return XLSX.write(wb,{type:'array',bookType:'xlsx'}); }
+function exampleWB(){ // mismo archivo del pedido, completado por un proveedor inventado
+  const wb=XLSX.read(buildPedidoWB(pedCode(),'Proveedor Ejemplo S.A.'),{type:'array'}); let seed=7; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
+  const refP=new Map(); Object.values(realData()).forEach(D=>D.items.forEach(it=>{ const ps=Object.values(it.p); if(ps.length) refP.set(String(it.c),Math.min(...ps)); }));
+  const car=XLSX.utils.sheet_to_json(wb.Sheets.CARATULA,{header:1,defval:null}); car.splice(1,0,['ATENCIÓN','EJEMPLO — proveedor y precios inventados, solo para mostrar cómo se completa']); const fill={'Razón social del proveedor':'Proveedor Ejemplo S.A.','CUIT':'30-00000000-0','Contacto (nombre)':'Laura Gómez','Email de contacto':'ventas@proveedorejemplo.com.ar','Teléfono':'351 000-0000','Fecha de la propuesta':fd(isoToday()),'Plazo de pago (general)':'30-60','Validez de la oferta (días)':15,'Plazo de entrega (días)':5,'Observaciones generales':'Precios sin IVA. Entrega en planta incluida.'};
+  car.forEach(r=>{ if(r&&r[0]!=null&&fill[String(r[0]).trim()]!=null) r[1]=fill[String(r[0]).trim()]; }); wb.Sheets.CARATULA=aoaSheet(car,[30,70]);
+  ['PEDIDO UNICO','CODIGOS NO EQUIVALENTES'].forEach(n=>{ const ws=wb.Sheets[n]; if(!ws) return; const R=XLSX.utils.sheet_to_json(ws,{header:1,defval:''}); const H=R[0], iP=H.indexOf(XLS_COLS[0]);
+    R.slice(1).forEach(r=>{ const ref=refP.get(String(r[0])); if(ref==null||rnd()<0.25) return; r[iP]=Math.round(ref*(0.92+rnd()*0.26)); r[iP+1]=rnd()<0.5?'Marca propia':'Primera marca'; r[iP+2]='Según pedido'; r[iP+3]='30-60'; r[iP+4]=15; r[iP+5]=5; r[iP+6]=rnd()<0.1?'Consultar stock':''; });
+    wb.Sheets[n]=aoaSheet(R,(ws['!cols']||[]).map(c=>c.wch||12)); });
+  return XLSX.write(wb,{type:'array',bookType:'xlsx'}); }
+function renderProps(){
+  if(!$('prTbl')) return; const P=propsNow(), list=Object.values(P), V=vencimiento(), inv=allSuppliers().filter(n=>partOf(n).inv);
+  const late=list.filter(x=>{ const r=partOf(x.n).rec; return r&&new Date(r)>V.lim; }), pend=inv.filter(n=>!P[normN(n)]);
+  const tot=pedIndex().n;
+  $('prKpis').innerHTML=[kpi('Invitados',inv.length,''),kpi('Propuestas recibidas',list.length,`${list.length-late.length} en plazo${late.length?` · <b style="color:var(--bad)">${late.length} fuera de plazo</b>`:''}`),
+    kpi('Pendientes',pend.length,pend.length?(new Date()>V.lim?'<b style="color:var(--bad)">plazo vencido: no presentaron</b>':'todavía en plazo'):'—'),kpi('Ítems del pedido',tot,'filas a cotizar'),
+    kpi('Cobertura promedio',list.length?pct(list.reduce((a,x)=>a+x.nP,0)/list.length/Math.max(1,tot),0):'—','ítems cotizados por propuesta'),
+    kpi('Compulsa en uso',FILEINFO.src==='propuestas'?'Propuestas':'Archivo Excel',esc(FILEINFO.name).slice(0,60))].join('');
+  $('prLog').innerHTML=PROP_LOG.length?`<div class="small" style="max-height:160px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px 10px">${PROP_LOG.map(l=>`<div style="color:${l.ok?'var(--good)':'var(--bad)'}">${l.ok?'✔':'✖'} ${esc(l.t)}</div>`).join('')}</div>`:'';
+  $('prTbl').innerHTML=list.length?`<thead><tr><th>Proveedor</th><th>Archivo</th><th>Recibida</th><th class="n">Ítems cotizados</th><th class="n">Precio ilegible</th><th class="n">Códigos fuera del pedido</th><th>Plazo de pago</th><th class="n">Validez</th><th class="n">Entrega</th><th>CUIT / contacto</th><th></th></tr></thead><tbody>${list.sort((a,b)=>a.n.localeCompare(b.n)).map(x=>{ const r=partOf(x.n).rec, lt=r&&new Date(r)>V.lim;
+    return `<tr class="${lt?'lrow':''}"><td><b>${esc(x.n)}</b>${x.codeOk?'':'<div class="small" style="color:var(--bad)">código de pedido distinto</div>'}</td><td class="small">${esc(x.file)}<div class="muted">subido ${fdt(x.up)}</div></td><td class="small" style="white-space:nowrap">${r?esc(r.replace('T',' ')):'—'}<div>${lt?'<span class="late">FUERA DEL PLAZO</span>':'<b style="color:var(--good)">en plazo</b>'}</div></td><td class="n">${x.nP} de ${tot} (${pct(x.nP/Math.max(1,tot),0)})</td><td class="n">${x.nBad?`<span style="color:var(--bad)" title="${esc(x.rows.filter(r=>r.bad).slice(0,6).map(r=>r.c+': '+r.raw).join(' | '))}">${x.nBad}</span>`:'—'}</td><td class="n">${x.unk.length?`<span style="color:var(--bad)" title="${esc(x.unk.slice(0,10).join(', '))}">${x.unk.length}</span>`:'—'}</td><td>${esc(x.term||'sin dato')}</td><td class="n">${x.val!=null?fmt(x.val,0)+' d':'—'}</td><td class="n">${x.lt!=null?fmt(x.lt,0)+' d':'—'}</td><td class="small">${esc(x.cuit||'')}<div class="muted">${esc(x.contacto||'')}</div></td><td><button class="btn sec" style="padding:2px 8px" data-prdel="${esc(normN(x.n))}" title="Quita esta propuesta (por ejemplo, para volver a subir una versión corregida)">Quitar</button></td></tr>`; }).join('')}</tbody>`:'<tbody><tr><td class="muted">Todavía no se subió ninguna propuesta para este pedido.</td></tr></tbody>';
+  $('prPend').innerHTML=pend.length?`<div class="alert">${new Date()>V.lim?'<b>No presentaron (plazo vencido):</b>':'<b>Faltan recibir:</b>'} ${pend.map(esc).join(', ')}.</div>`:(inv.length?'<div class="alert good">✔ Se recibieron las propuestas de todos los invitados.</div>':'');
+  $('prUnid').innerHTML=PROP_UNID.length?`<div class="alert bad"><b>Archivos sin identificar:</b> elegí a qué proveedor corresponde cada uno.${PROP_UNID.map((u,i)=>`<div class="row" style="margin-top:6px"><span>${esc(u.x.file)} <span class="muted">(${esc(u.x.cand||'sin nombre')} · ${u.x.nP} ítems)</span></span><select class="in" data-prun="${i}"><option value="">— elegir proveedor —</option>${allSuppliers().map(n=>`<option>${esc(n)}</option>`).join('')}<option value="__new">➕ es un proveedor nuevo: “${esc(u.x.cand||'Proveedor nuevo')}”</option></select></div>`).join('')}</div>`:'';
+  document.querySelectorAll('[data-prdel]').forEach(b=>b.onclick=()=>{ delete propsNow()[b.dataset.prdel]; saveProp(); render(); });
+  document.querySelectorAll('[data-prun]').forEach(s=>s.onchange=()=>{ const u=PROP_UNID[+s.dataset.prun]; if(!u||!s.value) return; const nm=s.value==='__new'?(u.x.cand||'Proveedor nuevo'):s.value;
+    const r=storeProp(u.x,nm,u.lm); PROP_UNID.splice(+s.dataset.prun,1); PROP_LOG.unshift({ok:true,t:`${u.x.file} → ${r.n}: ${u.x.nP} ítems cotizados (asignado a mano).`}); render(); });
+  const bb=$('btnPrBuild'); bb.disabled=!list.length; bb.textContent=`✔ Armar la compulsa con las ${list.length} propuesta(s) recibida(s)`;
+  $('prBuildNote').innerHTML=FILEINFO.src==='propuestas'?`<span style="color:var(--good)">✔ El scoring, la Conclusión y las órdenes usan hoy las propuestas recibidas (${esc(FILEINFO.name)}).</span>`:`El scoring todavía usa el archivo de compulsa “${esc(FILEINFO.name)}”. Al armar la compulsa con las propuestas, se reemplazan sus precios; los ítems y cantidades del pedido se mantienen.`;
+}
+function initProps(){
+  const up=$('prUp'); if(!up) return;
+  up.onchange=e=>{ const fs=[...e.target.files]; e.target.value=''; uploadProps(fs); };
+  const dz=$('prDrop'); ['dragover','dragenter'].forEach(ev=>dz.addEventListener(ev,e=>{ e.preventDefault(); dz.classList.add('drag'); }));
+  ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{ e.preventDefault(); dz.classList.remove('drag'); }));
+  dz.addEventListener('drop',e=>{ const fs=[...(e.dataTransfer&&e.dataTransfer.files||[])].filter(f=>/\.xlsx?$/i.test(f.name)); if(fs.length) uploadProps(fs); });
+  $('btnPrBuild').onclick=()=>{ try{ const n=buildFromProps(); PROP_LOG.unshift({ok:true,t:`Compulsa armada con ${n} propuesta(s). Scoring, riesgo, conclusión y órdenes de compra ya están recalculados.`}); }catch(err){ PROP_LOG.unshift({ok:false,t:err.message}); } render(); };
+  $('btnPrEx').onclick=async()=>{ if(typeof XLSX==='undefined') return; $('prMsg').textContent=await saveFile(`Propuesta_${pedCode()}_Proveedor_Ejemplo.xlsx`,exampleWB()); };
+  $('btnPrComp').onclick=async()=>{ if(typeof XLSX==='undefined') return; $('prMsg').textContent=await saveFile(`Compulsa_consolidada_${pedCode()}.xlsx`,compulsaWB()); };
+}
+initProps();
+
 /* ---------- enganche con el render principal ---------- */
 const __render=render;
 render=function(){
   __render(); const R=window.__R; if(!R) return; let X=null;
   try{ X=riskModel(R); window.__X=X; }catch(e){ console.error(e); }
-  [()=>renderRisk(R,X),()=>renderDev(R,X),()=>renderWC(),()=>renderSynth(R,riskModel(R,'win')),()=>renderSupRisk(R,X),()=>renderOC(R),()=>glChecklist(R)].forEach(f=>{ try{f();}catch(e){console.error(e);} });
+  [()=>renderRisk(R,X),()=>renderDev(R,X),()=>renderWC(),()=>renderSynth(R,riskModel(R,'win')),()=>renderSupRisk(R,X),()=>renderOC(R),()=>renderProps(),()=>glChecklist(R)].forEach(f=>{ try{f();}catch(e){console.error(e);} });
 };
 
 if(!document.querySelector('#nav button[data-tab="'+st.tab+'"]')) st.tab='con';

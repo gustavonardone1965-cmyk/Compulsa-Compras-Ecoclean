@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Compulsa v3 · Scoring, Riesgo y Desarrollo de Proveedores</title>
+<title>Compulsa de Precios · Equipo de Compras</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <style>
@@ -98,9 +98,10 @@ select.sel{padding:5px 8px;border:1px solid #cfd6dd;border-radius:6px;font:inher
 .tab{display:none}.tab.on{display:block}
 .weights{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 .dn-row{display:flex;flex-wrap:wrap;gap:18px}.dn{flex:1;min-width:330px}.dn-t{font-weight:600;font-size:13px;margin-bottom:4px}.dn-b{display:flex;gap:12px;align-items:center}
-.dn-l{list-style:none;margin:0;padding:0;font-size:12.5px;flex:1}.dn-l li{display:flex;align-items:center;gap:6px;padding:2px 0}.dn-l .sw{width:11px;height:11px;border-radius:3px;flex:none}.dn-l .nm{flex:1}.dn-l .mny{color:#666;min-width:96px;text-align:right}
+.dn-l{list-style:none;margin:0;padding:0;font-size:12.5px;flex:1}.dn-l li{display:flex;align-items:center;gap:6px;padding:2px 0}.dn-l .sw{width:11px;height:11px;border-radius:3px;flex:none}.dn-l .nm{flex:1}.dn-l .mny{color:#666;min-width:96px;text-align:right}.dn-l li.dn-tot{border-top:1.5px solid #333;margin-top:4px;padding-top:5px;font-weight:700}.dn-l li.dn-tot .mny{color:#191919}
+.capbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#eef4ff;border:1px solid #c7d7fe;border-radius:10px;padding:8px 12px;margin:0 0 10px}.capbar select{font-size:15px;font-weight:700;padding:4px 8px}
 .mtr-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:12px}.mtr-h{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}.mtr-b{position:relative;height:12px;background:#eef2f6;border-radius:4px}.mtr-b>div{height:12px;border-radius:4px}.mtr-b>i{position:absolute;top:-4px;height:20px;border-left:2px dashed #111}
-.hb{display:flex;flex-direction:column;gap:6px}.hb-r{display:grid;grid-template-columns:minmax(180px,1.3fr) 2fr minmax(150px,auto);gap:10px;align-items:center;font-size:13px}.hb-t{background:#eef2f6;border-radius:4px;height:16px}.hb-t>div{height:16px;border-radius:0 4px 4px 0;background:#9aa4b2}.hb-r.rec .hb-t>div{background:#257de0}.hb-r.rec .hb-n{font-weight:700}.hb-v{display:flex;gap:8px;justify-content:flex-end}
+.hb{display:flex;flex-direction:column;gap:6px}.hb-v{flex-wrap:wrap}.hb-v .va{order:3;flex-basis:100%;text-align:right;font-size:11px;color:#666}.hb-r{display:grid;grid-template-columns:minmax(180px,1.3fr) 2fr 200px;gap:10px;align-items:center;font-size:13px}.hb-t{background:#eef2f6;border-radius:4px;height:16px}.hb-t>div{height:16px;border-radius:0 4px 4px 0;background:#9aa4b2}.hb-r.rec .hb-t>div{background:#257de0}.hb-r.rec .hb-n{font-weight:700}.hb-v{display:flex;gap:8px;justify-content:flex-end}
 .ngrp{align-self:center;font-size:10px;letter-spacing:.06em;color:#8a97a6;font-weight:700;padding:0 4px 0 12px;border-left:1px solid var(--line);white-space:nowrap}
 .stepbar{border:1px solid #c9d6e3;background:#f6f9fc;border-radius:10px;padding:10px 14px;margin-bottom:14px}.sb-h{display:flex;gap:10px;align-items:baseline;margin-bottom:6px}.sb-h b{font-size:17px;color:var(--pri)}.sb-g{font-size:11px;font-weight:700;letter-spacing:.05em;color:#fff;background:#0b3d91;border-radius:5px;padding:2px 8px}
 .sb-r{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 16px;font-size:13px;line-height:1.45}.sb-r span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.05em;color:#5a6b7d;text-transform:uppercase}
@@ -119,6 +120,8 @@ select.sel{padding:5px 8px;border:1px solid #cfd6dd;border-radius:6px;font:inher
 .cf-x{margin-top:10px;border-radius:8px;padding:8px 12px;font-size:13.5px;background:#eaf2ff;border:1px solid #b9d0ff}.cf-x.warn{background:#fff7ea;border-color:#f2c48a}.cf-x.done{background:#f1faf3;border-color:#9fd8ae}.cf-x .btn{padding:3px 12px;margin-left:6px}
 .cflow.compact .cf-s{min-width:120px;padding:6px 8px}.cflow.compact .cf-x{font-size:13px}
 .apibtn{font-size:16px !important;font-weight:800 !important;padding:12px 22px !important;background:#d97706 !important;color:#fff !important;border-radius:10px !important;box-shadow:0 0 0 4px rgba(217,119,6,.25);letter-spacing:.01em}.apibtn:hover{background:#b45309 !important}.apibtn:disabled{opacity:.75}
+.tab[data-p="eva"],.tab[data-p="dev"],.tab[data-p="sup"],.tab[data-p="itm"]{display:none!important}
+.fx p,.fx li{line-height:1.6}.okrow{background:#f1faf3}.fx ul{margin:4px 0 8px 18px}
 .dropz{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:2px dashed #9aa4b2;border-radius:10px;padding:12px 14px;background:#f8fafc}.dropz.drag{background:#dbeafe;border-color:#257de0}.flowmap{margin:8px 0 12px;font-size:13px;line-height:2}.flowmap span{background:#eef2f6;border-radius:6px;padding:3px 8px;white-space:nowrap}
 .syn{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}@media(max-width:900px){.syn{grid-template-columns:1fr}}.syn-l{margin:0;padding:0;list-style:none;line-height:1.55}.syn-l li{margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #eef2f6}.syn-w{margin-top:2px}.syn-a{margin-top:4px;background:#eef6ff;border-radius:6px;padding:4px 8px}.syn-a span{font-weight:700;color:#0b3d91}
 @media(max-width:900px){.weights{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -200,7 +203,7 @@ a.btn.sec{background:#e8edf2;color:var(--pri)}
 <body>
 <header>
   <div>
-    <h1>Compulsa de Precios — Pedido, Scoring y Riesgo</h1>
+    <h1>Compulsa de Precios — Pedido, análisis y órdenes de compra</h1>
     <div class="sub" id="hdrSub"></div>
   </div>
   <div class="hctl">
@@ -260,7 +263,7 @@ a.btn.sec{background:#e8edf2;color:var(--pri)}
   <section class="card concard"><h2>Acciones a seguir</h2><ol class="steps" id="conAct"></ol></section>
   <section class="card concard"><h2>Qué pedirle a cada uno de los demás para igualar o mejorar</h2><div id="conOthers"></div></section>
   <section class="card concard"><h2>📍 Dónde está la compulsa</h2><div id="conFlow"></div></section>
-  <p class="foot">Las demás pestañas tienen el detalle de cada cálculo. Esta pestaña se actualiza sola con cada cambio: pesos, estrellas, datos cargados, propuestas recibidas, tasa de la API, empresa y rubro.</p>
+  <p class="foot">Las demás pestañas tienen el detalle de cada cálculo. Esta pestaña se actualiza sola con cada cambio: pesos, datos cargados, propuestas recibidas, tasa de la API, empresa y rubro.</p>
 </div>
 
 <!-- ===== PEDIDO DE PRECIOS (etapa 1 del Word) ===== -->
@@ -357,11 +360,43 @@ a.btn.sec{background:#e8edf2;color:var(--pri)}
       <button class="btn" id="btnCpMail">Copiar asunto y cuerpo</button>
       <button class="btn sec" id="btnCpTo">Copiar destinatarios</button>
       <a class="btn sec" id="lnkMail" href="#" style="text-decoration:none">Abrir en mi correo</a>
-      <button class="btn sec" id="btnCpClaude">Copiar instrucción para que Claude lo envíe</button>
+      <button class="btn sec" id="btnCpClaude" style="display:none">Copiar instrucción para que Claude lo envíe</button>
     </div>
     <div id="mailMsg" class="small" style="margin-top:6px"></div>
+    <div class="upbox" id="gmBox" style="margin-top:16px;border:2px solid #c5221f33;background:#fff8f7">
+      <h3 style="margin:0 0 4px;font-size:16px;color:#c5221f">✉ Enviar las invitaciones desde el Gmail de Compras</h3>
+      <div class="small" style="margin:0 0 8px"><b>Cuenta de Compras:</b> <code id="gmAcctShow">comprasecoclean@gmail.com</code> · hay dos formas de enviar: <b>Opción A</b> (funciona hoy, sin conector) y <b>Opción B</b> (automática, con el conector de Gmail, para cuando exista la cuenta).</div>
+      <h4 style="margin:6px 0 4px">Opción A · Abrir cada mail en Gmail (sin conector)</h4>
+      <p class="small" style="margin:0 0 8px">Sin instalar nada ni conectar nada: para cada proveedor, el botón <b>“Abrir en Gmail”</b> abre un mail nuevo en el Gmail de Compras con el destinatario, el asunto y el cuerpo ya escritos. Solo falta adjuntar su Excel y apretar Enviar.</p>
+      <div class="sbox"><b>Cómo se hace:</b>
+        <ol style="margin:4px 0 0">
+          <li>Iniciá sesión en el navegador con la cuenta de Gmail de Compras y escribila acá: <input class="in" id="gmAcct" placeholder="comprasecoclean@gmail.com" style="width:260px" title="Cuenta de Gmail desde la que se envían las invitaciones. Si tenés varias cuentas abiertas, Gmail usa esta"></li>
+          <li>Tocá <b>“⬇ Excel de todos los proveedores (ZIP)”</b>: baja un archivo por proveedor, con su nombre (por ejemplo <code>Hipec_…xlsx</code>). Descomprimilo en una carpeta.</li>
+          <li>En la tabla, tocá <b>“Abrir en Gmail”</b> en cada proveedor: se abre el mail listo. <b>Adjuntá el Excel con su nombre</b> (arrastrándolo al mail) y enviá.</li>
+          <li>Tildá <b>“Enviado”</b>. Cuando estén todos, el paso “Invitar y enviar” del circuito queda hecho solo.</li>
+        </ol></div>
+      <div class="row" style="gap:10px;margin:8px 0"><button class="btn xl" id="btnGmZip" style="background:#c5221f" title="Descarga un ZIP con un Excel del pedido por proveedor invitado, con la carátula a su nombre">⬇ Excel de todos los proveedores (ZIP)</button><span id="gmZipMsg" class="small"></span></div>
+      <div class="tbl-wrap" style="max-height:420px"><table id="gmTbl"></table></div>
+      <div id="gmOut" class="small" style="margin-top:6px"></div>
+      <div class="row" style="margin-top:6px"><button class="btn sec" id="btnGmUse" title="Carga la cuenta de Compras como email del emisor y como email destino de las propuestas (sección E, arriba)">Usar la cuenta de Compras como emisor y destino de las propuestas</button></div>
 
-    <div class="upbox smtpbox" style="margin-top:16px">
+      <h4 style="margin:16px 0 4px">Opción B · Borradores automáticos con el conector de Gmail (preparada para cuando exista la cuenta)</h4>
+      <p class="small" style="margin:0 0 6px">Con el conector, la página crea en el Gmail de Compras <b>un borrador por proveedor con su Excel ya adjunto</b>. Después se revisan y se envían desde Gmail → Borradores. Nada se envía solo.</p>
+      <div class="sbox"><b>Para dejarla funcionando (una sola vez, cuando exista la cuenta):</b>
+        <ol style="margin:4px 0 0">
+          <li>Crear la cuenta de Gmail del área, por ejemplo <b>comprasecoclean@gmail.com</b>, con verificación en dos pasos. Es la casilla que envía las invitaciones y recibe las propuestas.</li>
+          <li>Con el usuario de Claude que va a operar la compulsa: claude.ai → Configuración → Conectores → <b>Gmail → Conectar</b>. En la pantalla de Google, <b>elegir la cuenta comprasecoclean@gmail.com</b> (no la personal). Si ya hay un Gmail personal conectado, desconectarlo primero o usar un usuario de Claude del área.</li>
+          <li>Abrir esta página dentro de claude.ai y tocar <b>“Revisar conexión”</b>. La primera vez que se crean borradores, Claude pide permiso para que la página use Gmail: elegir <b>“Permitir”</b>.</li>
+          <li>Hacer una prueba con un solo proveedor invitado (por ejemplo, tu propio email) antes de la primera compulsa real.</li>
+        </ol></div>
+      <div id="gmcStatus" class="small" style="margin:8px 0"></div>
+      <div class="row" style="gap:10px"><button class="btn xl" id="btnGmc" style="background:#c5221f" title="Crea en el Gmail conectado un borrador por proveedor invitado con email, con su Excel del pedido adjunto. No envía nada">✉ Crear borradores con el conector</button>
+        <button class="btn sec" id="btnGmcChk" title="Vuelve a revisar si el conector de Gmail está conectado y qué permite hacer">Revisar conexión</button></div>
+      <div id="gmcOut" style="margin-top:8px"></div>
+    </div>
+
+
+    <div class="upbox smtpbox" style="display:none">
       <h3 style="margin:0 0 4px;font-size:16px;color:var(--pri)">Envío automático de las invitaciones desde el correo de la empresa</h3>
       <p class="small" style="margin:0 0 10px">Con este método se manda <b>un mail a cada proveedor invitado, con su propio Excel adjunto</b>, desde la casilla corporativa, sin tener que armar los mails uno por uno. La página prepara todo en un archivo ZIP; un programa que corre en tu computadora hace el envío.</p>
 
@@ -602,9 +637,33 @@ a.btn.sec{background:#e8edf2;color:var(--pri)}
     <h3 style="font-size:15px;margin:18px 0 8px">Resto de los proveedores</h3>
     <div id="reneg"></div>
   </section>
+  <section class="card"><h2>Argumentos de la economía para la ronda</h2><p class="desc">Qué movimientos de precios, dólar, tasas y expectativas respaldan pedir descuentos, y cuáles anticipan pedidos de aumento. Úsalos junto con el detalle ítem por ítem de arriba.</p><div id="negMacro"></div></section>
 </div>
 
 <!-- ===== FINANCIERO ===== -->
+<div class="tab" data-p="krj">
+  <div class="guide"><b>Qué hay acá:</b> la estrategia de compra y de inventario de cada ítem de esta compulsa, según el cuadrante de la matriz de Kraljic donde cae, y de cada proveedor según los ítems que se le compran. (1) Cómo se clasifica y qué hacer en cada cuadrante; (2) parámetros de inventario (editables); (3) tabla ítem por ítem con cuadrante, proveedor asignado, política de stock, punto de pedido, lote y acciones; (4) estrategia por proveedor. Se recalcula sola con cada cambio (propuestas, rubro, tope) y se exporta a Excel.</div>
+  <section class="card">
+    <div class="row" style="justify-content:space-between;align-items:flex-start">
+      <div style="flex:1;min-width:420px"><h2>Estrategia de compra e inventario por ítem y proveedor (matriz de Kraljic)</h2>
+        <p class="small" style="margin:4px 0 0">Cada ítem con cantidad a comprar se ubica en un cuadrante según dos ejes: <b>impacto en el gasto</b> (alto = ítems que, ordenados de mayor a menor gasto, suman el primer 80% del gasto, a mejor precio) y <b>riesgo de abastecimiento</b> (alto = una sola cotización válida, o solo dos con una diferencia de precio de más de 1,5 veces). El cuadrante define la relación con el proveedor, la forma de comprar y la política de stock.</p></div>
+      <div style="text-align:right"><button class="btn xl" id="btnKrjXls" title="Descarga un Excel con la estrategia por ítem, por proveedor, las reglas de cada cuadrante y los parámetros usados">⬇ Excel de estrategia por ítem</button><div id="krjDl" class="small" style="margin-top:4px"></div>
+        <div style="margin-top:6px"><a class="lnk" onclick="goTab('rsk')" title="Volver a la matriz de Kraljic resumida en Riesgo y dependencia">← Volver a la matriz resumida (paso 4)</a></div></div>
+    </div>
+    <div id="krjKpis" class="grid g6" style="margin:12px 0"></div>
+  </section>
+  <section class="card"><h2>1 · Qué hacer en cada cuadrante</h2><p class="desc">Reglas de compra e inventario de cada cuadrante. Son las que se aplican, ítem por ítem, en la tabla de la sección 3.</p><div id="krjPlay"></div></section>
+  <section class="card"><h2>2 · Parámetros de inventario (editables)</h2><div id="krjPar"></div></section>
+  <section class="card">
+    <div class="row" style="justify-content:space-between"><h2>3 · Estrategia ítem por ítem</h2>
+      <div class="row"><span class="small">Cuadrante:</span><span id="krjF"></span><input class="in t" id="krjSearch" placeholder="Buscar insumo, código o proveedor…" style="width:240px" title="Filtra la tabla por insumo, código o proveedor"></div></div>
+    <p class="desc">Ordenada por gasto, de mayor a menor. Proveedor asignado = el de las órdenes de compra recomendadas (paso 7, con el tope elegido). Unidades de stock calculadas con la demanda diaria = cantidad de la compulsa ÷ días que cubre. Pasá el mouse por los encabezados para ver cada fórmula.</p>
+    <div class="tbl-wrap" style="max-height:700px"><table id="krjTbl"></table></div>
+    <div id="krjNoq" style="margin-top:8px"></div>
+  </section>
+  <section class="card"><h2>4 · Estrategia por proveedor</h2><p class="desc">Cómo gestionar a cada proveedor según los cuadrantes de los ítems que se le compran (manda el cuadrante más exigente: estratégico → cuello de botella → apalancamiento → rutinario).</p><div class="tbl-wrap" style="max-height:none" id="krjSup"></div></section>
+</div>
+
 <div class="tab" data-p="fin">
   <div class="guide"><b>Qué se ve acá:</b> el detalle del cálculo económico-financiero. Escenarios de adjudicación con su costo nominal y en valor actual; el capital de trabajo y el costo financiero de cada propuesta (plazo, stock, anticipo, IVA); y todas las variables macro de la API, con la tasa de descuento que se usa, el registro de consultas y la carga manual si no hay conexión.</div>
   <section class="card">
@@ -635,11 +694,12 @@ a.btn.sec{background:#e8edf2;color:var(--pri)}
       <span class="small" id="rateUsed"></span>
     </div>
     <div id="macroInsights" style="margin-top:8px"></div>
+    <div id="macroUse" style="margin-top:10px"></div>
     <details style="margin-top:8px"><summary class="small" style="cursor:pointer">Registro de la última consulta (fuente por fuente)</summary>
       <div class="tbl-wrap" style="max-height:260px;margin-top:8px" id="apiLog"></div></details>
     <details style="margin-top:6px"><summary class="small" style="cursor:pointer">Cargar valores a mano (sin conexión)</summary>
       <div class="row small" style="margin-top:8px" id="manualMacro"></div></details>
-    <p class="foot">Fuentes en cascada: BCRA v4 → ArgentinaDatos / DolarAPI / TEA calculada desde TNA. 2 intentos por fuente, validación de rango y fecha, actualización cada 15 min y reintento automático a los 2 min si algo falla.</p>
+    <p class="foot">Se consultan solo 4 variables (5 si se elige BADLAR). Fuentes en cascada: BCRA v4 → ArgentinaDatos / DolarAPI / TEA calculada desde TNA. 2 intentos por fuente, validación de rango y fecha, actualización cada 15 min y reintento automático a los 2 min si algo falla.</p>
   </section>
 </div>
 
@@ -699,7 +759,7 @@ a.btn.sec{background:#e8edf2;color:var(--pri)}
     <h2>B · Tope de dependencia por proveedor</h2>
     <p class="desc">Ningún proveedor debería concentrar más del tope del gasto del alcance elegido. Referencias habituales en compras: revisar a todo proveedor que supere el 25–30% del gasto. Si un proveedor supera el tope, la página pasa al siguiente mejor proveedor los ítems que menos encarecen la compra, uno por uno.</p>
     <h3 style="margin:6px 0">Cuánto cuesta cada forma de adjudicar</h3><div id="rkScen"></div>
-    <div class="row" style="margin-top:12px"><label>Tope de dependencia <input class="in" id="rkCap" title="Participación máxima en el gasto que se acepta para un solo proveedor. Si alguno la supera, se reasignan ítems al siguiente mejor" type="number" min="10" max="100" step="5" style="width:70px"> %</label><span class="small muted">Con 100% no se aplica tope.</span></div>
+    <div class="row" style="margin-top:12px"><label>Tope de dependencia <select class="in" id="rkCap" title="Participación máxima del gasto que puede tener un solo proveedor. 100% = sin límite"></select> %</label><span class="small muted">100% = sin límite.</span></div>
     <div id="rkCapOut" style="margin-top:10px"></div>
   </section>
   <section class="card">
@@ -710,6 +770,11 @@ a.btn.sec{background:#e8edf2;color:var(--pri)}
   <section class="card">
     <h2>D · Ítems con una sola fuente</h2>
     <div id="rkSingle"></div>
+  </section>
+  <section class="card">
+    <h2>E · Riesgo de precio: qué variables pueden mover los precios</h2>
+    <p class="desc">Movimientos de la economía que pueden hacer que los proveedores pidan aumentos (▲ guardia alta) o que dan argumentos legítimos para pedir descuentos (▼). Se calcula con la historia de los mismos datos que trae la API (inflación, dólar, TAMAR y REM) y, si se cargan, con el IPIM y la paritaria.</p>
+    <div id="rkPrice"></div>
   </section>
   <section class="card">
     <h2>Datos de riesgo de cada proveedor</h2>
@@ -749,7 +814,8 @@ a.btn.sec{background:#e8edf2;color:var(--pri)}
     <div class="row" style="justify-content:space-between;align-items:flex-start">
       <div style="flex:1;min-width:420px"><h2>¿Con qué criterio se arman las órdenes?</h2>
         <div class="row"><select class="in" id="ocSel" style="font-size:15px;padding:8px;max-width:640px" title="Elegí el criterio de adjudicación: la matriz y las órdenes se regeneran al instante. La opción con ★ es la que manda la Conclusión"></select>
-        <label id="ocCapIBox">Tope flexible <input class="in" id="ocCapI" type="number" min="10" max="100" step="5" style="width:64px" title="Participación máxima de un proveedor para la opción intermedia (más alta que el tope recomendado)"> %</label></div>
+        <label title="Participación máxima del gasto para un solo proveedor en la opción recomendada. Es el mismo tope de Riesgo y dependencia">Tope por proveedor <select class="in" id="ocCap"></select></label>
+        <label id="ocCapIBox" style="display:none">Tope flexible <input class="in" id="ocCapI" type="number" min="10" max="100" step="5" style="width:64px" title="Participación máxima de un proveedor para la opción intermedia (más alta que el tope recomendado)"> %</label></div>
         <p class="small muted" style="margin:6px 0 0">La recomendada (★) es la obligatoria para emitir órdenes: tiene en cuenta precio, plazo de pago y dependencia. Las demás sirven para comparar y negociar. Hacé clic en una fila de la tabla para elegirla.</p></div>
       <div style="text-align:right"><button class="btn xl" id="btnOcXls" title="Descarga un Excel con el resumen, la matriz ítem × proveedor, un borrador de orden de compra por proveedor y los ítems sin cotización">⬇ Excel de órdenes de compra</button><div id="ocDl" class="small" style="margin-top:4px"></div></div>
     </div>
@@ -764,10 +830,98 @@ a.btn.sec{background:#e8edf2;color:var(--pri)}
   </section>
   <section class="card"><h2>Ítems sin proveedor asignado</h2><div id="ocNoq"></div></section>
   <details class="card"><summary><b>¿Cómo se arma?</b></summary><div class="small" style="line-height:1.6;margin-top:8px">
-    <p>Se toman los ítems con cantidad a comprar del alcance elegido y los proveedores que presentaron dentro de plazo. Para cada ítem se asigna un único proveedor según la opción elegida: <b>Recomendada</b> (la de la Conclusión: todo al ganador del scoring, repartiendo ítems si supera el tope de dependencia); <b>Máximo ahorro negociado</b> (el ganador iguala el mejor precio de otros en sus ítems: requiere su aceptación); <b>Mínimo costo total</b> (cada ítem al proveedor de menor costo con plazo de pago, sin límite de dependencia); <b>Intermedio</b> (como la recomendada pero con un tope más alto, editable); <b>Todo al ganador</b> a precios actuales. Son los mismos cálculos del gráfico “Cuánto cuesta cada forma de adjudicar”, así que los montos coinciden. Las cotizaciones a más de 3× el mejor precio del ítem no se usan (probable error de presentación).</p>
+    <p>Se toman los ítems con cantidad a comprar del alcance elegido y los proveedores que presentaron dentro de plazo. Para cada ítem se asigna un único proveedor según la opción elegida: <b>Recomendada</b> (la de la Conclusión: todo al ganador del scoring, repartiendo ítems si supera el tope de dependencia); <b>Máximo ahorro negociado</b> (el ganador iguala el mejor precio de otros en sus ítems: requiere su aceptación); <b>Mínimo costo total</b> (cada ítem al proveedor de menor costo con plazo de pago, sin límite de dependencia); <b><b>Todo al ganador</b> a precios actuales. Son los mismos cálculos del gráfico “Cuánto cuesta cada forma de adjudicar”, así que los montos coinciden. Las cotizaciones a más de 3× el mejor precio del ítem no se usan (probable error de presentación).</p>
     <p>El precio de la orden es el cotizado por el proveedor (sin IVA). Si se cargó flete a cargo nuestro, el escenario lo considera para elegir, pero la orden muestra el precio de la cotización. Los plazos de pago son los cotizados.</p>
     <p>El Excel trae un borrador de orden por proveedor (una pestaña cada uno): revisalo y pasalo al sistema de compras.</p>
   </div></details>
+</div>
+
+
+<div class="tab" data-p="ocx">
+  <div class="guide"><b>Qué se ve acá:</b> las órdenes de compra que salen del <b>mix óptimo sin tope</b> de la Conclusión: cada ítem al proveedor con la oferta de menor valor actual, sin límite de participación por proveedor. Es una vista aparte, de referencia, para ver cómo habría que emitir las órdenes para lograr el mínimo costo. Las órdenes a emitir siguen siendo las de la pestaña 7 (recomendada ★), salvo que el comprador decida otra cosa.</div>
+  <section class="card">
+    <div class="row" style="justify-content:space-between;align-items:flex-start">
+      <div style="flex:1;min-width:420px"><h2>Órdenes de compra con el mix óptimo (mínimo costo en valor actual)</h2>
+        <p class="small" style="margin:4px 0 0">Criterio: para cada ítem con cantidad a comprar, se elige la cotización válida de menor valor actual (precio ajustado por plazo de pago y condiciones financieras, descontado a la TAMAR). No se aplica tope por proveedor. Las cantidades y precios de la orden son los cotizados (sin IVA).</p></div>
+      <div style="text-align:right"><button class="btn xl" id="btnOcxXls" title="Descarga un Excel con el resumen, la matriz ítem × proveedor del mix óptimo y un borrador de orden de compra por proveedor">⬇ Excel de órdenes del mix óptimo</button><div id="ocxDl" class="small" style="margin-top:4px"></div>
+        <div style="margin-top:6px"><a class="lnk" onclick="goTab('oc')" title="Ir a las órdenes de compra recomendadas">→ Ver las órdenes recomendadas (paso 7)</a></div></div>
+    </div>
+    <div class="grid g6" id="ocxKpis" style="margin:12px 0"></div><div id="ocxMsg"></div>
+  </section>
+  <section class="card"><h2>Ítems sin proveedor asignado</h2><div id="ocxNoq"></div></section>
+  <section class="card"><h2>Órdenes de compra por proveedor · mix óptimo</h2><div class="tbl-wrap" style="max-height:none" id="ocxSup"></div></section>
+  <section class="card">
+    <div class="row" style="justify-content:space-between"><h2>Matriz ítem × proveedor · mix óptimo (cantidades a comprar)</h2><input class="in t" id="ocxSearch" placeholder="Buscar insumo o código…" style="width:240px" title="Filtra las filas de la matriz por nombre o código del insumo"></div>
+    <p class="desc">Celda verde = a quién se le compra en el mix óptimo y cuántas unidades (pasá el mouse para ver precio y total). La columna “En la recomendada” muestra a quién se le compra ese ítem en las órdenes recomendadas (paso 7); en naranja, los ítems que cambian de proveedor.</p>
+    <div class="tbl-wrap" style="max-height:640px"><table id="ocxMat"></table></div>
+  </section>
+</div>
+
+<div class="tab" data-p="frm">
+  <div class="guide"><b>Qué hay acá:</b> todas las fórmulas que usa la página para llegar a la conclusión, explicadas en palabras y con un ejemplo calculado con los datos actuales (se actualiza solo). Sirve para auditar cualquier número de las otras pestañas.</div>
+  <section class="card"><h2>Ejemplo con los datos actuales</h2><div id="frmEx"></div></section>
+  <section class="card fx"><h2>1 · Puntaje total (scoring)</h2>
+    <p><b>Puntaje total</b> = Σ (peso del pilar × puntaje del pilar) ÷ Σ pesos. Seis pilares, cada uno de 0 a 100: Precio, Económico, Calidad, Nivel de servicio, Financiero y Riesgo. Los pesos se eligen en Scoring (por defecto 40/10/15/15/10/10).</p>
+    <p><b>Dato faltante:</b> si un pilar no tiene datos para un proveedor, toma el <b>puntaje neutro</b> (60 por defecto, editable en Datos), igual para todos: no premia ni castiga.</p>
+    <p><b>Puede ganar</b> solo quien cotiza al menos la <b>cobertura mínima</b> (20% por defecto) de los ítems a comprar. Los que cotizan menos aparecen como “proveedores de nicho”.</p></section>
+  <section class="card fx"><h2>2 · Pilar Precio: el índice de precio</h2>
+    <div class="alert" style="margin:0 0 10px"><b>En una frase:</b> el índice de precio dice <b>cuántas veces el mejor precio del mercado paga, en promedio, quien le compra a ese proveedor</b>. Índice 1,00 = siempre fue el más barato; 1,15 = en promedio está 15% por encima del mejor precio de cada ítem. <b>Cuanto más bajo el índice, mejor.</b> El puntaje del pilar (100 ÷ índice) va al revés: <b>cuanto más alto el puntaje, mejor</b>.</div>
+    <p><b>Cómo se calcula, paso a paso:</b></p>
+    <ol>
+      <li>Se toman los ítems que el proveedor cotizó y que también cotizó al menos otro proveedor (si nadie más lo cotizó, no hay con qué comparar).</li>
+      <li>En cada ítem: <b>relación = su precio ÷ el mejor precio de ese ítem</b>. Si es el más barato, la relación es 1,00; si cobra 20% más que el mejor, 1,20. Más de 3,00 se cuenta como 3,00 (probable error de presentación o unidad).</li>
+      <li>Cada ítem pesa <b>3</b> si tiene cantidad a comprar este mes y <b>1</b> si no: importa más ser competitivo en lo que de verdad se compra.</li>
+      <li><b>Índice = promedio geométrico ponderado</b> de esas relaciones: exp( Σ peso × ln(relación) ÷ Σ pesos ).</li>
+      <li><b>Puntaje Precio = 100 ÷ índice</b>. Índice 1,00 → 100 puntos; 1,25 → 80; 2,00 → 50.</li>
+    </ol>
+    <p><b>Ejemplo concreto.</b> Un proveedor cotiza 3 ítems:</p>
+    <div class="tbl-wrap" style="max-height:none;max-width:760px"><table><thead><tr><th>Ítem</th><th class="n">Su precio</th><th class="n">Mejor precio</th><th class="n">Relación</th><th class="n">Peso</th></tr></thead><tbody>
+      <tr><td>Detergente x 5 L (se compra)</td><td class="n">$ 10.000</td><td class="n">$ 10.000</td><td class="n">1,00</td><td class="n">3</td></tr>
+      <tr><td>Lavandina x 5 L (se compra)</td><td class="n">$ 6.000</td><td class="n">$ 5.000</td><td class="n">1,20</td><td class="n">3</td></tr>
+      <tr><td>Guantes (no se compra este mes)</td><td class="n">$ 1.500</td><td class="n">$ 1.000</td><td class="n">1,50</td><td class="n">1</td></tr></tbody></table></div>
+    <p>Índice = exp( (3 × ln 1,00 + 3 × ln 1,20 + 1 × ln 1,50) ÷ 7 ) = exp( 0,952 ÷ 7 ) = <b>1,146</b> → en promedio paga 14,6% más que el mejor precio → <b>puntaje Precio 87,3</b>.</p>
+    <p><b>¿Por qué geométrico y no un promedio común?</b> Porque las relaciones son proporciones (“tantas veces más caro”) y el promedio geométrico las promedia como proporciones: un ítem muy desfasado no tapa a todos los demás. Ejemplo: tres ítems con relaciones 1,00 / 1,00 / 3,00 (pesos 3, 3, 1) dan un promedio común de 1,29 pero un índice geométrico de 1,17: el proveedor es el más barato en lo importante y caro en un solo ítem menor. Además, no depende de si el ítem vale $ 100 o $ 100.000: compara competitividad, no tamaño de la compra (eso lo mide el pilar Económico).</p>
+    <p><b>Dónde se ve:</b> en el <b>paso 3 · Scoring</b>, columna <b>Precio</b> de la matriz: el número grande es el puntaje (100 ÷ índice) y debajo dice <b>“índ.”</b> con el índice. En la columna <b>“Por qué”</b> aparece como “precio +X% vs. mejor” (X = índice − 1). El ★ marca al de mejor índice entre los que compiten en al menos 5 ítems. Abajo, la tabla con el índice de cada proveedor, calculada con los datos actuales.</p>
+    <div id="frmIdx"></div>
+  </section>
+  <section class="card fx"><h2>3 · Pilar Económico</h2>
+    <p>Mide cuánta plata cuesta comprarle a ese proveedor frente al promedio de los demás, en sus mismos ítems y con las cantidades a comprar.</p>
+    <p><b>Relación económica</b> = Σ (cantidad × su precio) ÷ Σ (cantidad × promedio de los otros precios) × (1 + riesgo de reprecio). Precios acotados a 3× el mejor.</p>
+    <p><b>Riesgo de reprecio:</b> si la oferta vale menos de 30 días, se suma la inflación mensual × (30 − validez) ÷ 30.</p>
+    <p><b>Puntaje Económico</b> = 50 + (1 − relación) × 250, entre 0 y 100. Ejemplo: 10% más barato que el promedio → 75 puntos.</p></section>
+  <section class="card fx"><h2>4 · Pilar Financiero (plazo de pago y capital de trabajo)</h2>
+    <p><b>Tasa diaria</b> i = (1 + TEA)^(1/365) − 1, con TEA = TAMAR del BCRA (o BADLAR o una tasa manual).</p>
+    <p><b>Factor de valor actual del plazo</b> f = promedio de (1 + i)^(−días) de cada cuota. Ejemplo: 30-60-90 días con TAMAR 25,96% → f = 0,963, es decir, pagar a plazo vale 3,7% menos que pagar hoy.</p>
+    <p><b>Costo financiero neto</b> = costo de inventario + costo del anticipo − beneficio del plazo + efecto del IVA, donde:</p>
+    <ul><li>costo de inventario = (1 + i)^(frecuencia ÷ 2 + 0,5 × lead time) − 1 (+ costo de almacenamiento, si se carga);</li>
+      <li>costo del anticipo = % anticipo × ((1 + i)^(lead time) − 1);</li>
+      <li>beneficio del plazo = (1 − % anticipo) × (1 − f);</li>
+      <li>efecto del IVA = 21% × (valor actual de cuando se paga − valor actual de cuando se recupera, a 35 días).</li></ul>
+    <p>Si el proveedor ofrece descuento por contado y conviene, se usa el contado.</p>
+    <p><b>Puntaje Financiero</b> = 100 × (1 − (costo del proveedor − costo mínimo) ÷ rango), con un rango mínimo de 2 puntos porcentuales para no exagerar diferencias chicas.</p></section>
+  <section class="card fx"><h2>5 · Pilares Calidad, Nivel de servicio y Riesgo</h2>
+    <p><b>Calidad</b> = 100 × (1 − % de rechazo ÷ rechazo máximo tolerado), con % rechazo = lotes rechazados ÷ lotes recibidos (rechazo máximo 10% por defecto).</p>
+    <p><b>Nivel de servicio</b> = promedio de: entregas a tiempo y completas, (OTIF − mínimo) ÷ (100 − mínimo) × 100, con mínimo 70%; y atención, (nota − 1) ÷ 4 × 100.</p>
+    <p><b>Riesgo</b> = 100 − descuentos: situación en el BCRA 2 → −25, 3 → −50, 4 → −80, 5 → −100; documentación incompleta −15, no presentada −30; nuestra compra es más del 30% de su facturación −15 (más del 50%, −25); reposición de más de 30 días −10. Sin ningún dato, puntaje neutro.</p></section>
+  <section class="card fx"><h2>6 · Valor actual de la canasta (vista económico-financiera)</h2>
+    <p>Para cada proveedor: Σ (cantidad × precio × factor de valor actual de su plazo) de los ítems que cotiza, más los ítems que no cotiza valuados al <b>promedio del mercado</b> (así todos comparan la misma canasta completa).</p>
+    <p>Se descuenta con la <b>TAMAR nominal</b> (recomendada). Opcional: <b>tasa real</b> = (1 + TEA) ÷ (1 + inflación esperada 12 meses del REM) − 1 (ecuación de Fisher).</p></section>
+  <section class="card fx"><h2>7 · Renegociación</h2>
+    <p>Para cada ítem que el ganador cotiza más caro que otro proveedor: <b>descuento a pedir</b> = 1 − mejor precio de otro ÷ precio del ganador; <b>ahorro</b> = cantidad × (precio del ganador − mejor precio de otro). Los ítems a más de 3× se separan como posible error de presentación.</p></section>
+  <section class="card fx"><h2>8 · Reparto del gasto, dependencia y tope</h2>
+    <p><b>Gasto por proveedor</b> = Σ cantidad × precio de los ítems adjudicados (más flete a cargo, si se cargó). <b>Participación</b> = gasto del proveedor ÷ gasto total.</p>
+    <p><b>HHI</b> = Σ (participación en %)². Menos de 1.500 baja concentración, 1.500 a 2.500 moderada, más de 2.500 alta. 10.000 ÷ HHI = cantidad equivalente de proveedores del mismo tamaño.</p>
+    <p><b>Tope de dependencia</b> (lo elige el comprador: de 0% a 100% en pasos de 10; ★ 40% es el recomendado por buenas prácticas; 100% es sin límite): mientras un proveedor supere el tope, se pasa al siguiente mejor proveedor el ítem que menos encarece la compra por cada peso movido (costo con plazo de pago incluido), sin que el otro proveedor supere el tope. Si no hay alternativa (fuente única), queda marcado.</p>
+    <p><b>Escenarios:</b> (1) todo al ganador del scoring, a precios actuales; (2) igual, pero si iguala el mejor precio de otros; (3) repartido con el tope; (4) ◆ <b>mix óptimo sin tope</b>: cada ítem a la oferta de menor valor actual. La opción recomendada es la 3 cuando el ganador supera el tope, y la 1 cuando no.</p>
+    <p><b>Mix óptimo y su tope.</b> Sin restricciones, cada ítem se compra por separado, así que elegir ítem por ítem la oferta de menor valor actual da el <b>mínimo exacto</b> del costo total: Σ cantidad × min(valor actual unitario). La participación del proveedor más grande en ese mix es el <b>tope que fija el propio óptimo</b> (aparece en el menú del tope como “◆ Mix óptimo · X%”). Si el comprador elige esa opción, la recomendación pasa a ser exactamente el mix óptimo; con un tope numérico, se aplica el reparto descripto arriba. Con cualquier tope igual o mayor que X%, el principal del óptimo no queda restringido.</p></section>
+  <section class="card fx"><h2>9 · Matriz de Kraljic y fuente única</h2>
+    <p><b>Impacto alto</b>: ítems que suman el 80% del gasto (Pareto). <b>Riesgo alto</b>: una sola cotización, o dos con más de 50% de diferencia. Cuadrantes: estratégico, apalancamiento, cuello de botella y rutinario. <b>Fuente única</b>: ítem a comprar con una sola cotización válida.</p>
+    <p><b>Estrategia por ítem</b> (pestaña “Estrategia por ítem (Kraljic)”): demanda diaria <b>d</b> = cantidad de la compulsa ÷ días que cubre (frecuencia por defecto, 30). Lead time = el del proveedor asignado (o el de defecto, marcado “supuesto”). <b>Stock de seguridad</b> = d × días de seguridad del cuadrante. Estratégico y cuello de botella, revisión continua (s, Q): <b>punto de pedido</b> = d × lead time + SS; <b>lote</b> = d × días de lote. Apalancamiento y rutinario, revisión periódica (R, S): <b>nivel máximo</b> = d × (R + lead time) + SS; en cada revisión se pide S − stock disponible (típico d × R). Todo se redondea hacia arriba a unidades enteras. Los días son parámetros editables.</p></section>
+  <section class="card fx"><h2>10 · Órdenes de compra</h2>
+    <p>Cada ítem con cantidad se asigna a un solo proveedor según la opción elegida (la recomendada por defecto). <b>Monto de la orden</b> = Σ cantidad × precio cotizado (sin IVA) de los ítems asignados. El total coincide con la barra del escenario en Riesgo y dependencia.</p></section>
+  <section class="card fx"><h2>11 · Plazos y controles</h2>
+    <p><b>Vencimiento</b> = fecha de emisión + días indicados, corrido al siguiente día hábil (sin fines de semana ni feriados nacionales). Propuesta recibida después del vencimiento → <b>fuera de plazo</b>: no entra al análisis.</p>
+    <p><b>Control del Excel de compulsa:</b> la columna “Mejor Precio” del archivo se compara con el mínimo real de las cotizaciones; las diferencias se informan en Pedido → A.</p></section>
 </div>
 
 <div class="tab" data-p="itm">
@@ -1022,7 +1176,7 @@ const FALLBACK = {
   badlarTNA:{v:22.0625,f:'2026-11-27'}, badlarTEA:{v:24.42,f:'2026-11-27'},
   tcMay:{v:1608.4695,f:'2026-11-30'}, tcMin:{v:1632.57,f:'2026-11-30'},
   inflM:{v:2.2,f:'2026-10-31'}, inflA:{v:33.1,f:'2026-10-31'}, rem:{v:21.8,f:'2026-10-31'},
-  cer:{v:880.86,f:'2026-12-01'}, riesgo:{v:985,f:'2026-11-30'}, tcVar30:{v:null,f:''}, brecha:{v:null,f:''}
+  cer:{v:880.86,f:'2026-12-01'}, riesgo:{v:985,f:'2026-11-30'}, tcVar30:{v:null,f:''}, tamarVar30:{v:null,f:''}, inflPrev:{v:null,f:''}, brecha:{v:null,f:''}
 };
 const BCRA = {tamarTNA:44,tamarTEA:45,badlarTNA:7,badlarTEA:35,tcMay:5,tcMin:4,inflM:27,inflA:28,rem:29,cer:30};
 const PIL = [
@@ -1039,8 +1193,7 @@ const wPct=(...k)=>pct(k.reduce((a,x)=>a+Number(st.w[x]||0),0)/(Object.values(st
 const SEGN = {L:'Limpieza',M:'Mantenimiento / máquinas',EPP:'EPP'};
 
 /* ---------- state ---------- */
-const LS='compulsaScoring_v3H';
-try{ if(localStorage.getItem(LS)===null&&localStorage.getItem(LS+'_mig')===null){ const src=localStorage.getItem('compulsaScoring_v2G')!==null?'compulsaScoring_v2G':'compulsaScoring_v1'; ['','_macro','_meta','_hist','_eval','_data','_fer'].forEach(k=>{ const v=localStorage.getItem(src+k); if(v!==null) localStorage.setItem(LS+k,v); }); localStorage.setItem(LS+'_mig',src); } }catch(e){}
+const LS='compulsaCompras_v1';
 const DEFG={ltDef:7,frecDef:30,ss:0.5,alm:null,ivaOn:true,iva:21,ivaR:35,ivaIncl:false};
 let st = {G:{...DEFG},co:'ECOCLEAN',seg:'ALL',dem:false,w:{...DEFW},rate:'tamar',manual:30,spread:0,neutral:60,rejMax:10,otifMin:70,minCov:20,perf:{},sel:null,stars:{},starAlpha:30};
 try{const s=JSON.parse(localStorage.getItem(LS)||'null'); if(s) st={...st,...s,w:normW(s.w),G:{...DEFG,...(s.G||{})}};}catch(e){}
@@ -1187,31 +1340,23 @@ const lastOf=a=>{ if(!Array.isArray(a)||!a.length) throw new Error('respuesta va
 const teaFromTna=tna=>(Math.pow(1+tna/100*30/365,365/30)-1)*100;
 // cadena de fuentes por variable: se prueba en orden hasta que una responde con un valor válido
 const SOURCES={
-  tamarTNA:[['BCRA',async()=>{const d=await bcra(44);return {v:d[0].valor,f:d[0].fecha};}],
-            ['BCRA (públ.+priv.)',async()=>{const d=await bcra(135);return {v:d[0].valor,f:d[0].fecha};}]],
-  tamarTEA:[['BCRA',async()=>{const d=await bcra(45);return {v:d[0].valor,f:d[0].fecha};}],
+  tamarTEA:[['BCRA',async()=>{const d=await bcra(45,40); const tgt=new Date(d[0].fecha); tgt.setDate(tgt.getDate()-30); const old=d.find(x=>new Date(x.fecha)<=tgt); if(old) setVal('tamarVar30',{v:d[0].valor-old.valor,f:d[0].fecha},'BCRA'); return {v:d[0].valor,f:d[0].fecha};}],
             ['BCRA serie 137',async()=>{const d=await bcra(137);return {v:d[0].valor,f:d[0].fecha};}],
-            ['calculada desde TNA',async()=>{if(!M.tamarTNA.upd||M.tamarTNA.upd!==RUN) throw new Error('TNA no disponible');return {v:teaFromTna(M.tamarTNA.v),f:M.tamarTNA.f};}]],
-  badlarTNA:[['BCRA',async()=>{const d=await bcra(7);return {v:d[0].valor,f:d[0].fecha};}]],
+            ['calculada desde TNA (BCRA 44)',async()=>{const d=await bcra(44);return {v:teaFromTna(d[0].valor),f:d[0].fecha};}]],
   badlarTEA:[['BCRA',async()=>{const d=await bcra(35);return {v:d[0].valor,f:d[0].fecha};}],
-            ['calculada desde TNA',async()=>{if(!M.badlarTNA.upd||M.badlarTNA.upd!==RUN) throw new Error('TNA no disponible');return {v:teaFromTna(M.badlarTNA.v),f:M.badlarTNA.f};}]],
+            ['calculada desde TNA (BCRA 7)',async()=>{const d=await bcra(7);return {v:teaFromTna(d[0].valor),f:d[0].fecha};}]],
   tcMay:[['BCRA',async()=>{const d=await bcra(5,40);
             const tgt=new Date(d[0].fecha); tgt.setDate(tgt.getDate()-30); const old=d.find(x=>new Date(x.fecha)<=tgt)||d[d.length-1];
             if(old&&old!==d[0]) setVal('tcVar30',{v:(d[0].valor/old.valor-1)*100,f:d[0].fecha},'BCRA');
             return {v:d[0].valor,f:d[0].fecha};}],
          ['DolarAPI',async()=>{const j=await getJSON('https://dolarapi.com/v1/dolares/mayorista');return {v:j.venta,f:(j.fechaActualizacion||'').slice(0,10)};}]],
-  tcMin:[['BCRA',async()=>{const d=await bcra(4);return {v:d[0].valor,f:d[0].fecha};}],
-         ['DolarAPI',async()=>{const j=await getJSON('https://dolarapi.com/v1/dolares/oficial');return {v:j.venta,f:(j.fechaActualizacion||'').slice(0,10)};}]],
-  inflM:[['BCRA',async()=>{const d=await bcra(27);return {v:d[0].valor,f:d[0].fecha};}],
-         ['ArgentinaDatos',async()=>{const l=lastOf(await getJSON('https://api.argentinadatos.com/v1/finanzas/indices/inflacion'));return {v:l.valor,f:l.fecha};}]],
-  inflA:[['BCRA',async()=>{const d=await bcra(28);return {v:d[0].valor,f:d[0].fecha};}],
-         ['ArgentinaDatos',async()=>{const l=lastOf(await getJSON('https://api.argentinadatos.com/v1/finanzas/indices/inflacionInteranual'));return {v:l.valor,f:l.fecha};}]],
+  inflM:[['BCRA',async()=>{const d=await bcra(27,4); if(d.length>=4) setVal('inflPrev',{v:(d[1].valor+d[2].valor+d[3].valor)/3,f:d[1].fecha},'BCRA'); return {v:d[0].valor,f:d[0].fecha};}],
+         ['ArgentinaDatos',async()=>{const a=await getJSON('https://api.argentinadatos.com/v1/finanzas/indices/inflacion'); const l=lastOf(a); if(a.length>=4){ const p3=a.slice(-4,-1); setVal('inflPrev',{v:(p3[0].valor+p3[1].valor+p3[2].valor)/3,f:p3[2].fecha},'ArgentinaDatos'); } return {v:l.valor,f:l.fecha};}]],
   rem:[['BCRA',async()=>{const d=await bcra(29);return {v:d[0].valor,f:d[0].fecha};}]],
-  cer:[['BCRA',async()=>{const d=await bcra(30);return {v:d[0].valor,f:d[0].fecha};}]],
-  riesgo:[['ArgentinaDatos',async()=>{const j=await getJSON('https://api.argentinadatos.com/v1/finanzas/indices/riesgo-pais/ultimo');return {v:j.valor,f:j.fecha};}]],
-  brecha:[['DolarAPI',async()=>{const j=await getJSON('https://dolarapi.com/v1/dolares');const of=j.find(x=>x.casa==='oficial'),cc=j.find(x=>x.casa==='contadoconliqui');
-            if(!of||!cc) throw new Error('faltan cotizaciones');return {v:(cc.venta/of.venta-1)*100,f:(cc.fechaActualizacion||'').slice(0,10)};}]]
 };
+/* variables que se consultan: solo las que entran en el cálculo del costo mínimo o en las reglas de renegociación.
+   BADLAR solo si el comprador la elige como tasa de descuento. */
+const macroNeed=()=>['tamarTEA','inflM','rem','tcMay'].concat(st.rate==='badlar'?['badlarTEA']:[]);
 let RUN=0;
 function setVal(k,o,src){ M[k]={v:o.v,f:o.f,src,upd:RUN}; }
 async function fetchVar(k){
@@ -1233,17 +1378,16 @@ async function refreshMacro(){
   $('apiStatus').className='chip'; $('apiStatus').textContent='consultando…';
   RUN=Date.now(); LOG=[]; const failed=[];
   // primero las TNA (las TEA pueden calcularse desde ellas si su serie falla)
-  const first=['tamarTNA','badlarTNA'], rest=Object.keys(SOURCES).filter(k=>!first.includes(k));
-  for(const k of first) if(!(await fetchVar(k))) failed.push(k);
+  const rest=macroNeed();
   const res=await Promise.all(rest.map(async k=>[k,await fetchVar(k)]));
   res.forEach(([k,ok])=>{ if(!ok) failed.push(k); });
-  const ok=Object.keys(SOURCES).length-failed.length;
+  const ok=rest.length-failed.length;
   META.lastAttempt=RUN; META.failed=failed; META.log=LOG;
   META.lastResult = ok===0?'fail':failed.length?'partial':'ok';
   if(ok>0) META.lastOk=RUN;
   const critFail=failed.filter(k=>CALC.includes(k));
   $('apiStatus').className='chip '+(META.lastResult==='ok'?'ok':ok>0?'fb':'err');
-  $('apiStatus').textContent = META.lastResult==='ok'?'en línea':ok>0?`parcial (${ok}/${Object.keys(SOURCES).length})`:'sin conexión · valores de respaldo';
+  $('apiStatus').textContent = META.lastResult==='ok'?'en línea':ok>0?`parcial (${ok}/${rest.length})`:'sin conexión · valores de respaldo';
   $('apiTime').textContent='Fuentes: BCRA → ArgentinaDatos / DolarAPI · se actualiza cada 15 min';
   try{localStorage.setItem(LS+'_macro',JSON.stringify(M)); localStorage.setItem(LS+'_meta',JSON.stringify(META));}catch(e){}
   BUSY=false; b.disabled=false; b.textContent='🔄 Actualizar datos del mercado';
@@ -1383,18 +1527,12 @@ function renderMacro(R){
   const tea=R.tea, tem=Math.pow(1+tea,1/12)-1, infl=M.inflM.v/100, rem=M.rem.v/100;
   const realM=(1+tem)/(1+infl)-1, realExA=(1+tea)/(1+rem)-1;
   $('macroKpis').innerHTML=[
-    kpi('TAMAR privados TNA',fmt(M.tamarTNA.v,2)+'%',srcTag(M.tamarTNA),'tamarTNA'),
     kpi('TAMAR privados TEA',fmt(M.tamarTEA.v,2)+'%',srcTag(M.tamarTEA),'tamarTEA'),
-    kpi('BADLAR privados TNA',fmt(M.badlarTNA.v,2)+'%',srcTag(M.badlarTNA),'badlarTNA'),
+    ...(st.rate==='badlar'?[kpi('BADLAR privados TEA',fmt(M.badlarTEA.v,2)+'%',srcTag(M.badlarTEA),'badlarTEA')]:[]),
     kpi('Inflación mensual (IPC)',fmt(M.inflM.v,1)+'%',srcTag(M.inflM),'inflM'),
-    kpi('Inflación interanual',fmt(M.inflA.v,1)+'%',srcTag(M.inflA),'inflA'),
     kpi('Inflación esperada 12m (REM)',fmt(M.rem.v,1)+'%',srcTag(M.rem),'rem'),
     kpi('Dólar mayorista (A3500)','$ '+fmt(M.tcMay.v,2),srcTag(M.tcMay),'tcMay'),
-    kpi('Dólar minorista vendedor','$ '+fmt(M.tcMin.v,2),srcTag(M.tcMin),'tcMin'),
     kpi('Var. dólar mayorista 30 días',M.tcVar30.v==null?'—':fmt(M.tcVar30.v,1)+'%',M.tcVar30.v==null?'requiere API en línea':srcTag(M.tcVar30),'tcVar30'),
-    kpi('Brecha CCL vs oficial',M.brecha.v==null?'—':fmt(M.brecha.v,1)+'%',M.brecha.v==null?'requiere API en línea':srcTag(M.brecha),'brecha'),
-    kpi('Riesgo país (pb)',fmt(M.riesgo.v,0),srcTag(M.riesgo),'riesgo'),
-    kpi('CER',fmt(M.cer.v,2),srcTag(M.cer),'cer'),
     kpi('Tasa usada (TEA)',pct(tea,2),`TEM ${pct(tem,2)} · diaria ${pct(Math.pow(1+tea,1/365)-1,3)}`,st.rate==='badlar'?'badlarTEA':st.rate==='tamar'?'tamarTEA':null),
     kpi('Tasa real mensual',pct(realM,2),'TEM vs. inflación del último mes'),
     kpi('Tasa real ex-ante 12m',pct(realExA,2),'TEA vs. REM 12 meses')
@@ -1463,7 +1601,7 @@ function renderMatrix(R){
     if(!s.elig&&!sep){ sep=true; h+=`<tr><td colspan="${PIL.length+4}" style="background:#f3f4f6;font-size:12px;color:var(--mut)"><b>Proveedores de nicho</b> — cubren menos del ${st.minCov}% de lo que se compra: no compiten por la adjudicación global, solo por ítem.</td></tr>`; }
     h+=`<tr class="${s===W?'win':''}" style="${s.elig?'':'opacity:.75'}"><td>${s.rank<=3?`<span class="badge b${s.rank}">${s.rank}</span>`:s.rank}</td><td><b>${esc(s.n)}</b>${s===W?' <span class="chip ok">MEJOR</span>':''}<div class="small muted">cubre ${pct(s.cov,0)}</div></td>`;
     for(const p of PIL){ const v=s.sc[p.k], nd=s.nd[p.k];
-      h+= nd? `<td class="sc nd" title="${nd} → neutro ${fmt(v,0)}">N/D</td>` : `<td class="sc" style="${heat(v)}">${fmt(v,0)}${R.bestBy[p.k]===s?' ★':''}</td>`;
+      h+= nd? `<td class="sc nd" title="${nd} → neutro ${fmt(v,0)}">N/D</td>` : `<td class="sc" style="${heat(v)}">${fmt(v,0)}${R.bestBy[p.k]===s?' ★':''}${p.k==='P'&&s.idx!=null?`<div style="font-size:10.5px;font-weight:400;opacity:.85" title="Índice de precio: cuántas veces el mejor precio paga, en promedio, quien le compra a este proveedor. Más bajo es mejor (1,00 = siempre el más barato). Ver Fórmulas y método">índ. ${fmt(s.idx,2)}</div>`:''}</td>`;
     }
     h+=`<td class="sc" style="${heat(s.tot)};font-size:15px">${fmt(s.tot,1)}</td><td class="why" title="${esc(whyText(s,R))}">${esc(whyShort(s,R))}</td></tr>`;
   }
@@ -1927,7 +2065,7 @@ function renderConc(R){
   sem(!tie,tie?`Empate técnico con ${esc(S2.n)} (${fmt(W.tot-S2.tot,1)} pts): conviene una ronda final antes de adjudicar.`:`Ventaja clara en el scoring (${fmt(W.tot-(S2?S2.tot:0),1)} pts sobre el 2º).`);
   sem(agree,agree?'El scoring y el costo en valor actual eligen al mismo proveedor.':`El costo en valor actual elige a ${esc(P.best.s.n)}: revisar si calidad y servicio justifican la diferencia.`);
   sem(P.sens.every(x=>x===P.best.s),P.sens.every(x=>x===P.best.s)?'El resultado no cambia con ±5 puntos de TAMAR.':'El resultado cambia con ±5 puntos de TAMAR: validar la tasa.');
-  sem(!W.nd.Q&&!W.nd.S,(!W.nd.Q&&!W.nd.S)?'Calidad y servicio del ganador están evaluados.':'Calidad y servicio del ganador sin datos ni estrellas: la decisión se apoya solo en precio, costo y plazo.');
+  sem(!W.nd.Q&&!W.nd.S,(!W.nd.Q&&!W.nd.S)?'Calidad y servicio del ganador están evaluados.':'Calidad y servicio del ganador sin datos: la decisión se apoya solo en precio, costo y plazo.');
   sem(META.lastResult==='ok'&&!['tamarTEA','inflM','rem'].some(isStale),META.lastResult==='ok'?'Datos macro actualizados.':`Datos macro sin actualizar (TAMAR al ${fd(M.tamarTEA.f)}).`);
   if(R.D.combined&&R.D.mesDiff) sem(false,`Compra conjunta con precios de meses distintos (EcoClean ${esc(R.D.mesE)}, Corpal ${esc(R.D.mesC)}): pedir precios actualizados a todos antes de adjudicar.`);
   if(st.seg==='ALL') sem(false,'Ranking con rubros mezclados: para adjudicar, revisá cada rubro (ver “Confirmar el ganador de cada rubro” en las acciones).');
@@ -1937,10 +2075,10 @@ function renderConc(R){
   if(META.lastResult!=='ok') act('Actualizar los datos macro','la TAMAR define el valor actual de cada propuesta. Presioná “🔄 Actualizar datos del mercado” abriendo el archivo en el navegador.','fin','ver datos macro');
   if(O.out.length) act(`Pedirle a ${esc(W.n)} que iguale el mejor precio en ${O.out.length} ítems (ahorro ${money(oN)})`,`principales: ${O.out.slice(0,4).map(x=>`${esc(x.it.d)} −${pct(x.dN,0)}`).join('; ')}. Descargá el Excel para negociar y pedí una única contraoferta con fecha límite.`,'neg','ver detalle y Excel');
   if(tie||!agree) act(`Ronda final con ${esc(W.n)} y ${esc(tie?S2.n:P.best.s.n)}`,'pedí a ambos su mejor oferta final sobre los mismos ítems y adjudicá al que quede con menor costo en valor actual, salvo que calidad y servicio inclinen la balanza.','neg','ver qué pedir');
-  act(`Adjudicar a ${esc(W.n)} los ítems que cotiza${O.out.length?' (con los precios igualados)':''}`,`emitir la orden de compra. Los ítems que no cotiza se compran al mejor precio de otro proveedor (pestaña Ítems).`,'itm','ver ítems');
+  act(`Adjudicar a ${esc(W.n)} los ítems que cotiza${O.out.length?' (con los precios igualados)':''}`,`emitir la orden de compra. Los ítems que no cotiza se compran al mejor precio de otro proveedor: todo el detalle está en Órdenes de compra.`,'oc','ver órdenes de compra');
   if(st.seg==='ALL'){ const WR=winnersByRubro(); act('Confirmar el ganador de cada rubro',WR.map(x=>`<b>${esc(SEGN[x.seg]||x.seg)}</b>: ${esc(x.w.n)}${x.tie?` (empate con ${esc(x.tie.n)})`:''}`).join(' · ')+'. Elegí cada rubro en el selector del encabezado para ver su detalle.','',''); }
   act(W.fin.mode==='contado'?'Pagar de contado':'Pagar a plazo',`con la TAMAR en ${pct(R.tea,1)}, un 30-60-90 equivale a ${pct(d3,2)} de descuento; contado solo si el proveedor bonifica más.`,'fin','ver capital de trabajo');
-  const nq=A.filter(x=>x.rawNd&&x.rawNd.Q).length; if(nq) act('Evaluar a los proveedores con estrellas',`calidad y servicio pesan ${wPct('Q','S')} y hoy ${nq} proveedores no tienen datos. Una estrella por arista por mes, con motivo.`,'eva','ir a Evaluación');
+  const nq=A.filter(x=>x.rawNd&&x.rawNd.Q).length; if(nq) act('Cargar datos de calidad y servicio',`pesan ${wPct('Q','S')} del puntaje y hoy ${nq} proveedores no tienen datos: registrar lotes recibidos y rechazados y entregas a tiempo desde la próxima orden.`,'dat','ir a Datos');
   act('Preparar la próxima compulsa','al cerrar esta, generá la nueva versión del pedido, cargá participantes y vencimiento, y registrá la recepción de cada propuesta (las que llegan fuera de plazo quedan excluidas).','ped','ir a Pedido de precios');
   $('conAct').innerHTML=ac.join('');
   // otros
@@ -2021,7 +2159,7 @@ function initControls(){
   $('selCo').onchange=e=>{st.co=e.target.value;st.sel=null;save();render();};
   $('selSeg').onchange=e=>{st.seg=e.target.value;st.sel=null;save();render();};
   $('chkDem').onchange=e=>{st.dem=e.target.checked;save();render();};
-  $('selRate').onchange=e=>{st.rate=e.target.value;save();render();};
+  $('selRate').onchange=e=>{st.rate=e.target.value;save();render(); if(st.rate==='badlar'&&!(M.badlarTEA&&M.badlarTEA.upd===META.lastAttempt)) refreshMacro();};
   $('inManual').onchange=e=>{st.manual=Number(e.target.value)||0;save();render();};
   $('inSpread').onchange=e=>{st.spread=Number(e.target.value)||0;save();render();};
   $('inMinCov').value=st.minCov; $('inMinCov').onchange=e=>{st.minCov=clamp(Number(e.target.value)||0);save();render();};
@@ -2427,7 +2565,7 @@ const TITLES={
   btnCpTo:'Copia los emails de los participantes invitados, separados por punto y coma',
   lnkMail:'Abre tu programa de correo con el mail armado (destinatarios en copia oculta). Si no abre, usá los botones de copiar',
   btnCpClaude:'Copia una instrucción para pegar en el chat con Claude, que puede enviar los mails si tenés Gmail u Outlook conectado',
-  btnRefresh:'Vuelve a consultar ahora las fuentes de datos macro (BCRA, ArgentinaDatos, DolarAPI)',
+  btnRefresh:'Vuelve a consultar ahora los 4 datos que usa el cálculo: TAMAR, inflación mensual, inflación esperada (REM) y dólar mayorista (BCRA, con respaldo en ArgentinaDatos y DolarAPI)',
   btnWReset:'Vuelve los pesos de los pilares a los valores por defecto: precio 40, económico 10, calidad 20, servicio 20, financiero 10',
   inMinCov:'Porcentaje mínimo de los ítems a comprar que debe cotizar un proveedor para poder ser la mejor opción general',
   btnCsv:'Descarga la matriz de scoring en Excel y la copia al portapapeles para pegarla donde quieras',
@@ -2459,7 +2597,7 @@ function applyTitles(){
   document.querySelectorAll('[data-m]').forEach(el=>{ el.title='Valor a usar si no hay conexión con la API. Se aplica con el botón Aplicar y queda marcado como “cargado a mano”'; });
   document.querySelectorAll('[name=pvRate]').forEach(el=>{ const lb=el.closest('label'); if(lb) lb.title=el.value==='nom'?'Descuenta los pagos con la TAMAR nominal: es lo correcto para precios fijos en pesos':'Descuenta con tasa real (TAMAR vs. inflación esperada): solo corresponde si los precios se ajustan por inflación'; });
   document.querySelectorAll('#supTabs button').forEach(b=>b.title='Ver la ficha de '+b.textContent.replace(/^\d+\.\s*/,''));
-  document.querySelectorAll('[data-tab]').forEach(b=>{ const m={con:'Resumen para decidir: a quién comprarle, por qué, ahorro y acciones',ped:'Etapa 1: archivo, código, vencimiento, equivalencias, Excel y emails',res:'Resultado: ganador, matriz de scoring, valor actual y qué hacer ahora',eva:'Calificación de proveedores con estrellas e historial',neg:'Qué descuento pedir a cada proveedor',fin:'Costo económico-financiero, capital de trabajo y datos macro',sup:'Ficha de cada proveedor',dat:'Datos faltantes y carga de desempeño',itm:'Detalle por ítem',rsk:'Reparto del gasto, tope de dependencia, escenarios, Kraljic, fuente única y datos de riesgo',dev:'Segmentación de proveedores y plan de desarrollo',oc:'Qué comprarle a cada proveedor, ítem por ítem, y borradores de orden de compra'}; b.title=m[b.dataset.tab]||''; });
+  document.querySelectorAll('[data-tab]').forEach(b=>{ const m={con:'Resumen para decidir: a quién comprarle, por qué, ahorro y acciones',ped:'Etapa 1: archivo, código, vencimiento, equivalencias, Excel y emails',res:'Resultado: ganador, matriz de scoring, valor actual y qué hacer ahora',eva:'Calificación de proveedores con estrellas e historial',neg:'Qué descuento pedir a cada proveedor',fin:'Costo económico-financiero, capital de trabajo y datos macro',sup:'Ficha de cada proveedor',dat:'Datos faltantes y carga de desempeño',itm:'Detalle por ítem',rsk:'Reparto del gasto, tope de dependencia, escenarios, Kraljic, fuente única y datos de riesgo',dev:'Segmentación de proveedores y plan de desarrollo',oc:'Qué comprarle a cada proveedor, ítem por ítem, y borradores de orden de compra',frm:'Todas las fórmulas que usa la página, con un ejemplo calculado con los datos actuales',ocx:'Órdenes de compra del mix óptimo sin tope (mínimo costo en valor actual), como referencia',krj:'Estrategia de compra e inventario de cada ítem y proveedor según la matriz de Kraljic'}; b.title=m[b.dataset.tab]||''; });
 }
 function setTab(k){ st.tab=k; save(); document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.p===k)); document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x.dataset.tab===k)); }
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{setTab(b.dataset.tab);window.scrollTo(0,0);});
@@ -2472,7 +2610,7 @@ document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{setTab(b.data
 function glInit(){ const d={sup:{},cap:40,base:'win'};
   st.gl=Object.assign(d,(st.gl&&typeof st.gl==='object')?st.gl:{});
   if(!st.gl.sup||typeof st.gl.sup!=='object') st.gl.sup={};
-  if(!(Number(st.gl.cap)>0)) st.gl.cap=40; if(!['win','mix'].includes(st.gl.base)) st.gl.base='win'; }
+  if(st.gl.cap!=='OPT'&&(st.gl.cap==null||st.gl.cap===''||!(Number(st.gl.cap)>=0))) st.gl.cap=40; if(!['win','mix'].includes(st.gl.base)) st.gl.base='win'; }
 glInit();
 function gSup(n){ return st.gl.sup[normN(n)]||{}; }
 // Flete a cargo de la empresa (proveedor que no entrega en planta): único agregado al precio para llegar al costo puesto en planta
@@ -2543,7 +2681,7 @@ function srm(R,L,pick){ const S=shares(L,pick), sh=new Map(S.arr.map(x=>[x.s,x.s
     return {s,share,u,seg,gaps:PIL.filter(p=>!s.nd[p.k]&&s.sc[p.k]<60).map(p=>p.k),meas:PIL.filter(p=>s.nd[p.k]).map(p=>p.k)}; })
     .sort((a,b)=>b.share-a.share||b.s.tot-a.s.tot); }
 function riskModel(R,b0){ const L=awardLines(R), base=b0||st.gl.base, p0=basePick(R,L,base), S0=shares(L,p0), C0=costOf(L,p0);
-  const cap=clamp(Number(st.gl.cap)||40,10,100)/100, O=capOpt(L,p0,cap), S1=shares(L,O.pick), C1=costOf(L,O.pick);
+  const cap=capPct(R)/100, O=capPick(L,p0,cap), S1=shares(L,O.pick), C1=costOf(L,O.pick);
   const K=kraljic(L), single=L.filter(l=>l.o.length===1), sSp=single.reduce((a,l)=>a+l.q*l.o[0].p,0);
   return {L,base,p0,S0,C0,cap,O,S1,C1,K,single,sSp,SR:srm(R,L,p0),odd:L.odd||0}; }
 const hhiTxt=h=>h<1500?'baja':h<=2500?'moderada':'alta';
@@ -2601,17 +2739,28 @@ function donutH(S,cmap,title,cap){
   return `<div class="dn"><div class="dn-t">${title}</div><div class="dn-b"><svg viewBox="0 0 190 190" width="190" height="190" role="img" aria-label="${esc(title)}">${g}
     <text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="22" font-weight="700" fill="#191919">${top?pct(top.sh,0):''}</text>
     <text x="${cx}" y="${cy+16}" text-anchor="middle" font-size="11" fill="#666">${top?esc(top.s.n.slice(0,18)):''}</text></svg>
-    <ul class="dn-l">${parts.map(pt=>`<li><span class="sw" style="background:${pt.c}"></span><span class="nm">${esc(pt.n)}</span><b>${pct(pt.sh,1)}</b>${pt.over?' <span class="chip err" title="supera el tope">⚠ tope</span>':''}<span class="mny">${money(pt.v)}</span></li>`).join('')}</ul></div></div>`; }
+    <ul class="dn-l">${(()=>{ const RR=repRound(S); let oP=0,oM=0; const lp=[];
+      S.arr.forEach((x,i)=>{ if(cmap.get(x.s)) lp.push({i}); else { oP+=RR.P[i]; oM+=RR.M[i]; } });
+      const vals=parts.map((pt,k)=>k<lp.length?{p:RR.P[lp[k].i],m:RR.M[lp[k].i]}:{p:oP,m:oM});
+      return parts.map((pt,k)=>`<li><span class="sw" style="background:${pt.c}"></span><span class="nm">${esc(pt.n)}</span><b>${fmt(vals[k].p/100,2)}%</b>${pt.over?' <span class="chip err" title="supera el tope">⚠ tope</span>':''}<span class="mny">${money(vals[k].m)}</span></li>`).join('')
+      +`<li class="dn-tot"><span class="sw"></span><span class="nm">Total (${S.arr.length} proveedores)</span><b>${fmt(RR.P.reduce((a,b)=>a+b,0)/100,2)}%</b><span class="mny">${money(RR.M.reduce((a,b)=>a+b,0))}</span></li>`; })()}</ul></div></div>`; }
+/* % con 2 decimales y montos al peso, redondeados por el mayor resto sobre la lista completa: las filas suman exactamente 100,00% y el total */
+function repRound(S){ return {P:lrRound(S.arr.map(x=>x.sh*10000),10000), M:lrRound(S.arr.map(x=>x.v),Math.round(S.T))}; }
+/* redondeo que conserva la suma (método del mayor resto): los redondeados suman exactamente el total */
+function repTbl(S,cap){ if(!S||!S.T) return ''; const RR=repRound(S), P10=RR.P, MV=RR.M;
+  return `<details class="reptbl" open style="margin-top:10px"><summary class="small"><b>Reparto completo por proveedor (${S.arr.length})</b> · la suma verifica 100% y el total de la canasta</summary><div class="tbl-wrap" style="margin-top:6px;max-height:none"><table><thead><tr><th>#</th><th>Proveedor</th><th class="n">% del gasto</th><th class="n">Monto (nominal)</th></tr></thead><tbody>${S.arr.map((x,i)=>`<tr${x.sh>cap+1e-9?' style="background:#fdecec"':''}><td>${i+1}</td><td>${esc(x.s.n)}${x.sh>cap+1e-9?' <span class="chip err">⚠ supera el tope</span>':''}</td><td class="n">${fmt(P10[i]/100,2)}%</td><td class="n">${money(MV[i])}</td></tr>`).join('')}</tbody><tfoot><tr style="font-weight:700;border-top:2px solid #333"><td></td><td>Total</td><td class="n">${fmt(P10.reduce((a,b)=>a+b,0)/100,2)}%</td><td class="n">${money(MV.reduce((a,b)=>a+b,0))}</td></tr></tfoot></table></div><p class="small muted">Montos a precio de lista (sin descontar plazo), redondeados al peso; los porcentajes, con dos decimales. Ambos se redondean de forma que la suma dé exacta (100,00% y el total de la canasta).</p></details>`; }
+function lrRound(v,tot){ const f=v.map(x=>Math.floor(x)), r=v.map((x,i)=>[x-f[i],i]).sort((a,b)=>b[0]-a[0]); let d=Math.round(tot)-f.reduce((a,b)=>a+b,0);
+  for(let k=0;d>0&&k<r.length;k++,d--) f[r[k][1]]++; return f; }
 function meterH(label,val,limit,valTxt,note){ const over=limit!=null&&val>limit+1e-9;
-  return `<div class="mtr"><div class="mtr-h"><span>${label}</span><b>${valTxt}${over?' <span class="chip err">⚠ supera el tope</span>':''}</b></div><div class="mtr-b"><div style="width:${clamp(val*100,0,100)}%;background:${over?'#d92d20':'#257de0'}"></div>${limit!=null?`<i style="left:${clamp(limit*100,0,100)}%" title="tope ${pct(limit,0)}"></i>`:''}</div><div class="small muted">${note}</div></div>`; }
+  return `<div class="mtr"><div class="mtr-h"><span>${label}</span><b>${valTxt}${over?' <span class="chip err">⚠ supera el tope</span>':''}</b></div><div class="mtr-b"><div style="width:${clamp(val*100,0,100)}%;background:${over?'#d92d20':'#257de0'}"></div>${limit!=null?`<i style="left:${clamp(limit*100,0,100)}%" title="tope ${capTxt(limit)}%"></i>`:''}</div><div class="small muted">${note}</div></div>`; }
 function barsH(rows,unit){ // barras horizontales, un solo color; la recomendada resaltada
   const mx=Math.max(...rows.map(r=>r.v),1), base=rows[0].v;
-  return `<div class="hb">${rows.map(r=>{ const d=r.v-base; return `<div class="hb-r${r.rec?' rec':''}" title="${esc(r.n)}: ${money(r.v)}${r.tip?' · '+esc(r.tip):''}"><div class="hb-n">${r.rec?'★ ':''}${esc(r.n)}</div><div class="hb-t"><div style="width:${clamp(100*r.v/mx,0,100)}%"></div></div><div class="hb-v"><b>${money(r.v)}</b>${r===rows[0]?'':`<span style="color:${d<0?'var(--good)':d>0?'var(--bad)':'inherit'}">${d<0?'−'+money(-d):d>0?'+'+money(d):'='}</span>`}</div></div>`; }).join('')}</div>`; }
+  return `<div class="hb">${rows.map(r=>{ const d=r.v-base; return `<div class="hb-r${r.rec?' rec':''}" title="${esc(r.n)}: ${money(r.v)}${r.tip?' · '+esc(r.tip):''}"><div class="hb-n">${r.rec?'★ ':''}${esc(r.n)}</div><div class="hb-t"><div style="width:${clamp(100*r.v/mx,0,100)}%"></div></div><div class="hb-v"><b>${money(r.v)}</b>${r.va!=null?`<span class="va">VA ${money(r.va)}</span>`:''}${r===rows[0]?'':`<span style="color:${d<0?'var(--good)':d>0?'var(--bad)':'inherit'}">${d<0?'−'+money(-d):d>0?'+'+money(d):'='}</span>`}</div></div>`; }).join('')}</div>`; }
 
 /* ---------- escenarios de adjudicación ---------- */
 function scenarios(R,cap){
   const L=awardLines(R), W=R.act.find(s=>s.elig)||R.act[0], pW=basePick(R,L,'win'), pM=basePick(R,L,'mix');
-  const A=costOf(L,pW), O=capOpt(L,pW,cap), C=costOf(L,O.pick), D=costOf(L,pM);
+  const A=costOf(L,pW), O=capPick(L,pW,cap), C=costOf(L,O.pick), D=costOf(L,pM);
   let Bn=0,Bv=0; L.forEach((l,i)=>{ const x=l.o[pW[i]]; if(x.s===W){ const m=l.o.reduce((a,y)=>y.p<a.p?y:a,x); Bn+=l.q*m.p; Bv+=l.q*m.p*(x.v/x.p); } else { Bn+=l.q*x.p; Bv+=l.q*x.v; } });
   const SA=shares(L,pW), SC=shares(L,O.pick), need=SA.top&&SA.top.sh>cap+1e-9;
   return {L,W,pW,pM,O,A,B:{n:Bn,v:Bv},C,D,SA,SC,SD:shares(L,pM),need,cap}; }
@@ -2620,7 +2769,7 @@ function scenarios(R,cap){
 function renderRisk(R,X){
   if(!$('rkKpis')) return;
   document.querySelectorAll('[name=rkBase]').forEach(el=>{ el.checked=el.value===st.gl.base; el.onchange=()=>{ st.gl.base=el.value; save(); render(); }; });
-  const cp=$('rkCap'); if(document.activeElement!==cp) cp.value=st.gl.cap; cp.onchange=()=>{ const v=num(cp.value); st.gl.cap=v==null?40:clamp(v,10,100); save(); render(); };
+  const cp=$('rkCap'); if(document.activeElement!==cp) cp.value=st.gl.cap; cp.onchange=()=>{ const v=num(cp.value); st.gl.cap=v==null?40:clamp(v,0,100); save(); render(); };
   renderRiskData(R);
   if(!X||!X.L.length){ $('rkKpis').innerHTML=''; $('rkShares').innerHTML='<p class="muted">No hay ítems con cantidad a comprar en el alcance elegido.</p>'; ['rkCharts','rkCapOut','rkScen','rkKraljic','rkSingle','rkMsg'].forEach(i=>{ if($(i)) $(i).innerHTML=''; }); return; }
   const {S0,C0,S1,C1,O,cap,K,single,sSp}=X, top=S0.top, cm=colorMap(S0.arr);
@@ -2630,15 +2779,15 @@ function renderRisk(R,X){
     kpi('Concentración (HHI)',fmt(S0.hhi,0),hhiTxt(S0.hhi)),
     kpi('Proveedores con compra',S0.arr.length,''),
     kpi('Ítems de fuente única',single.length,`${money(sSp)} · ${pct(S0.T?sSp/S0.T:0,1)} del gasto`),
-    kpi(C1.n-C0.n<=0?'Ahorro al bajar al tope':'Costo de bajar al tope',money(Math.abs(C1.n-C0.n)),`${pct(C0.n?Math.abs(C1.n-C0.n)/C0.n:0,2)} · tope ${fmt(cap*100,0)}% · ${money(Math.abs(C1.v-C0.v))} con plazo`)
+    kpi(C1.n-C0.n<=0?'Ahorro al bajar al tope':'Costo de bajar al tope',money(Math.abs(C1.n-C0.n)),`${pct(C0.n?Math.abs(C1.n-C0.n)/C0.n:0,2)} · tope ${capTxt(cap)}% · ${money(Math.abs(C1.v-C0.v))} con plazo`)
   ].join('');
-  $('rkCharts').innerHTML=`<div class="dn-row">${donutH(S0,cm,`Reparto del gasto · ${X.base==='win'?'todo al ganador':'menor costo por ítem'}`,cap)}${donutH(S1,cm,`Reparto con tope de ${fmt(cap*100,0)}%`,cap)}</div>
+  $('rkCharts').innerHTML=`<div class="dn-row">${donutH(S0,cm,`Reparto del gasto · ${X.base==='win'?'todo al ganador':'menor costo por ítem'}`,cap)}${donutH(S1,cm,`Reparto con tope de ${capTxt(cap)}%`,cap)}</div>
     <div class="mtr-row">${meterH('Dependencia del principal',top?top.sh:0,cap,top?pct(top.sh,1):'—',`${top?esc(top.s.n):''} · la marca es el tope`)}${meterH('Con tope aplicado',S1.top?S1.top.sh:0,cap,S1.top?pct(S1.top.sh,1):'—',S1.top?esc(S1.top.s.n):'')}${meterH('Gasto en ítems de fuente única',S0.T?sSp/S0.T:0,null,pct(S0.T?sSp/S0.T:0,1),`${single.length} ítems sin alternativa`)}</div>`;
   const bar=(x,c)=>`<div style="display:flex;align-items:center;gap:8px"><div style="flex:1;background:#eef2f6;border-radius:4px;height:14px;position:relative"><div style="width:${Math.min(100,x.sh*100)}%;height:14px;border-radius:4px;background:${cm.get(x.s)||OTH}"></div><div style="position:absolute;left:${c*100}%;top:-3px;height:20px;border-left:2px dashed #111" title="tope"></div></div><b style="width:52px;text-align:right">${pct(x.sh,1)}</b>${x.sh>c?'<span class="chip err">⚠</span>':''}</div>`;
   $('rkShares').innerHTML=`<details><summary class="small"><b>Ver los ${S0.arr.length} proveedores</b> (participación de cada uno; la línea punteada es el tope)</summary><div class="tbl-wrap" style="max-height:none;margin-top:8px"><table><thead><tr><th>Proveedor</th><th class="n">Gasto</th><th style="width:50%">Participación</th><th class="n">Ítems</th></tr></thead><tbody>${S0.arr.map(x=>{ const n=X.L.filter((l,i)=>l.o[X.p0[i]].s===x.s).length;
     return `<tr><td><b>${esc(x.s.n)}</b></td><td class="n">${money(x.v)}</td><td>${bar(x,cap)}</td><td class="n">${n}</td></tr>`; }).join('')}</tbody></table></div></details>`;
   const eq=10000/Math.max(1,S0.hhi), t3=S0.arr.slice(0,3).reduce((a,x)=>a+x.sh,0);
-  $('rkMsg').innerHTML=(top&&top.sh>cap?`<div class="alert bad">⚠ <b>${esc(top.s.n)} concentraría el ${pct(top.sh,1)} del gasto</b>, por encima del tope del ${fmt(cap*100,0)}%. Si ese proveedor falla, se atrasa o sube precios, no hay un reemplazo inmediato para esa parte de la compra, y en la próxima negociación tiene más poder que la empresa. Ver en B cuánto cuesta repartir.</div>`:`<div class="alert good">✔ Ningún proveedor supera el tope del ${fmt(cap*100,0)}% en este escenario.</div>`)
+  $('rkMsg').innerHTML=(top&&top.sh>cap?`<div class="alert bad">⚠ <b>${esc(top.s.n)} concentraría el ${pct(top.sh,1)} del gasto</b>, por encima del tope del ${capTxt(cap)}%. Si ese proveedor falla, se atrasa o sube precios, no hay un reemplazo inmediato para esa parte de la compra, y en la próxima negociación tiene más poder que la empresa. Ver en B cuánto cuesta repartir.</div>`:`<div class="alert good">✔ Ningún proveedor supera el tope del ${capTxt(cap)}% en este escenario.</div>`)
     +`<div class="alert"><b>Cómo leerlo:</b> el HHI de ${fmt(S0.hhi,0)} indica concentración <b>${hhiTxt(S0.hhi)}</b> (menos de 1.500 baja, 1.500 a 2.500 moderada, más de 2.500 alta) y equivale a comprarle a ${fmt(eq,1)} proveedores del mismo tamaño. Los 3 principales suman el ${pct(t3,1)} del gasto. La torta muestra los 5 principales con su color (que se mantiene en las dos tortas) y el resto agrupado en “Otros”.</div>`;
   // B tope + diferencias
   const mv=O.moved, extraN=C1.n-C0.n, extraV=C1.v-C0.v, Sc=scenarios(R,cap);
@@ -2653,7 +2802,7 @@ function renderRisk(R,X){
   h+=`<div class="alert"><b>Por qué un tope:</b> limita cuánto de la compra queda atado a un solo proveedor. Por defecto es 40%: si el principal falla, el resto de los proveedores ya cubre más de la mitad de la compra. Es editable; como referencia, en compras se suele revisar a todo proveedor que supere el 25–30% del gasto. La página no elige ítems al azar: mueve primero los que menos encarecen la compra (o los que más la abaratan) y nunca deja a otro proveedor por encima del tope.</div>`;
   if(mv.length&&extraN<0) h+=`<div class="alert good">✔ Repartir no cuesta: <b>ahorra ${money(-extraN)}</b>, porque en esos ítems el proveedor principal es más caro que otros. Bajar la dependencia y bajar el costo van en la misma dirección.</div>`;
   if(X.odd) h+=`<div class="alert">${X.odd} cotización(es) a más de 3× el mejor precio del ítem quedaron fuera por probable diferencia de presentación o unidad (mismo criterio que el scoring). Verificarlas antes de adjudicar.</div>`;
-  if(!mv.length&&!O.stuck.length) h+=`<div class="alert good">✔ No hace falta reasignar: nadie supera el ${fmt(cap*100,0)}%.</div>`;
+  if(!mv.length&&!O.stuck.length) h+=`<div class="alert good">✔ No hace falta reasignar: nadie supera el ${capTxt(cap)}%.</div>`;
   if(O.stuck.length) h+=`<div class="alert bad">⚠ ${O.stuck.map(s=>esc(s.n)).join(', ')} sigue por encima del tope: el resto de sus ítems no tiene otra cotización o pasarlos haría superar el tope a otro. Acción: homologar una segunda fuente (ver D).</div>`;
   if(mv.length){ h+=`<details><summary class="small"><b>Ver los ${mv.length} ítems a pasar a otro proveedor</b> (del más conveniente de mover al menos conveniente)</summary><div class="tbl-wrap" style="margin-top:8px"><table><thead><tr><th>#</th><th>Insumo</th><th class="n">Cant.</th><th>De</th><th class="n">Precio</th><th>A</th><th class="n">Precio</th><th class="n">Diferencia (− = ahorro)</th></tr></thead><tbody>${mv.map((m,i)=>`<tr><td>${i+1}</td><td>${esc(m.l.it.d)}</td><td class="n">${fmt(m.l.q)}</td><td>${esc(m.from.s.n)}</td><td class="n">${money(m.from.p)}</td><td><b>${esc(m.to.s.n)}</b></td><td class="n">${money(m.to.p)}</td><td class="n" style="color:${m.dv<0?'var(--good)':'var(--bad)'}">${m.dv<0?'−'+money(-m.dv):money(m.dv)}</td></tr>`).join('')}</tbody></table></div><p class="small muted">Diferencia con plazo de pago incluido. Si el principal quiere todo el volumen, que compense el riesgo con precio o plazo.</p></details>`; }
   $('rkCapOut').innerHTML=h;
@@ -2669,12 +2818,12 @@ function renderRisk(R,X){
   $('rkSingle').innerHTML=sg.length?`<div class="alert"><b>${sg.length} ítems a comprar tienen una sola cotización válida</b> (${money(sSp)}, ${pct(S0.T?sSp/S0.T:0,1)} del gasto). En esos ítems el precio no se puede comparar y, si el proveedor falla, no hay a quién recurrir. Proveedores con más ítems exclusivos: ${sTop.map(([s,o])=>`${esc(s.n)} (${o.n} ítems, ${money(o.v)})`).join('; ')}.<br><b>Qué hacer:</b> para los de mayor gasto, invitar al menos a dos proveedores nuevos en la próxima compulsa y pedir muestras; mientras tanto, acordar con el proveedor actual precio y disponibilidad por escrito.</div><details><summary class="small"><b>Ver los ${sg.length} ítems</b></summary><div class="tbl-wrap" style="margin-top:8px"><table><thead><tr><th>Insumo</th><th>Rubro</th><th class="n">Cant.</th><th>Único proveedor</th><th class="n">Precio</th><th class="n">Gasto</th></tr></thead><tbody>${sg.map(l=>`<tr><td>${esc(l.it.d)}</td><td>${esc(SEGN[l.it.s]||l.it.s||'')}</td><td class="n">${fmt(l.q)}</td><td>${esc(l.o[0].s.n)}</td><td class="n">${money(l.o[0].p)}</td><td class="n">${money(l.q*l.o[0].p)}</td></tr>`).join('')}</tbody></table></div></details>`:'<div class="alert good">✔ Todos los ítems a comprar tienen al menos dos cotizaciones.</div>';
   $('btnRiskXls').onclick=()=>downloadRiskXls(R,X);
 }
-function scenBars(Sc){ const rec=Sc.need?'C':'A', cp=fmt(Sc.cap*100,0);
-  const rows=[{k:'A',n:`Todo a ${Sc.W?Sc.W.n:'el ganador'}, precios actuales`,v:Sc.A.n,tip:`principal ${Sc.SA.top?pct(Sc.SA.top.sh,1):''}`},
-    {k:'B',n:`Todo a ${Sc.W?Sc.W.n:'el ganador'}, si iguala los mejores precios`,v:Sc.B.n,tip:'objetivo de la renegociación; la dependencia no cambia'},
-    {k:'C',n:`Repartido con tope de ${cp}%`,v:Sc.C.n,tip:`principal ${Sc.SC.top?pct(Sc.SC.top.sh,1):''}`},
-    {k:'D',n:'Cada ítem al menor costo',v:Sc.D.n,tip:`principal ${Sc.SD.top?pct(Sc.SD.top.sh,1):''} · más proveedores para administrar`}].map(r=>({...r,rec:r.k===rec}));
-  return barsH(rows)+`<p class="small muted">Gasto nominal de los ítems a comprar. Diferencias contra la primera barra. ★ = recomendada: ${Sc.need?`el principal supera el tope del ${cp}% si se le da todo`:`nadie supera el tope del ${cp}%`}. Las opciones B y C no se suman: son dos caminos para capturar el mismo sobreprecio (que iguale o pasar el ítem a otro).</p>`; }
+function scenBars(Sc){ const rec=Sc.need?'C':'A', cp=capTxt(Sc.cap);
+  const rows=[{k:'A',n:`Todo a ${Sc.W?Sc.W.n:'el ganador'}, precios actuales`,v:Sc.A.n,va:Sc.A.v,tip:`principal ${Sc.SA.top?pct(Sc.SA.top.sh,1):''}`},
+    {k:'B',n:`Todo a ${Sc.W?Sc.W.n:'el ganador'}, si iguala los mejores precios`,v:Sc.B.n,va:Sc.B.v,tip:'objetivo de la renegociación; la dependencia no cambia'},
+    {k:'C',n:st.gl.cap==='OPT'?`Mix óptimo elegido como tope (${cp}%)`:`Repartido con tope de ${cp}%`,v:Sc.C.n,va:Sc.C.v,tip:`principal ${Sc.SC.top?pct(Sc.SC.top.sh,1):''}`},
+    {k:'D',n:`◆ Mix óptimo sin tope (${esc(Sc.SD.top?Sc.SD.top.s.n:'')} ${Sc.SD.top?capTxt(Sc.SD.top.sh):''}%)`,v:Sc.D.n,va:Sc.D.v,tip:`cada ítem a la oferta de menor valor actual · principal ${Sc.SD.top?esc(Sc.SD.top.s.n)+' '+pct(Sc.SD.top.sh,1):''} · más proveedores para administrar`}].map(r=>({...r,rec:r.k===rec}));
+  return barsH(rows)+`<p class="small muted">Barra y monto en negrita: gasto nominal de los ítems a comprar; debajo, el costo en valor actual (VA: con plazo de pago y condiciones financieras, a la TAMAR). Diferencias contra la primera barra. ◆ = mix óptimo: el menor valor actual posible, sin tope. ★ = recomendada: ${Sc.need?`el principal supera el tope del ${cp}% si se le da todo`:`nadie supera el tope del ${cp}%`}. Las opciones B y C no se suman: son dos caminos para capturar el mismo sobreprecio (que iguale o pasar el ítem a otro).</p>`; }
 
 /* ---------- datos de riesgo por proveedor (Argentina) ---------- */
 function selH(opts,val,attrs){ return `<select class="in" ${attrs}>${opts.map(([v,l])=>`<option value="${esc(v)}"${String(v)===String(val??'')?' selected':''}>${esc(l)}</option>`).join('')}</select>`; }
@@ -2722,7 +2871,7 @@ function renderWC(){
 function renderSynth(R,X){
   if(!$('conSyn')) return; const A=R.act; if(!A.length||!X||!X.L.length){ $('conSyn').innerHTML='<p class="muted">Sin datos suficientes en el alcance elegido.</p>'; return; }
   const cap=X.cap, Sc=scenarios(R,cap), W=Sc.W, S2=A[1], K=pvRates(), B=pvBasket(R,K.nom), bw=B.find(x=>x.s===W)||B[0], second=B.filter(x=>x.s.elig&&x.s!==W)[0];
-  const cm=colorMap(Sc.SA.arr), useC=Sc.need, Sr=useC?Sc.SC:Sc.SA, mv=Sc.O.moved.length, dC=Sc.C.n-Sc.A.n, dB=Sc.B.n-Sc.A.n;
+  const cm=colorMap(Sc.SA.arr), useC=Sc.need&&Sc.O.moved.length>0, Sr=useC?Sc.SC:Sc.SA, mv=Sc.O.moved.length, dC=Sc.C.n-Sc.A.n, dB=Sc.B.n-Sc.A.n;
   const sg=X.single, sSp=sg.reduce((a,l)=>a+l.q*l.o[0].p,0), T=Sc.SA.T, est=X.K.rows.filter(x=>x.qd==='EST').length;
   const nd=k=>A.filter(s=>s.nd[k]).length, tie=S2&&W.tot-S2.tot<3;
   const S1=Sc.SA.top, S1c=Sc.SC.top, eqN=10000/Math.max(1,Sc.SA.hhi), nB=Sc.L.filter((l,i)=>{ const x=l.o[Sc.pW[i]]; return x.s===W&&l.o.some(y=>y.p<x.p); }).length;
@@ -2731,16 +2880,16 @@ function renderSynth(R,X){
   const pt=(t,what,todo)=>`<li><b>${t}</b><div class="syn-w">${what}</div>${todo?`<div class="syn-a"><span>Qué hacer:</span> ${todo}</div>`:''}</li>`;
   const li=[];
   li.push(pt('1. Decisión',
-    `${esc(W.n)} es el proveedor principal: gana el scoring de 6 pilares con ${fmt(W.tot,1)} puntos${S2?` (2º ${esc(S2.n)} con ${fmt(S2.tot,1)})`:''} y su canasta es la de menor costo en valor actual. ${tie?`La ventaja es de solo ${fmt(W.tot-S2.tot,1)} puntos, menos de 3: es un <b>empate técnico</b>, así que el resultado puede cambiar con una mejora de precios de ${esc(S2.n)}.`:'La ventaja sobre el segundo es clara.'}${useC?` Darle todo lo que cotiza lo dejaría con el ${pct(S1.sh,1)} del gasto, por encima del tope del ${fmt(cap*100,0)}%: por eso se recomienda <b>repartir ${mv} ítems</b> ${Sc.O.moved.every(x=>x.dn<0)?'a los proveedores que los cotizaron más barato':'al siguiente mejor proveedor de cada ítem'}.`:''}`,
+    `${esc(W.n)} es el proveedor principal: gana el scoring de 6 pilares con ${fmt(W.tot,1)} puntos${S2?` (2º ${esc(S2.n)} con ${fmt(S2.tot,1)})`:''} y su canasta es la de menor costo en valor actual. ${tie?`La ventaja es de solo ${fmt(W.tot-S2.tot,1)} puntos, menos de 3: es un <b>empate técnico</b>, así que el resultado puede cambiar con una mejora de precios de ${esc(S2.n)}.`:'La ventaja sobre el segundo es clara.'}${useC?` Darle todo lo que cotiza lo dejaría con el ${pct(S1.sh,1)} del gasto, por encima del tope del ${capTxt(cap)}%: por eso se recomienda <b>repartir ${mv} ítems</b> ${Sc.O.moved.every(x=>x.dn<0)?'a los proveedores que los cotizaron más barato':'al siguiente mejor proveedor de cada ítem'}.`:''}`,
     `${tie?`pedir a ${esc(W.n)} y ${esc(S2.n)} una oferta final sobre los mismos ítems, con fecha límite, y adjudicar al de menor costo en valor actual. `:''}${useC?`Adjudicar a ${esc(W.n)} sus ítems salvo los ${mv} a repartir. Qué comprarle a cada uno, ítem por ítem: pestaña Órdenes de compra.`:`Adjudicar a ${esc(W.n)} los ítems que cotiza y el resto al mejor precio de otros. Qué comprarle a cada uno, ítem por ítem: pestaña Órdenes de compra.`}`));
   li.push(pt('2. Costo de la compra',
     `La canasta del mes con ${esc(W.n)} cuesta <b>${money(bw.pv)}</b> en valor actual (${money(bw.nom)} nominal). El valor actual descuenta cada pago a la fecha de hoy con la TAMAR (${pct(R.tea,1)} TEA): así se compara a quien cobra a 90 días con quien cobra de contado. ${second?`Es ${money(second.pv-bw.pv)} menos que la segunda opción, ${esc(second.s.n)}.`:''}`,''));
   li.push(pt('3. Ahorro disponible',
-    `Hay tres formas de bajar el costo y <b>no se suman</b>, porque atacan el mismo sobreprecio:<br>• si ${esc(W.n)} iguala el mejor precio de otros en ${nB} ítems: <b>${money(Math.max(0,-dB))}</b> (la dependencia no cambia);<br>• repartiendo con tope de ${fmt(cap*100,0)}%: <b>${dC<=0?money(-dC)+' de ahorro':money(dC)+' de costo extra'}</b>${useC?` y la dependencia baja al ${pct(S1c.sh,1)}`:''};<br>• cada ítem al menor costo: ${money(Math.max(0,Sc.A.n-Sc.D.n))}, pero con más proveedores para administrar.`,
+    `Hay tres formas de bajar el costo y <b>no se suman</b>, porque atacan el mismo sobreprecio:<br>• si ${esc(W.n)} iguala el mejor precio de otros en ${nB} ítems: <b>${money(Math.max(0,-dB))}</b> (la dependencia no cambia);<br>• repartiendo con tope de ${capTxt(cap)}%: <b>${dC<=0?money(-dC)+' de ahorro':money(dC)+' de costo extra'}</b>${useC?` y la dependencia baja al ${pct(S1c.sh,1)}`:''};<br>• cada ítem al menor costo: ${money(Math.max(0,Sc.A.n-Sc.D.n))}, pero con más proveedores para administrar.`,
     `primero pedir a ${esc(W.n)} que iguale (ronda final). En los ítems donde no iguale, pasarlos a quien cotizó más barato. Así se captura el ahorro y se baja la dependencia a la vez.`));
   li.push(pt('4. Dependencia de un proveedor',
     `Con todo a ${esc(W.n)}, este se lleva el <b>${pct(S1.sh,1)}</b> del gasto. El índice de concentración (HHI) es ${fmt(Sc.SA.hhi,0)}: <b>${hhiTxt(Sc.SA.hhi)}</b> (más de 2.500 es alta), equivalente a comprarle a solo ${fmt(eqN,1)} proveedores del mismo tamaño. Si ese proveedor falla, se atrasa o sube precios, no hay reemplazo inmediato para esa parte de la compra.${useC?` Con el tope, baja al ${pct(S1c.sh,1)} (HHI ${fmt(Sc.SC.hhi,0)}, ${hhiTxt(Sc.SC.hhi)}).`:''}`,
-    useC?`aplicar el reparto y mantener a los demás proveedores activos con volumen real: un proveedor que no recibe órdenes deja de ser una alternativa.`:`mantener el control en cada compulsa: si el principal supera el ${fmt(cap*100,0)}%, aparece la alerta.`));
+    useC?`aplicar el reparto y mantener a los demás proveedores activos con volumen real: un proveedor que no recibe órdenes deja de ser una alternativa.`:`mantener el control en cada compulsa: si el principal supera el ${capTxt(cap)}%, aparece la alerta.`));
   li.push(pt('5. Riesgo de abastecimiento',
     `<b>${sg.length} ítems tienen una sola cotización</b> (${money(sSp)}, ${pct(T?sSp/T:0,1)} del gasto): ahí no hay competencia ni respaldo${sgT.length?`. Los de mayor gasto: ${sgT.map(l=>`${esc(l.it.d)} (${esc(l.o[0].s.n)}, ${money(l.q*l.o[0].p)})`).join('; ')}`:''}. Además hay <b>${est} ítems estratégicos</b>: mucho gasto y pocas alternativas${estT.length?` (${estT.map(x=>esc(x.l.it.d)).join('; ')})`:''}.`,
     `invitar a nuevos proveedores para esos ítems en la próxima compulsa, pedir muestras y homologar una segunda fuente, empezando por los de mayor gasto. Para los estratégicos, contrato con precio ajustado por un índice público y stock de seguridad.`));
@@ -2750,22 +2899,22 @@ function renderSynth(R,X){
   const miss=[nd('Q')?`calidad (${nd('Q')})`:'',nd('S')?`servicio (${nd('S')})`:'',nd('R')?`riesgo (${nd('R')})`:''].filter(Boolean);
   li.push(pt('7. Qué tan sólido es el resultado',
     `${miss.length?`Hay proveedores sin datos de ${miss.join(', ')}: esos pilares (${wPct('Q','S','R')} del peso) usan un puntaje neutro igual para todos, así que hoy la decisión se apoya en precio, costo económico y plazo de pago.`:'Todos los pilares tienen datos.'} ${META.lastResult==='ok'?'Los datos macro están actualizados.':`Los datos macro no están actualizados (TAMAR al ${fd(M.tamarTEA.f)}): el resultado no cambia con ±5 puntos de tasa, pero hay que actualizarlos para el informe.`}${st.seg==='ALL'?' El ranking mezcla rubros: para adjudicar conviene confirmar el ganador de cada rubro.':''}`,
-    `registrar desde la próxima orden los lotes recibidos, rechazos y entregas a tiempo; calificar con estrellas solo con motivo documentado.`));
-  $('conSyn').innerHTML=`<div class="syn"><div><ul class="syn-l">${li.join('')}</ul></div><div>${donutH(Sr,cm,useC?`Reparto recomendado (tope ${fmt(cap*100,0)}%)`:'Reparto del gasto recomendado',cap)}
-    ${meterH('Dependencia del principal',Sr.top?Sr.top.sh:0,cap,Sr.top?pct(Sr.top.sh,1):'—',`${Sr.top?esc(Sr.top.s.n):''} · la marca es el tope de ${fmt(cap*100,0)}%`)}</div></div>
-    <h3 style="margin:14px 0 6px">Cuánto cuesta cada forma de adjudicar</h3>${scenBars(Sc)}`;
+    `registrar desde la próxima orden los lotes recibidos, rechazos y entregas a tiempo (paso 2, Datos y supuestos).`));
+  $('conSyn').innerHTML=`<div class="syn"><div><ul class="syn-l">${li.join('')}</ul></div><div><div class="capbar"><label title="Participación máxima del gasto para un solo proveedor. Es el mismo tope de Riesgo y dependencia y de Órdenes de compra"><b>Tope por proveedor</b> <select class="in" id="conCap"></select></label><span class="small muted">Lo elige el comprador. Cambialo acá y se recalcula todo: conclusión, gráficos, riesgo y órdenes de compra.</span>${capNote(Sc,cap)}</div>${donutH(Sr,cm,useC?`Reparto recomendado (tope ${capTxt(cap)}%)`:'Reparto del gasto recomendado',cap)}
+    ${meterH('Dependencia del principal',Sr.top?Sr.top.sh:0,cap,Sr.top?pct(Sr.top.sh,1):'—',`${Sr.top?esc(Sr.top.s.n):''} · la marca es el tope de ${capTxt(cap)}%`)}${repTbl(Sr,cap)}</div></div>
+    <h3 style="margin:14px 0 6px">Cuánto cuesta cada forma de adjudicar</h3>${scenBars(Sc)}${optMix(Sc,cap)}`;
   { const ca=$('conAct'); const adj=ca&&[...ca.children].find(x=>/^Adjudicar a /.test(x.textContent)); if(adj&&!adj.querySelector('.oclnk')) adj.insertAdjacentHTML('beforeend',`<div class="why2 oclnk">Las cantidades por ítem y por proveedor están en <span class="lnk" onclick="goTab('oc')">→ Órdenes de compra</span> (con Excel de borradores).</div>`); }
   // la conclusión incorpora el tope
-  if(useC){ const h1=$('conTop').querySelector('h1'); if(h1&&!h1.dataset.cap){ h1.dataset.cap=1; h1.innerHTML+=` y repartir ${mv} ítems (tope ${fmt(cap*100,0)}% por proveedor)`; }
-    const ca=$('conAct'); if(ca){ const adj=[...ca.children].find(x=>/^Adjudicar a /.test(x.textContent)&&!x.dataset.capact); if(adj&&!adj.querySelector('.capnote')) adj.insertAdjacentHTML('beforeend',`<div class="why2 capnote"><b>Salvo los ${mv} ítems a repartir</b> para respetar el tope de ${fmt(cap*100,0)}% (ver punto anterior).</div>`); }
-    if(ca&&ca.firstElementChild&&!ca.querySelector('[data-capact]')) ca.firstElementChild.insertAdjacentHTML('afterend',`<li data-capact="1"><b>Repartir ${mv} ítems para que ${esc(Sc.SA.top.s.n)} no supere el ${fmt(cap*100,0)}% del gasto (${dC<=0?'ahorro '+money(-dC):'costo extra '+money(dC)})</b><div class="why2">baja la dependencia del ${pct(Sc.SA.top.sh,0)} al ${pct(Sc.SC.top.sh,0)}. Si ${esc(W.n)} quiere conservar todo el volumen, que iguale precios y lo compense con plazo. <span class="lnk" onclick="goTab('rsk')">→ ver ítems a repartir</span></div></li>`); }
+  if(useC){ const h1=$('conTop').querySelector('h1'); if(h1&&!h1.dataset.cap){ h1.dataset.cap=1; h1.innerHTML+=st.gl.cap==='OPT'?` y comprar cada ítem al menor valor actual: mix óptimo, ${mv} ítems a otros proveedores (tope que fija el óptimo: ${capTxt(cap)}%)`:` y repartir ${mv} ítems (tope ${capTxt(cap)}% por proveedor)`; }
+    const ca=$('conAct'); if(ca){ const adj=[...ca.children].find(x=>/^Adjudicar a /.test(x.textContent)&&!x.dataset.capact); if(adj&&!adj.querySelector('.capnote')) adj.insertAdjacentHTML('beforeend',`<div class="why2 capnote"><b>Salvo los ${mv} ítems a repartir</b> para respetar el tope de ${capTxt(cap)}% (ver punto anterior).</div>`); }
+    if(ca&&ca.firstElementChild&&!ca.querySelector('[data-capact]')) ca.firstElementChild.insertAdjacentHTML('afterend',`<li data-capact="1"><b>Repartir ${mv} ítems para que ${esc(Sc.SA.top.s.n)} no supere el ${capTxt(cap)}% del gasto (${dC<=0?'ahorro '+money(-dC):'costo extra '+money(dC)})</b><div class="why2">baja la dependencia del ${pct(Sc.SA.top.sh,0)} al ${pct(Sc.SC.top.sh,0)}. Si ${esc(W.n)} quiere conservar todo el volumen, que iguale precios y lo compense con plazo. <span class="lnk" onclick="goTab('rsk')">→ ver ítems a repartir</span></div></li>`); }
 }
 
 /* ---------- Órdenes de compra resultantes ---------- */
-const OCN={A:'Todo al ganador del scoring, precios actuales',B:'Máximo ahorro negociado: el ganador iguala los mejores precios',C:'Repartido con tope de dependencia',D:'Mínimo costo total: cada ítem al más conveniente, sin límite de dependencia',I:'Intermedio: tope de dependencia flexible'};
-const OCOPT=['rec','B','D','I','A'];
+const OCN={A:'Todo al ganador del scoring, precios actuales',B:'Máximo ahorro negociado: el ganador iguala los mejores precios',C:'Repartido con tope de dependencia',D:'◆ Mix óptimo sin tope: cada ítem al menor valor actual (mínimo costo total)',I:'Intermedio: tope de dependencia flexible'};
+const OCOPT=['rec','B','D','A'];
 function ocModel(R){
-  const cap=clamp(Number(st.gl.cap)||40,10,100)/100, Sc=scenarios(R,cap), rec=Sc.need?'C':'A';
+  const cap=capPct(R)/100, Sc=scenarios(R,cap), rec=Sc.need?'C':'A';
   const capI=clamp(Number(st.gl.capI)||60,10,100)/100, OI=capOpt(Sc.L,Sc.pW,capI);
   let k=st.gl.oc||'rec'; if(k==='C') k='rec'; if(!OCOPT.includes(k)) k='rec'; const key=k==='rec'?rec:k;
   const pk=key==='C'?Sc.O.pick:key==='D'?Sc.pM:key==='I'?OI.pick:Sc.pW;
@@ -2782,7 +2931,7 @@ function ocModel(R){
   return {Sc,key,sel:k,rec,lines,sup,T,noq,cap,capI,cmp}; }
 function renderOC(R){
   if(!$('ocMat')) return; const O=ocModel(R); window.__OC=O;
-  const lab=o=>o==='rec'?`★ Recomendado por la Conclusión (obligatorio): ${O.rec==='C'?`repartido con tope de ${fmt(O.cap*100,0)}%`:'todo al ganador del scoring'}`:o==='I'?`Intermedio: tope de dependencia flexible de ${fmt(O.capI*100,0)}%`:OCN[o];
+  const lab=o=>o==='rec'?`★ Recomendado por la Conclusión (obligatorio): ${O.rec==='C'?`repartido con tope de ${capTxt(O.cap)}%`:'todo al ganador del scoring'}`:o==='I'?`Intermedio: tope de dependencia flexible de ${fmt(O.capI*100,0)}%`:OCN[o];
   const sel=$('ocSel'); sel.innerHTML=OCOPT.map(o=>`<option value="${o}">${esc(lab(o))}</option>`).join(''); sel.value=O.sel; sel.onchange=()=>{ st.gl.oc=sel.value; save(); render(); };
   const ci=$('ocCapI'); $('ocCapIBox').style.display=O.sel==='I'?'':'none'; if(document.activeElement!==ci) ci.value=Math.round(O.capI*100); ci.onchange=()=>{ const v=num(ci.value); st.gl.capI=v==null?60:clamp(v,10,100); save(); render(); };
   const A0=O.cmp.find(x=>x.kk==='A');
@@ -2803,10 +2952,10 @@ function renderOC(R){
   $('ocNoq').innerHTML=O.noq.length?`<div class="alert">${O.noq.length} ítem(s) con cantidad a comprar no tienen una cotización válida en esta compulsa (nadie los cotizó o solo hay precios a más de 3× el mejor, por posible error de presentación): ${O.noq.slice(0,8).map(r=>`${esc(r.it.d)} (${fmt(r.it.q)})`).join('; ')}${O.noq.length>8?'…':''}. Pedir cotización aparte antes de emitir las órdenes.</div>`:'<div class="alert good">✔ Todos los ítems a comprar tienen proveedor asignado.</div>';
   $('ocSearch').oninput=()=>renderOC(window.__R); $('btnOcXls').onclick=()=>downloadOC(R,O);
 }
-async function downloadOC(R,O){
-  const msg=$('ocDl'); if(typeof XLSX==='undefined'){ msg.innerHTML='<span style="color:var(--bad)">No cargó la librería de Excel (sin conexión a cdnjs).</span>'; return; }
+async function downloadOC(R,O,opt){ opt=opt||{};
+  const msg=$(opt.msg||'ocDl'); if(typeof XLSX==='undefined'){ msg.innerHTML='<span style="color:var(--bad)">No cargó la librería de Excel (sin conexión a cdnjs).</span>'; return; }
   const wb=XLSX.utils.book_new(), r2=x=>Math.round(x*100)/100, cols=O.sup.map(x=>x.s), amb=st.co==='AMBAS', esc2=n=>String(n).replace(/[\\\/\?\*\[\]:]/g,' ');
-  const head=[['Órdenes de compra resultantes de la compulsa'],['Pedido',pedCode()],['Alcance',`${st.co} · ${st.seg==='ALL'?'todos los rubros':(SEGN[st.seg]||st.seg)}`],['Opción',(O.sel==='rec'?'Recomendada por la Conclusión: ':'')+OCN[O.key]+(O.key==='C'?` ${Math.round(O.cap*100)}%`:O.key==='I'?` ${Math.round(O.capI*100)}%`:'')+(O.sel==='rec'?'':' (no es la recomendada)')],['Generado',fdt(Date.now())],[]];
+  const head=[['Órdenes de compra resultantes de la compulsa'],['Pedido',pedCode()],['Alcance',`${st.co} · ${st.seg==='ALL'?'todos los rubros':(SEGN[st.seg]||st.seg)}`],['Opción',opt.lab||(O.sel==='rec'?'Recomendada por la Conclusión: ':'')+OCN[O.key]+(O.key==='C'?` ${capR(O.cap)}%`:O.key==='I'?` ${Math.round(O.capI*100)}%`:'')+(O.sel==='rec'?'':' (no es la recomendada)')],['Generado',fdt(Date.now())],[]];
   XLSX.utils.book_append_sheet(wb,aoaSheet([...head,['Proveedor','Ítems','Unidades','Monto (sin IVA)','% del monto','Plazo de pago cotizado','Ítems a precio objetivo'],...O.sup.map(x=>[x.s.n,x.n,x.u,r2(x.tot),Math.round(1000*x.tot/O.T)/10,x.s.termTxt||'',x.eq]),['Total',O.lines.length,O.lines.reduce((a,l)=>a+l.q,0),r2(O.T),100,'','']],[34,8,10,16,10,22,12]),'Resumen');
   XLSX.utils.book_append_sheet(wb,aoaSheet([['Código','Insumo',...(amb?['Empresa']:[]),'Rubro','Cantidad',...cols.map(s=>s.n),'Proveedor asignado','Precio unitario','Total','Precio objetivo','Cotizaciones','Alternativa','Precio alternativa'],
     ...O.lines.map(l=>[l.it.c,l.it.d,...(amb?[l.it.co==='E'?'EcoClean':'Corpal']:[]),SEGN[l.it.s]||l.it.s||'',l.q,...cols.map(s=>s===l.s?l.q:''),l.s.n,r2(l.price),r2(l.tot),l.eq?'sí':'',l.n,l.alt?l.alt.s.n:'',l.alt?r2(l.alt.raw):'']),
@@ -2816,7 +2965,7 @@ async function downloadOC(R,O){
     const L=O.lines.filter(l=>l.s===x.s);
     XLSX.utils.book_append_sheet(wb,aoaSheet([['Orden de compra (borrador)'],['Proveedor',x.s.n],['Pedido',pedCode()],['Plazo de pago cotizado',x.s.termTxt||''],[],['Código','Insumo',...(amb?['Empresa']:[]),'Cantidad','Precio unitario','Total','Observación'],...L.map(l=>[l.it.c,l.it.d,...(amb?[l.it.co==='E'?'EcoClean':'Corpal']:[]),l.q,r2(l.price),r2(l.tot),l.eq?'precio objetivo: confirmar que iguala':'']),['','Total',...(amb?['']:[]),L.reduce((a,l)=>a+l.q,0),'',r2(x.tot),'']],[10,50,...(amb?[10]:[]),10,14,14,36]),nm); });
   if(O.noq.length) XLSX.utils.book_append_sheet(wb,aoaSheet([['Código','Insumo','Cantidad','Motivo'],...O.noq.map(r=>[r.it.c,r.it.d,r.it.q,'sin cotización válida: pedir aparte'])],[10,50,10,36]),'Sin cotizacion');
-  msg.innerHTML=esc(await saveFile(`Ordenes_de_compra_${pedCode()}_${st.co}.xlsx`,XLSX.write(wb,{type:'array',bookType:'xlsx'})));
+  msg.innerHTML=esc(await saveFile(`Ordenes_de_compra_${opt.tag?opt.tag+'_':''}${pedCode()}_${st.co}.xlsx`,XLSX.write(wb,{type:'array',bookType:'xlsx'})));
 }
 
 /* ---------- Por proveedor: dependencia, riesgo y plan ---------- */
@@ -2825,7 +2974,7 @@ function renderSupRisk(R,X){
   const sr=X.SR.find(x=>x.s===s), sh=(X.S0.arr.find(x=>x.s===s)||{sh:0,v:0}), sg=SEGS[sr?sr.seg:'APR'];
   const ex=X.single.filter(l=>l.o[0].s===s), w=[];
   w.push(`<div class="alert"><b>Segmento: ${sg.n}.</b> Se lleva el ${pct(sh.sh,1)} del gasto analizado (${money(sh.v)}) en el escenario “${X.base==='win'?'todo al ganador':'menor costo por ítem'}”. Revisión: ${sg.rev.toLowerCase()}.</div>`);
-  if(sh.sh>X.cap) w.push(`<div class="alert bad">⚠ Supera el tope de dependencia del ${fmt(X.cap*100,0)}%: no conviene darle más volumen sin una alternativa calificada.</div>`);
+  if(sh.sh>X.cap) w.push(`<div class="alert bad">⚠ Supera el tope de dependencia del ${capTxt(X.cap)}%: no conviene darle más volumen sin una alternativa calificada.</div>`);
   if(ex.length) w.push(`<div class="alert">Es la <b>única fuente de ${ex.length} ítem(s)</b> (${money(ex.reduce((a,l)=>a+l.q*l.o[0].p,0))}): ${ex.slice(0,4).map(l=>esc(l.it.d)).join('; ')}${ex.length>4?'…':''}. Mientras no haya otra cotización, cuidar la relación y acordar precio y disponibilidad por escrito.</div>`);
   w.push(s.nd.R?`<div class="alert">Riesgo sin datos: cargar CUIT, situación en el BCRA y documentación en Datos y supuestos → Datos de riesgo.</div>`:`<div class="alert ${s.sc.R<60?'bad':'good'}">Riesgo ${fmt(s.sc.R,0)} pts: ${esc((s.risk.why||[]).join('; '))}.</div>`);
   if(sr&&sr.gaps.length) w.push(`<div class="alert"><b>Plan de mejora:</b> ${sr.gaps.map(k=>`${PIL.find(p=>p.k===k).n} (${fmt(s.sc[k],0)} pts): ${GAP_ACT[k]}`).join(' ')}</div>`);
@@ -2845,12 +2994,11 @@ async function downloadRiskXls(R,X){
   XLSX.utils.book_append_sheet(wb,aoaSheet([['Escenario','Gasto nominal','Costo con plazo','Principal','% del principal','HHI'],
     ['Todo al ganador, precios actuales',r2(Sc.A.n),r2(Sc.A.v),Sc.SA.top?Sc.SA.top.s.n:'',Sc.SA.top?p1(Sc.SA.top.sh):'',Math.round(Sc.SA.hhi)],
     ['Todo al ganador, si iguala precios',r2(Sc.B.n),r2(Sc.B.v),Sc.SA.top?Sc.SA.top.s.n:'',Sc.SA.top?p1(Sc.SA.top.sh):'',Math.round(Sc.SA.hhi)],
-    [`Repartido con tope ${Math.round(X.cap*100)}%`,r2(Sc.C.n),r2(Sc.C.v),Sc.SC.top?Sc.SC.top.s.n:'',Sc.SC.top?p1(Sc.SC.top.sh):'',Math.round(Sc.SC.hhi)],
+    [`Repartido con tope ${capR(X.cap)}%`,r2(Sc.C.n),r2(Sc.C.v),Sc.SC.top?Sc.SC.top.s.n:'',Sc.SC.top?p1(Sc.SC.top.sh):'',Math.round(Sc.SC.hhi)],
     ['Cada ítem al menor costo',r2(Sc.D.n),r2(Sc.D.v),Sc.SD.top?Sc.SD.top.s.n:'',Sc.SD.top?p1(Sc.SD.top.sh):'',Math.round(Sc.SD.hhi)]],[38,16,16,24,14,8]),'Escenarios');
-  XLSX.utils.book_append_sheet(wb,aoaSheet([['Tope %',Math.round(X.cap*100)],['Diferencia con plazo (− = ahorro)',r2(X.C1.v-X.C0.v)],['Diferencia nominal',r2(X.C1.n-X.C0.n)],['No se pueden bajar',X.O.stuck.map(s=>s.n).join(', ')],[],['Insumo','Cantidad','De','Precio','A','Precio','Diferencia'],...X.O.moved.map(m=>[m.l.it.d,m.l.q,m.from.s.n,r2(m.from.p),m.to.s.n,r2(m.to.p),r2(m.dv)]),[],['Proveedor','% después'],...X.S1.arr.map(x=>[x.s.n,p1(x.sh)])],[50,10,24,12,24,12,14]),'Tope_dependencia');
+  XLSX.utils.book_append_sheet(wb,aoaSheet([['Tope %',capR(X.cap)],['Diferencia con plazo (− = ahorro)',r2(X.C1.v-X.C0.v)],['Diferencia nominal',r2(X.C1.n-X.C0.n)],['No se pueden bajar',X.O.stuck.map(s=>s.n).join(', ')],[],['Insumo','Cantidad','De','Precio','A','Precio','Diferencia'],...X.O.moved.map(m=>[m.l.it.d,m.l.q,m.from.s.n,r2(m.from.p),m.to.s.n,r2(m.to.p),r2(m.dv)]),[],['Proveedor','% después'],...X.S1.arr.map(x=>[x.s.n,p1(x.sh)])],[50,10,24,12,24,12,14]),'Tope_dependencia');
   XLSX.utils.book_append_sheet(wb,aoaSheet([['Código','Insumo','Cuadrante','Gasto','Cotizaciones','Dispersión máx/mín','Estrategia'],...X.K.rows.map(x=>[x.l.it.c,x.l.it.d,QD[x.qd].n,r2(x.sp),x.n,Math.round(x.disp*100)/100,QD[x.qd].a])],[10,50,18,14,12,14,80]),'Kraljic');
   XLSX.utils.book_append_sheet(wb,aoaSheet([['Código','Insumo','Cantidad','Único proveedor','Precio','Gasto'],...X.single.map(l=>[l.it.c,l.it.d,l.q,l.o[0].s.n,r2(l.o[0].p),r2(l.q*l.o[0].p)])],[10,50,10,24,12,14]),'Fuente_unica');
-  XLSX.utils.book_append_sheet(wb,aoaSheet([['Proveedor','Segmento','% del gasto','Score','Riesgo','Ítems exclusivos','Brechas','A medir','Revisión'],...X.SR.map(x=>[x.s.n,SEGS[x.seg].n,p1(x.share),r2(x.s.tot),x.s.nd.R?'sin dato':Math.round(x.s.sc.R),x.u,x.gaps.map(k=>PIL.find(p=>p.k===k).n+': '+GAP_ACT[k]).join(' | '),x.meas.map(k=>PIL.find(p=>p.k===k).n).join(', '),SEGS[x.seg].rev])],[28,16,10,8,8,10,90,30,24]),'Desarrollo');
   XLSX.utils.book_append_sheet(wb,aoaSheet([['Proveedor','CUIT','Situación BCRA','Consulta','Documentación','% de su facturación','Flete a cargo %','Puntaje riesgo','Motivos'],...R.act.map(s=>{ const g=gSup(s.n); return [s.n,g.cuit||'',g.bcra||'',g.bcraF||'',g.cump||'',num(g.dep)??'',num(g.fl)||0,s.nd.R?'sin dato':Math.round(s.sc.R),(s.risk&&s.risk.why||[]).join('; ')]; })],[28,14,12,30,14,12,12,10,60]),'Datos_riesgo');
   const name=`Riesgo_Desarrollo_${pedCode()}_${st.co}.xlsx`;
   msg.innerHTML=esc(await saveFile(name,XLSX.write(wb,{type:'array',bookType:'xlsx'})));
@@ -3002,15 +3150,15 @@ function flowModel(R){
   const built=FILEINFO.src==='propuestas', venc=`${fd(iso(V.v))} ${st.ped.hora} h`;
   const S=[
     {k:'ped',t:'Preparar el pedido',done:!!T.ped,det:T.ped?`Excel descargado el ${fdt(T.ped)}`:'falta descargar el Excel del pedido',go:'ped',sec:'D',todo:'Revisá el archivo base y el vencimiento (secciones A y B) y descargá el Excel del pedido (sección D).',man:'ped'},
-    {k:'env',t:'Invitar y enviar',done:sent.length>0||!!T.env,det:`${inv.length} invitados · ${mail.length} con email<br>${sent.length?sent.length+' enviados':T.env?'enviados (marcado a mano)':'sin enviar'}`,go:'ped',sec:'E',
-      todo:mail.length?'Enviá las invitaciones (sección E): con el lote automático, subiendo después el comprobante, o desde tu correo y marcando este paso como hecho.':'Cargá el email de cada invitado (sección E).',man:'env'},
+    {k:'env',t:'Invitar y enviar',done:(sent.length>0&&sent.length>=mail.length)||!!T.env,det:`${inv.length} invitados · ${mail.length} con email<br>${sent.length?sent.length+' enviados':T.env?'enviados (marcado a mano)':'sin enviar'}`,go:'ped',sec:'E',
+      todo:mail.length?'En la sección E, abrí el mail de cada proveedor en Gmail, adjuntá su Excel, enviá y tildá “Enviado”.':'Cargá el email de cada invitado (sección E).',man:'env'},
     {k:'rec',t:'Recibir propuestas',done:(closed&&recv.length>0)||(inv.length>0&&recv.length>=inv.length),warn:closed&&!recv.length,det:`${recv.length} de ${inv.length} recibidas${late.length?` · <b style="color:var(--bad)">${late.length} fuera de plazo</b>`:''}<br>${closed?'plazo cerrado':'vence '+venc}`,go:'ped',sec:'F',
       todo:closed?(recv.length?'El plazo cerró: subí las propuestas que falten y armá la compulsa (sección F).':'El plazo cerró sin propuestas: extendé el vencimiento con una nueva versión o invitá a más proveedores.'):`Subí cada propuesta a medida que llega (sección F). El plazo vence el ${venc}.`},
     {k:'arm',t:'Armar compulsa y completar datos',done:built,det:built?`${nP} propuestas cargadas${R&&R.nRed?`<br><b style="color:var(--bad)">${R.nRed} datos críticos faltan</b>`:''}`:`hoy se analizan los precios del archivo de compulsa en uso`,go:built?'dat':'ped',sec:built?'':'F',
-      todo:built?'Completá los datos que faltan (paso 2) y calificá con estrellas (paso 3).':'Con las propuestas subidas, tocá “Armar la compulsa con las propuestas” (sección F). Después completá los datos que faltan (paso 2).'},
+      todo:built?'Completá los datos que faltan en el paso 2 (Datos y supuestos).':'Con las propuestas subidas, tocá “Armar la compulsa con las propuestas” (sección F). Después completá los datos que faltan (paso 2).'},
     {k:'neg',t:'Analizar y renegociar',done:!!T.neg,det:R&&R.act[0]?`gana ${esc(R.act[0].n)}<br>${T.neg?'ronda final pedida':'falta la ronda final'}`:'—',go:'neg',
-      todo:'Revisá Scoring y Riesgo (pasos 4 y 5) y descargá el Excel para negociar la ronda final con el ganador (paso 7).',man:'neg'},
-    {k:'oc',t:'Emitir órdenes de compra',done:!!T.oc,det:T.oc?`órdenes descargadas el ${fdt(T.oc)}`:'con el criterio recomendado ★',go:'oc',todo:'Descargá los borradores de órdenes de compra con el criterio recomendado (paso 8) y cargalos en el sistema.',man:'oc'}];
+      todo:'Revisá Scoring y Riesgo (pasos 3 y 4) y descargá el Excel para negociar la ronda final con el ganador (paso 6).',man:'neg'},
+    {k:'oc',t:'Emitir órdenes de compra',done:!!T.oc,det:T.oc?`órdenes descargadas el ${fdt(T.oc)}`:'con el criterio recomendado ★',go:'oc',todo:'Descargá los borradores de órdenes de compra con el criterio recomendado (paso 7) y cargalos en el sistema.',man:'oc'}];
   let cur=S.findIndex(s=>!s.done); const closedAll=cur<0; if(closedAll) cur=S.length;
   S.forEach((s,i)=>{ s.state=i<cur&&s.done?'done':i===cur?(s.warn?'warn':'cur'):s.done?'done':'pend'; });
   return {S,cur,closedAll}; }
@@ -3034,30 +3182,29 @@ function renderFlow(R){
 /* ---------- orden de lectura: pasos numerados, “para qué / antes / leé primero / siguiente” ---------- */
 const STEPS=[
  {k:'con',g:'RESUMEN',t:'Conclusión',para:'ver en un minuto en qué etapa está la compulsa, qué decidir, por qué y qué hacer.',antes:'nada: se actualiza sola con todo lo que se carga en los pasos.',primero:'el recuadro “Dónde está la compulsa” y después el título verde con la decisión.',next:'ped'},
- {k:'ped',n:1,g:'PREPARAR',t:'Pedido y propuestas',para:'armar el pedido, invitar a los proveedores y recibir sus propuestas.',antes:'tener el Excel de compulsa del mes con los ítems y cantidades a comprar.',primero:'seguí las secciones en orden, de la A a la F; no saltees ninguna.',next:'dat'},
- {k:'dat',n:2,g:'COMPLETAR DATOS',t:'Datos y supuestos',para:'cargar lo que las propuestas no traen: rechazos, entregas a tiempo, lead time, anticipos, y los datos de riesgo (situación BCRA, documentación).',antes:'haber armado la compulsa con las propuestas (paso 1, sección F).',primero:'la lista de datos faltantes (arriba); después cargá, en orden, desempeño y datos de riesgo.',next:'eva'},
- {k:'eva',n:3,g:'COMPLETAR DATOS',t:'Evaluación con estrellas',para:'calificar a cada proveedor (con motivo) en lo que no se puede medir con datos.',antes:'paso 2: las estrellas complementan los datos, no los reemplazan.',primero:'la columna “Puntaje final” y cómo cambia el scoring.',next:'res'},
- {k:'res',n:4,g:'ANALIZAR',t:'Scoring',para:'comparar a todos los proveedores en 6 pilares y ver quién gana y por qué.',antes:'pasos 2 y 3 (si faltan datos, esos pilares usan un puntaje neutro).',primero:'los pesos y la cobertura mínima (arriba), después la mejor opción, la matriz y “Qué hacer ahora”.',next:'rsk'},
- {k:'rsk',n:5,g:'ANALIZAR',t:'Riesgo y dependencia',para:'ver cuánto depende la compra de un solo proveedor y cuánto cuesta repartir.',antes:'paso 4 (los datos de riesgo se cargan en el paso 2).',primero:'las tortas de reparto y la alerta roja si alguien supera el tope; después fijá el tope (sección B).',next:'fin'},
- {k:'fin',n:6,g:'ANALIZAR',t:'Económico-financiero',para:'ver el efecto del plazo de pago, el capital de trabajo y las tasas del mercado.',antes:'datos macro actualizados (banner de arriba en verde).',primero:'que las tasas estén actualizadas (primer cuadro) y después el costo de cada forma de adjudicar.',next:'neg'},
- {k:'neg',n:7,g:'DECIDIR Y COMPRAR',t:'Renegociación',para:'preparar la ronda final: qué descuento pedirle a cada proveedor, ítem por ítem.',antes:'pasos 4 y 5.',primero:'el ahorro total si el ganador iguala y el botón del Excel para negociar.',next:'oc'},
- {k:'oc',n:8,g:'DECIDIR Y COMPRAR',t:'Órdenes de compra',para:'saber qué comprarle a cada proveedor, ítem por ítem, y descargar los borradores de orden.',antes:'cerrar la ronda final (paso 7).',primero:'el menú de criterio (dejá el recomendado ★), los ítems sin proveedor y la tabla de órdenes por proveedor.',next:'dev'},
- {k:'dev',n:9,g:'GESTIONAR',t:'Desarrollo de proveedores',para:'plan de mejora y seguimiento de cada proveedor después de comprar.',antes:'paso 8.',primero:'la columna “Segmento” y el plan de 90 días.',next:'con'},
- {k:'sup',g:'CONSULTA',t:'Ficha por proveedor',para:'ver todo sobre un proveedor en una sola pantalla.',antes:'—',primero:'elegí el proveedor con los botones.'},
- {k:'itm',g:'CONSULTA',t:'Detalle por ítem',para:'buscar un insumo y ver todas sus cotizaciones.',antes:'—',primero:'el buscador.'}];
+ {k:'ped',n:1,g:'PREPARAR',t:'Pedido y propuestas',para:'armar el pedido, invitar a los proveedores desde Gmail y recibir sus propuestas.',antes:'tener el Excel de compulsa del mes con los ítems y cantidades a comprar.',primero:'seguí las secciones en orden, de la A a la F; no saltees ninguna.',next:'dat'},
+ {k:'dat',n:2,g:'COMPLETAR DATOS',t:'Datos y supuestos',para:'cargar lo que las propuestas no traen: rechazos, entregas a tiempo, lead time, anticipos, y los datos de riesgo (situación BCRA, documentación).',antes:'haber armado la compulsa con las propuestas (paso 1, sección F).',primero:'la lista de datos faltantes (arriba); después cargá, en orden, desempeño y datos de riesgo.',next:'res'},
+ {k:'res',n:3,g:'ANALIZAR',t:'Scoring',para:'comparar a todos los proveedores en 6 pilares y ver quién gana y por qué.',antes:'paso 2 (si faltan datos, esos pilares usan un puntaje neutro).',primero:'los pesos y la cobertura mínima (arriba), después la mejor opción, la matriz y “Qué hacer ahora”.',next:'rsk'},
+ {k:'rsk',n:4,g:'ANALIZAR',t:'Riesgo y dependencia',para:'ver cuánto depende la compra de un solo proveedor y cuánto cuesta repartir.',antes:'paso 3 (los datos de riesgo se cargan en el paso 2).',primero:'las tortas de reparto y la alerta roja si alguien supera el tope; después elegí el tope (sección B).',next:'fin'},
+ {k:'krj',g:'ANALIZAR',t:'Estrategia por ítem (Kraljic)',para:'saber cómo comprar y cómo manejar el stock de cada ítem y de cada proveedor según su cuadrante de Kraljic.',antes:'paso 4 (matriz resumida) y el tope elegido.',primero:'las reglas de cada cuadrante; después los parámetros de inventario y la tabla ítem por ítem.',next:'fin'},
+ {k:'fin',n:5,g:'ANALIZAR',t:'Económico-financiero',para:'ver el efecto del plazo de pago, el capital de trabajo y las tasas del mercado.',antes:'datos macro actualizados (botón naranja “Actualizar datos del mercado”).',primero:'que las tasas estén actualizadas (primer cuadro) y después el costo de cada forma de adjudicar.',next:'neg'},
+ {k:'neg',n:6,g:'DECIDIR Y COMPRAR',t:'Renegociación',para:'preparar la ronda final: qué descuento pedirle a cada proveedor, ítem por ítem.',antes:'pasos 3 y 4.',primero:'el ahorro total si el ganador iguala y el botón del Excel para negociar.',next:'oc'},
+ {k:'oc',n:7,g:'DECIDIR Y COMPRAR',t:'Órdenes de compra',para:'saber qué comprarle a cada proveedor, ítem por ítem, y descargar los borradores de orden.',antes:'cerrar la ronda final (paso 6).',primero:'el menú de criterio (dejá el recomendado ★) y el tope; después los ítems sin proveedor y las órdenes por proveedor.',next:'con'},
+ {k:'ocx',g:'DECIDIR Y COMPRAR',t:'Órdenes · mix óptimo',para:'ver cómo habría que emitir las órdenes de compra para lograr el mínimo costo en valor actual, sin tope por proveedor (referencia).',antes:'el bloque “Mix óptimo sin tope” de la Conclusión.',primero:'los indicadores y la comparación con la recomendada; después las órdenes por proveedor y la matriz.',next:'oc'},
+ {k:'frm',g:'CONSULTA',t:'Fórmulas y método',para:'ver exactamente cómo se calcula cada número de la página, con un ejemplo con los datos actuales.',antes:'—',primero:'el ejemplo calculado con el ganador actual.'}];
 const STEPK=Object.fromEntries(STEPS.map(s=>[s.k,s])), stepLbl=s=>s.n?`${s.n} · ${s.t}`:s.t;
 (function buildNav(){
-  const nav=$('nav'); if(!nav) return; const ico={con:'✅ ',rsk:'🛡️ ',oc:'🧾 ',eva:'⭐ ',dev:'🤝 '}; let g='', h='';
+  const nav=$('nav'); if(!nav) return; const ico={con:'✅ ',rsk:'🛡️ ',krj:'📋 ',oc:'🧾 ',ocx:'🧾 ',frm:'📐 '}; let g='', h='';
   STEPS.forEach(s=>{ if(s.g!==g){ g=s.g; if(s.k!=='con') h+=`<span class="ngrp">${g}</span>`; }
     h+=`<button data-tab="${s.k}"${s.k==='con'?' class="ntab-con"':''}>${s.k==='con'?'✅ CONCLUSIÓN':(ico[s.k]||'')+stepLbl(s)}${s.k==='dat'?' <span id="chkCount" class="chip err" style="margin-left:4px"></span>':''}</button>`; });
   nav.innerHTML=h; nav.querySelectorAll('button').forEach(b=>b.onclick=()=>{ setTab(b.dataset.tab); window.scrollTo(0,0); });
   STEPS.forEach(s=>{ const tab=document.querySelector(`.tab[data-p="${s.k}"]`); if(!tab) return; const gd=tab.querySelector(':scope > .guide'), nx=s.next?STEPK[s.next]:null;
     const bar=document.createElement('div'); bar.className='stepbar';
-    bar.innerHTML=`<div class="sb-h"><span class="sb-g">${s.n?`PASO ${s.n} DE 9 · `:''}${s.g}</span><b>${s.k==='con'?'Conclusión':stepLbl(s)}</b></div>
+    bar.innerHTML=`<div class="sb-h"><span class="sb-g">${s.n?`PASO ${s.n} DE ${STEPS.filter(x=>x.n).length} · `:''}${s.g}</span><b>${s.k==='con'?'Conclusión':stepLbl(s)}</b></div>
       <div class="sb-r"><div><span>Para qué</span>${s.para}</div><div><span>Antes de esto</span>${s.antes}</div><div><span>Leé primero</span>${s.primero}</div>${nx?`<div><span>Después</span><a class="lnk" data-sbgo="${nx.k}">${nx.k==='con'?'volver a la Conclusión':stepLbl(nx)} →</a></div>`:''}</div>`;
     if(gd){ const d=document.createElement('details'); d.className='sb-more'; d.innerHTML='<summary>Qué hay en esta pestaña, sección por sección</summary>'; gd.classList.add('in'); d.appendChild(gd); bar.appendChild(d); }
     tab.insertBefore(bar,tab.firstChild);
-    if(nx||s.n){ const pv=STEPS.find(x=>x.next===s.k&&x.k!=='dev'), ft=document.createElement('div'); ft.className='stepfoot';
+    if(nx||s.n){ const pv=STEPS.find(x=>x.next===s.k&&x.k!=='oc'), ft=document.createElement('div'); ft.className='stepfoot';
       ft.innerHTML=`${pv?`<a class="lnk" data-sbgo="${pv.k}">← ${pv.k==='con'?'Conclusión':stepLbl(pv)}</a>`:'<span></span>'}${nx?`<button class="btn" data-sbgo="${nx.k}" title="Pasa al paso siguiente del proceso, en orden">Siguiente: ${nx.k==='con'?'volver a la Conclusión':stepLbl(nx)} →</button>`:''}`; tab.appendChild(ft); } });
   document.querySelectorAll('[data-sbgo]').forEach(a=>a.onclick=()=>goTab(a.dataset.sbgo));
   // Conclusión: primero dónde estamos, después la decisión, la síntesis y las acciones; el detalle al final
@@ -3077,6 +3224,7 @@ const STEPK=Object.fromEntries(STEPS.map(s=>[s.k,s])), stepLbl=s=>s.n?`${s.n} ·
   place('fin',['macroKpis','scen','cash']);
   // 8 · Órdenes: criterio → ítems sin proveedor (pendiente) → órdenes por proveedor → matriz
   place('oc',['ocSel','ocNoq','ocSup','ocMat']); { const T=tabEl('oc'), d=T&&T.querySelector(':scope > details.card'); if(d) T.insertBefore(d,T.querySelector(':scope > .stepfoot')); }
+  document.querySelectorAll('.tab[data-p="dat"] > details.card').forEach(d=>d.remove());
   // 3 · Evaluación: reglas → tabla de estrellas → mensaje → explicación del cálculo al final
   { const h=$('evHow'), m=$('starMsg'); if(h&&m) m.parentNode.insertBefore(h,m.nextSibling); }
   if(con&&head&&fl){ con.insertBefore(fl,head); const pr=document.createElement('div'); pr.id='conPrelim'; con.insertBefore(pr,head); if(act&&two) con.insertBefore(act,two); if(oth&&two&&two.nextSibling) con.insertBefore(oth,two.nextSibling); }
@@ -3089,6 +3237,348 @@ render=function(){
   try{ X=riskModel(R); window.__X=X; }catch(e){ console.error(e); }
   [()=>renderRisk(R,X),()=>renderDev(R,X),()=>renderWC(),()=>renderSynth(R,riskModel(R,'win')),()=>renderSupRisk(R,X),()=>renderOC(R),()=>renderProps(),()=>renderFlow(R),()=>glChecklist(R)].forEach(f=>{ try{f();}catch(e){console.error(e);} });
 };
+
+
+/* =====================================================================================
+   VERSIÓN PARA EL EQUIPO DE COMPRAS: envío desde Gmail (sin conector), tope seleccionable, fórmulas con ejemplo
+   ===================================================================================== */
+const CAPS=[0,10,20,30,40,50,60,70,80,90,100], CAP_REC=40;
+/* % del gasto que se lleva el principal en el mix óptimo (cada ítem a la oferta de menor valor actual, sin tope) */
+function optShare(R){ R=R||window.__R; if(!R) return 100; const L=awardLines(R); if(!L.length) return 100; const S=shares(L,L.map(()=>0)); return S.top?S.top.sh*100:100; }
+function capPct(R){ const v=st.gl.cap; if(v==='OPT') return optShare(R); if(v==null||v===''||!isFinite(Number(v))) return CAP_REC; return clamp(Math.round(Number(v)/10)*10,0,100); }
+function snapCap(v){ if(v==='OPT') return 'OPT'; if(v==null||v===''||!isFinite(Number(v))) return CAP_REC; return clamp(Math.round(Number(v)/10)*10,0,100); }
+function capTxt(c){ const p=c*100; return Math.abs(p-Math.round(p))<1e-9?fmt(p,0):fmt(p,1); }
+function capR(c){ return Math.round(c*1000)/10; }
+st.gl.cap=snapCap(st.gl.cap);
+/* con el tope "mix óptimo" la asignación es exactamente el óptimo; con un tope numérico, el reparto de siempre */
+function capPick(L,p0,cap){
+  if(st.gl.cap!=='OPT') return capOpt(L,p0,cap);
+  const pick=L.map(()=>0), moved=L.map((l,i)=>p0[i]!==0?{l,from:l.o[p0[i]],to:l.o[0],dv:l.q*(l.o[0].v-l.o[p0[i]].v),dn:l.q*(l.o[0].p-l.o[p0[i]].p)}:null).filter(Boolean).sort((a,b)=>a.dv-b.dv);
+  return {pick,moved,stuck:[]}; }
+function capOpts(){ const os=optShare(window.__R); return CAPS.map(c=>`<option value="${c}">${c===CAP_REC?'★ 40% · recomendado':c===100?'100% · sin límite':c===0?'0% · nadie puede concentrar':c+'%'}</option>`).join('')+`<option value="OPT">◆ Mix óptimo · ${fmt(os,1)}% (mínimo costo)</option>`; }
+/* aviso al lado del selector: comparación con el recomendado, el mix óptimo y tope imposible de cumplir */
+function capNote(Sc,cap){ const O=Sc.O, st_=O.stuck||[], os=Sc.SD.top, osh=os?os.sh:1;
+  if(st.gl.cap==='OPT') return `<div class="small" style="flex-basis:100%;color:#1d4ed8">◆ <b>Mix óptimo elegido:</b> cada ítem a la oferta de menor valor actual. El tope lo fija la propia optimización: <b>${capTxt(cap)}%</b> (${os?esc(os.s.n):''}). Es el mínimo costo posible, pero no tiene en cuenta el puntaje de calidad, servicio y riesgo ni la cantidad de órdenes a administrar. ${capR(cap)>CAP_REC?'Queda por encima del recomendado ★ 40%.':'Queda dentro del recomendado ★ 40%.'}</div>`;
+  const c=Math.round(cap*100);
+  let h=c===CAP_REC?`<div class="small" style="flex-basis:100%;color:var(--good)">★ <b>Recomendado por buenas prácticas:</b> el mejor proveedor se lleva la mayor parte, pero ninguno supera el 40% del gasto, para no depender de uno solo.</div>`
+   :`<div class="small" style="flex-basis:100%">${c>CAP_REC?`Tope más alto que el recomendado (★ 40%): ${c===100?'sin límite, puede quedar todo en un solo proveedor':'se acepta más dependencia del principal'} a cambio de menos reparto.`:`Tope más bajo que el recomendado (★ 40%): más reparto entre proveedores, normalmente con más costo y más órdenes para administrar.`}</div>`;
+  h+=`<div class="small" style="flex-basis:100%;color:#1d4ed8">◆ Referencia: en el mix óptimo (mínimo costo, sin tope) el principal es ${os?esc(os.s.n):'—'} con el <b>${fmt(osh*100,1)}%</b> del gasto${osh<=cap+1e-9?': el tope elegido no lo restringe':`: el tope elegido de ${c}% lo restringe`}. Para comprar así, elegí “◆ Mix óptimo” en este menú.</div>`;
+  if(Sc.need&&st_.length) h+=`<div class="small" style="flex-basis:100%;color:var(--bad)">⚠ <b>Este tope no se puede cumplir del todo:</b> ${st_.map(s=>esc(s.n)).join(', ')} ${st_.length>1?'quedan':'queda'} por encima porque el resto de sus ítems no tiene otra cotización o pasarlos haría superar el tope a otro proveedor. ${O.moved.length?'Se aplica el mejor reparto posible.':'Con este tope no se puede mover ningún ítem: queda todo al ganador del scoring.'}</div>`;
+  return h; }
+function syncCaps(){ ['conCap','rkCap','ocCap'].forEach(id=>{ const el=$(id); if(!el) return; if(document.activeElement!==el||!el.options.length) el.innerHTML=capOpts(); el.value=String(st.gl.cap);
+  el.onchange=()=>{ st.gl.cap=snapCap(el.value); save(); render(); }; }); }
+
+/* ---------- Gmail sin conector: un mail listo por proveedor (link de redacción de Gmail) ---------- */
+const GM_ACCT='comprasecoclean@gmail.com';
+if(!st.ped.gmailAcct) st.ped.gmailAcct=GM_ACCT;
+const safeFn=n=>String(n).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,40)||'Proveedor';
+function gmUrl(to){ const P=st.ped, acct=String(P.gmailAcct||'').trim(); const q=new URLSearchParams({view:'cm',fs:'1',to,su:__MAIL.subj,body:__MAIL.body}); if(acct) q.set('authuser',acct); return 'https://mail.google.com/mail/?'+q.toString(); }
+async function gmZip(){ const msg=$('gmZipMsg'); const inv=allSuppliers().filter(n=>partOf(n).inv), code=pedCode();
+  if(!inv.length){ msg.innerHTML='<span style="color:var(--bad)">No hay proveedores invitados.</span>'; return; }
+  if(typeof XLSX==='undefined'||typeof JSZip==='undefined'){ msg.innerHTML='<span style="color:var(--bad)">No cargaron las librerías de Excel/ZIP (sin conexión a cdnjs).</span>'; return; }
+  const z=new JSZip(), used=new Set(); inv.forEach(n=>{ let f=`${safeFn(n)}_${code}.xlsx`; while(used.has(f)) f=f.replace('.xlsx','_2.xlsx'); used.add(f); z.file(f,new Uint8Array(buildPedidoWB(code,n))); });
+  const blob=await z.generateAsync({type:'uint8array'}); msg.textContent=await saveFile(`Pedidos_por_proveedor_${code}.zip`,blob); trkOf().ped=trkOf().ped||Date.now(); save(); }
+function renderGm(){
+  const t=$('gmTbl'); if(!t) return; const P=st.ped, code=pedCode(), inv=allSuppliers().filter(n=>partOf(n).inv);
+  const ac=$('gmAcct'); if(document.activeElement!==ac) ac.value=P.gmailAcct||''; ac.onchange=()=>{ P.gmailAcct=ac.value.trim(); save(); render(); };
+  const sh=$('gmAcctShow'); if(sh) sh.textContent=P.gmailAcct||GM_ACCT;
+  $('btnGmUse').onclick=()=>{ const a=P.gmailAcct||GM_ACCT; P.emE=a; P.dest=a; save(); render(); };
+  if(!inv.length){ t.innerHTML='<tbody><tr><td class="muted">Marcá “Invitar” en la tabla de participantes para que aparezcan acá.</td></tr></tbody>'; $('gmOut').innerHTML=''; $('btnGmZip').onclick=gmZip; return; }
+  const sent=n=>partOf(n).sent&&partOf(n).sent.estado==='ENVIADO';
+  t.innerHTML=`<thead><tr><th>#</th><th>Proveedor</th><th>Email</th><th>Mail listo</th><th>Excel a adjuntar</th><th>Enviado</th></tr></thead><tbody>${inv.map((n,i)=>{ const e=partOf(n).email, ok=emailOk(e);
+    return `<tr class="${sent(n)?'okrow':''}"><td>${i+1}</td><td><b>${esc(n)}</b></td><td class="small">${ok?esc(e):'<span style="color:var(--bad)">falta email</span>'}</td>
+      <td>${ok?`<a class="btn" style="padding:3px 10px;text-decoration:none;background:#c5221f" target="_blank" rel="noopener" href="${esc(gmUrl(e))}" data-gmopen="${esc(n)}" title="Abre en una pestaña nueva un mail de Gmail para ${esc(n)} con asunto y cuerpo ya escritos">Abrir en Gmail ↗</a>`:'—'}</td>
+      <td class="small"><code>${esc(safeFn(n))}_${esc(code)}.xlsx</code> <button class="btn sec" style="padding:2px 8px" data-gmxl="${esc(n)}" title="Descarga solo el Excel de este proveedor">⬇</button></td>
+      <td><label style="white-space:nowrap" title="Tildalo cuando el mail haya salido desde Gmail"><input type="checkbox" data-gmsent="${esc(n)}"${sent(n)?' checked':''}> ${sent(n)?'<b style="color:var(--good)">enviado '+esc(fdt(partOf(n).sent.fecha))+'</b>':'no'}</label></td></tr>`; }).join('')}</tbody>`;
+  const ns=inv.filter(sent).length, nm=inv.filter(n=>emailOk(partOf(n).email)).length;
+  $('gmOut').innerHTML=`${ns} de ${inv.length} enviados${nm<inv.length?` · <span style="color:var(--bad)">${inv.length-nm} sin email</span>`:''}${P.gmailAcct?'':' · <span style="color:#b45309">cargá la cuenta de Gmail de Compras para que los mails se abran en esa cuenta</span>'}${(P.bodyEd&&P.bodyEd[code]!=null)?' · se usa el cuerpo del mail que editaste':''}.`;
+  $('btnGmZip').onclick=gmZip;
+  document.querySelectorAll('[data-gmopen]').forEach(x=>{ const upd=()=>{ x.href=gmUrl(partOf(x.dataset.gmopen).email); }; x.addEventListener('mousedown',upd); x.addEventListener('click',upd); x.addEventListener('focus',upd); });
+  document.querySelectorAll('[data-gmxl]').forEach(b=>b.onclick=async()=>{ if(typeof XLSX==='undefined') return; $('gmZipMsg').textContent=await saveFile(`${safeFn(b.dataset.gmxl)}_${code}.xlsx`,buildPedidoWB(code,b.dataset.gmxl)); });
+  document.querySelectorAll('[data-gmsent]').forEach(c=>c.onchange=()=>{ const pt=partOf(c.dataset.gmsent); if(c.checked) pt.sent={estado:'ENVIADO',fecha:new Date().toISOString(),via:'Gmail'}; else delete pt.sent; save(); render(); });
+}
+
+/* ---------- Opción B: conector de Gmail (borradores con adjunto). Solo dentro de claude.ai ---------- */
+const GM='Gmail'; let GMX={st:'init',tools:[],draft:null,schema:null,err:'',busy:false,res:[]};
+async function gmCheck(){
+  GMX.st='checking'; renderGmc();
+  try{ if(typeof claude==='undefined'||!claude.use){ GMX.st='nomcp'; renderGmc(); return; }
+    const mcp=await claude.use('mcp'); if(!mcp){ GMX.st='nomcp'; renderGmc(); return; } GMX.mcp=mcp;
+    const L=await mcp.listTools(GM), sv=(L.servers||[]).find(s=>s.server===GM);
+    if(!sv||!sv.tools||!sv.tools.length){ GMX.st='noconn'; renderGmc(); return; }
+    GMX.tools=sv.tools.map(t=>t.name); GMX.draft=GMX.tools.find(n=>/create_draft/i.test(n))||null;
+    GMX.st=sv.authStatus==='needs_reauth'?'reauth':(GMX.draft?'ok':'notool');
+    if(GMX.draft){ try{ const d=await mcp.describeTool(GM,GMX.draft); GMX.schema=d&&d.inputSchema||null; }catch(e){ GMX.schema=null; } }
+  }catch(e){ GMX.st=e&&e.code==='needs_reauth'?'reauth':e&&e.code==='server_not_connected'?'noconn':'err'; GMX.err=(e&&(e.code||e.message))||String(e); }
+  renderGmc(); }
+function gmInput(schema,{to,subject,body,att}){
+  const P=(schema&&schema.properties)||{}, ks=Object.keys(P), pick=(...c)=>ks.find(k=>c.includes(k.toLowerCase()));
+  const isArr=k=>k&&P[k]&&P[k].type==='array', inp={};
+  const kTo=pick('to','recipients','to_recipients','recipient','to_addresses','to_emails')||'to';
+  inp[kTo]=(ks.length&&!isArr(kTo))?to.join(', '):to;
+  inp[pick('subject')||'subject']=subject;
+  inp[pick('body','text','content','message','body_text','plain_text','text_body','plaintext_body')||'body']=body;
+  const kA=ks.find(k=>/attach/i.test(k)); let hasAtt=false;
+  if(kA&&att){ const IS=(P[kA].items&&P[kA].items.properties)||P[kA].properties||{}, ik=Object.keys(IS), f=(...c)=>ik.find(k=>c.includes(k.toLowerCase()));
+    const o={}; o[f('filename','name','file_name')||'filename']=att.name; o[f('content','data','base64','content_base64','file_data','base64_content','bytes')||'content']=att.b64;
+    const ty=f('mimetype','mime_type','content_type','type'); if(ty) o[ty]=att.type; inp[kA]=P[kA].type==='array'?[o]:o; hasAtt=true; }
+  return {inp,hasAtt}; }
+const b64=u8=>{ let s=''; const n=0x8000; for(let i=0;i<u8.length;i+=n) s+=String.fromCharCode.apply(null,u8.subarray(i,i+n)); return btoa(s); };
+async function gmCreateDrafts(){
+  if(GMX.busy) return; const inv=allSuppliers().filter(n=>partOf(n).inv&&emailOk(partOf(n).email)), P=st.ped, code=pedCode();
+  if(!inv.length){ GMX.res=[{ok:false,t:'No hay invitados con email válido: marcá “Invitar” y cargá los emails en la tabla de participantes.'}]; renderGmc(); return; }
+  if(!P.dest){ GMX.res=[{ok:false,t:'Falta el email destino de las propuestas (arriba).'}]; renderGmc(); return; }
+  if(GMX.st!=='ok'){ await gmCheck(); if(GMX.st!=='ok') return; }
+  if(!confirm(`Se van a crear ${inv.length} borradores en el Gmail conectado (no se envía nada):\n\n${inv.map(n=>`• ${n} — ${partOf(n).email}`).join('\n')}\n\nCada uno con su Excel ${code}.xlsx adjunto. Verificá que el Gmail conectado sea ${P.gmailAcct||GM_ACCT}. ¿Continuar?`)) return;
+  if(typeof XLSX==='undefined'){ GMX.res=[{ok:false,t:'No cargó la librería de Excel (sin conexión a cdnjs).'}]; renderGmc(); return; }
+  GMX.busy=true; GMX.res=[]; renderGmc();
+  for(const n of inv){ const pt=partOf(n);
+    try{ const att={name:`${code}.xlsx`,type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',b64:b64(new Uint8Array(buildPedidoWB(code,n)))};
+      const {inp,hasAtt}=gmInput(GMX.schema,{to:[pt.email],subject:__MAIL.subj,body:__MAIL.body,att});
+      await GMX.mcp.callTool(GM,GMX.draft,inp);
+      pt.draft={fecha:new Date().toISOString(),adj:hasAtt}; save();
+      GMX.res.push({ok:true,t:`${n} (${pt.email}): borrador creado${hasAtt?' con el Excel adjunto':' — Gmail no aceptó adjuntos: adjuntá el Excel a mano (botón ⬇ de la Opción A)'}.`});
+      if(!GMX.schema){ try{ GMX.schema=(await GMX.mcp.describeTool(GM,GMX.draft)).inputSchema; }catch(e){} }
+    }catch(e){ const c=e&&e.code; GMX.res.push({ok:false,t:`${n}: ${c==='approval_required'||c==='not_in_manifest'?'falta el permiso para usar Gmail desde esta página (volvé a intentar y elegí “Permitir”)':c==='needs_reauth'?'hay que reconectar Gmail en claude.ai → Configuración → Conectores':c==='server_not_connected'?'Gmail no está conectado en claude.ai':c==='tool_error'?'Gmail rechazó el borrador: '+String(e.message||'').slice(0,160):'no se pudo crear ('+(c||e.message||e)+'); revisá Gmail → Borradores antes de reintentar'}.`});
+      if(['approval_required','not_in_manifest','needs_reauth','server_not_connected'].includes(c)) break; }
+    renderGmc(); }
+  GMX.busy=false; save(); render(); }
+function renderGmc(){
+  const s=$('gmcStatus'); if(!s) return; const acct=st.ped.gmailAcct||GM_ACCT;
+  const M_={init:'—',checking:'Revisando el conector de Gmail…',ok:`<b style="color:var(--good)">✔ Conector de Gmail conectado.</b> Se van a crear borradores${GMX.schema&&Object.keys(GMX.schema.properties||{}).some(k=>/attach/i.test(k))?' con el Excel adjunto':''}. Verificá que la cuenta conectada sea <b>${esc(acct)}</b>.`,
+    nomcp:'Esta opción funciona con la página abierta <b>dentro de claude.ai</b>. Abierta como archivo en el navegador, usá la Opción A.',
+    noconn:`<b style="color:#b45309">Conector de Gmail todavía no conectado.</b> Cuando exista <b>${esc(acct)}</b>, seguí los pasos de arriba y tocá “Revisar conexión”. Mientras tanto, usá la Opción A.`,
+    reauth:'<b style="color:var(--bad)">Hay que reconectar Gmail</b> en claude.ai → Configuración → Conectores.',
+    notool:`<b style="color:var(--bad)">El conector de Gmail no ofrece crear borradores</b> (herramientas: ${esc(GMX.tools.join(', '))}). Usá la Opción A.`,
+    err:`<b style="color:var(--bad)">No se pudo revisar el conector</b> (${esc(GMX.err)}). Probá “Revisar conexión”.`};
+  s.innerHTML=M_[GMX.st]||'';
+  const inv=allSuppliers().filter(n=>partOf(n).inv), wm=inv.filter(n=>emailOk(partOf(n).email)), dr=inv.filter(n=>partOf(n).draft);
+  const b=$('btnGmc'); b.disabled=GMX.busy||GMX.st!=='ok'; b.textContent=GMX.busy?'Creando borradores…':`✉ Crear borradores con el conector (${wm.length} con email)`;
+  $('gmcOut').innerHTML=(GMX.res.length?`<div class="small" style="max-height:200px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px 10px">${GMX.res.map(r=>`<div style="color:${r.ok?'var(--good)':'var(--bad)'}">${r.ok?'✔':'✖'} ${esc(r.t)}</div>`).join('')}</div>`:'')
+    +(dr.length?`<div class="alert" style="margin-top:6px">${dr.length} borrador(es) creados para este pedido. Envialos desde Gmail → Borradores y tildá “Enviado” en la tabla de la Opción A.</div>`:'');
+  $('btnGmc').onclick=gmCreateDrafts; $('btnGmcChk').onclick=gmCheck; }
+setTimeout(gmCheck,50);
+
+/* ---------- Fórmulas: ejemplo con los datos actuales ---------- */
+function renderFormulas(R){
+  const el=$('frmEx'); if(!el||!R.act.length) return; const W=R.act[0], w=st.w, wt=R.wt, d=1e4;
+  const rows=PIL.map(p=>`<tr><td>${p.n}</td><td class="n">${fmt(w[p.k],0)}</td><td class="n">${fmt(W.sc[p.k],1)}${W.nd[p.k]?' <span class="muted small">(neutro: '+esc(W.nd[p.k])+')</span>':''}</td><td class="n">${fmt(Number(w[p.k])*W.sc[p.k],1)}</td></tr>`).join('');
+  const f=W.f, net=W.fin.net, X=window.__X, S=X&&X.S0;
+  el.innerHTML=`<p>Ganador actual: <b>${esc(W.n)}</b> (${esc(st.co)}, ${st.seg==='ALL'?'todos los rubros':esc(SEGN[st.seg]||st.seg)}).</p>
+  <div class="tbl-wrap" style="max-height:none"><table><thead><tr><th>Pilar</th><th class="n">Peso</th><th class="n">Puntaje</th><th class="n">Peso × puntaje</th></tr></thead><tbody>${rows}<tr class="tot"><td>Total</td><td class="n">${fmt(wt,0)}</td><td></td><td class="n">${fmt(W.tot*wt,1)}</td></tr></tbody></table></div>
+  <p class="small">Puntaje total = ${fmt(W.tot*wt,1)} ÷ ${fmt(wt,0)} = <b>${fmt(W.tot,2)}</b>.
+  ${W.idx!=null?` · Precio: índice ${fmt(W.idx,3)} → 100 ÷ ${fmt(W.idx,3)} = ${fmt(100/W.idx,1)}.`:''}
+  ${W.eRatio!=null?` · Económico: relación ${fmt(W.eRatio,3)} → 50 + (1 − ${fmt(W.eRatio,3)}) × 250 = ${fmt(clamp(50+(1-W.eRatio)*250),1)}.`:''}
+  ${f!=null?` · Financiero: plazo ${esc(W.termTxt)}, factor de valor actual ${fmt(f,4)} (pagar a plazo vale ${pct(1-f,2)} menos), costo financiero neto ${pct(net,2)}.`:''}
+  ${S&&S.top?` · Dependencia: ${esc(S.top.s.n)} ${pct(S.top.sh,1)} del gasto; HHI ${fmt(S.hhi,0)} = ${S.arr.slice(0,3).map(x=>`${fmt(100*x.sh,1)}²`).join(' + ')}${S.arr.length>3?' + …':''}.`:''}
+  Tasa usada: ${pct(R.tea,2)} TEA → diaria ${(100*(Math.pow(1+R.tea,1/365)-1)).toFixed(4)}%.</p>`; }
+function renderIdx(R){
+  const el=$('frmIdx'); if(!el) return; const A=[...R.act].filter(s=>s.idx!=null).sort((a,b)=>a.idx-b.idx), W=R.act[0];
+  if(!A.length){ el.innerHTML='<p class="muted">Sin ítems comparables en el alcance elegido.</p>'; return; }
+  // detalle del ganador: sus ítems comparables con relación y peso
+  const det=[]; for(const r of R.rows){ if(!r.qs||r.qs.length<2) continue; const q=r.qs.find(x=>x.s===W); if(!q) continue; const rel=Math.min(q.p/r.minP,3); det.push({d:r.it.d,p:q.p,m:r.minP,rel,w:r.it.q>0?3:1}); }
+  det.sort((a,b)=>b.w*Math.log(b.rel)-a.w*Math.log(a.rel)); const sw=det.reduce((a,x)=>a+x.w,0), sl=det.reduce((a,x)=>a+x.w*Math.log(x.rel),0);
+  el.innerHTML=`<h3 style="margin:12px 0 6px">Índice de precio de cada proveedor (datos actuales: ${esc(st.co)}, ${st.seg==='ALL'?'todos los rubros':esc(SEGN[st.seg]||st.seg)})</h3>
+  <div class="tbl-wrap" style="max-height:none"><table><thead><tr><th>#</th><th>Proveedor</th><th class="n">Índice (más bajo = mejor)</th><th class="n">Sobre el mejor precio</th><th class="n">Puntaje Precio (más alto = mejor)</th><th class="n">Ítems comparados</th><th class="n">Ítems a más de 3×</th></tr></thead><tbody>${A.map((s,i)=>`<tr${s===W?' class="win"':''}><td>${i+1}</td><td><b>${esc(s.n)}</b>${s===W?' <span class="chip ok">ganador del scoring</span>':''}</td><td class="n"><b>${fmt(s.idx,3)}</b></td><td class="n">${s.idx<=1.0001?'siempre el mejor':'+'+fmt((s.idx-1)*100,1)+'%'}</td><td class="n">${fmt(100/s.idx,1)}</td><td class="n">${s.competed}</td><td class="n">${s.out||'—'}</td></tr>`).join('')}</tbody></table></div>
+  <p class="small">El ganador del scoring no tiene por qué tener el mejor índice: el puntaje total suma también costo económico, plazo de pago, calidad, servicio y riesgo.</p>
+  ${det.length?`<details><summary class="small"><b>Ver cómo se forma el índice de ${esc(W.n)}</b> (${det.length} ítems comparados; primero los que más lo suben)</summary><div class="tbl-wrap" style="margin-top:6px;max-height:360px"><table><thead><tr><th>Ítem</th><th class="n">Su precio</th><th class="n">Mejor precio</th><th class="n">Relación</th><th class="n">Peso</th><th class="n">Peso × ln(relación)</th></tr></thead><tbody>${det.map(x=>`<tr><td>${esc(x.d)}</td><td class="n">${money(x.p)}</td><td class="n">${money(x.m)}</td><td class="n">${fmt(x.rel,3)}</td><td class="n">${x.w}</td><td class="n">${fmt(x.w*Math.log(x.rel),4)}</td></tr>`).join('')}<tr class="tot"><td colspan="4">Suma</td><td class="n">${sw}</td><td class="n">${fmt(sl,4)}</td></tr></tbody></table></div><p class="small">Índice = exp(${fmt(sl,4)} ÷ ${sw}) = <b>${fmt(Math.exp(sl/sw),3)}</b> → puntaje ${fmt(100/Math.exp(sl/sw),1)}.</p></details>`:''}`; }
+const __renderL=render;
+render=function(){ __renderL(); try{ syncCaps(); renderGm(); renderGmc(); renderFormulas(window.__R); renderIdx(window.__R); }catch(e){ console.error(e); } };
+
+{ const ta=$('mBody'); if(ta) ta.addEventListener('input',()=>{ clearTimeout(window.__gmT); window.__gmT=setTimeout(()=>{ try{renderGm();}catch(e){} },700); }); }
+
+/* ---------- Conclusión: mix óptimo sin tope (mínimo costo en valor actual) ----------
+   Sin restricciones cada ítem es independiente: el mínimo global es elegir, ítem por ítem, la oferta de menor valor actual.
+   Es exacto (no hay combinación más barata). Su mayor participación es el "tope" que fija el propio óptimo. */
+function optMix(Sc,cap){
+  const L=Sc.L, pk=Sc.pM, S=Sc.SD; if(!L.length||!S.T) return '';
+  const info=new Map(); L.forEach((l,i)=>{ const x=l.o[pk[i]], o=info.get(x.s)||{n:0,va:0}; o.n++; o.va+=l.q*x.v; info.set(x.s,o); });
+  const RR=repRound(S), VA=lrRound(S.arr.map(x=>info.get(x.s).va),Math.round(Sc.D.v));
+  const useC=Sc.need&&Sc.O.moved.length>0, rec=useC?Sc.C:Sc.A, gap=rec.v-Sc.D.v, top=S.top, c=capTxt(cap), tn=top.sh*100;
+  const nW=L.filter((l,i)=>l.o[pk[i]].s===Sc.W).length;
+  const capT=tn<=cap*100+1e-9?`entra dentro del tope elegido de ${c}%`:`supera el tope elegido de ${c}%: con ese tope no se puede comprar al óptimo`;
+  return `<div class="card" id="conOpt" style="margin-top:16px;border:1.5px solid #c7d7fe;background:#f8faff">
+  <h3 style="margin:0 0 4px">Mix óptimo sin tope · mínimo costo en valor actual</h3>
+  <p class="small" style="margin:0 0 10px">Qué pasaría si se ignora cualquier límite por proveedor y se compra <b>cada ítem a la oferta de menor valor actual</b> (el precio ajustado por plazo de pago, anticipo y demás condiciones financieras, descontado a la TAMAR: es el mismo “valor actual” del resto de la página). Como cada ítem se compra por separado, esta elección ítem por ítem es el <b>mínimo exacto</b>: ninguna otra combinación cuesta menos. Sirve de referencia para medir cuánto cuesta cada decisión de concentrar o repartir.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:10px">
+    <div class="kpi"><div class="l">Costo óptimo (VA)</div><div class="v">${money(Sc.D.v)}</div><div class="s">${money(Sc.D.n)} nominal · ${S.arr.length} proveedores</div></div>
+    <div class="kpi"><div class="l">Recomendación actual vs. óptimo</div><div class="v">${gap>0.5?'+'+money(gap):'='}</div><div class="s">${useC?`repartido con tope ${c}%`:'todo al ganador'}: ${money(rec.v)} en VA${gap>0.5?` · ${pct(gap/Sc.D.v,2)} más`:''}</div></div>
+    <div class="kpi"><div class="l">Límite que fija el óptimo</div><div class="v">${fmt(tn,1)}%</div><div class="s">${esc(top.s.n)} · ${info.get(top.s).n} ítems</div></div>
+    ${top.s===Sc.W?`<div class="kpi"><div class="l">Ítems a comprarle a otros</div><div class="v">${L.length-nW}</div><div class="s">de ${L.length} · ${esc(Sc.W.n)} es el más barato en ${nW}</div></div>`:`<div class="kpi"><div class="l">${esc(Sc.W.n)} (ganador del scoring)</div><div class="v">${pct((S.arr.find(x=>x.s===Sc.W)||{sh:0}).sh,1)}</div><div class="s">en el óptimo · ${nW} ítems</div></div>`}</div>
+  <div class="alert" style="margin-bottom:10px"><b>Cómo leerlo:</b> en el óptimo, el proveedor con más participación es <b>${esc(top.s.n)}</b>, con el <b>${fmt(tn,1)}%</b> del gasto: ese es el límite máximo que fija la propia optimización, y ${capT}. ${gap>0.5?`La recomendación actual cuesta ${money(gap)} más en valor actual que el óptimo: es lo que se paga por ${useC?'el reparto con tope y por concentrar en el ganador los ítems donde no es el más barato':'concentrar en el ganador los ítems donde no es el más barato'} (menos proveedores, menos órdenes, más poder de negociación).`:'La recomendación actual ya coincide con el óptimo.'} El óptimo reparte entre ${S.arr.length} proveedores, así que suma órdenes y gestión; si el ganador iguala los mejores precios en la ronda final, la diferencia se achica y hasta puede quedar por debajo del óptimo, porque el óptimo usa los precios tal como fueron cotizados.</div>
+  <div class="row" style="margin:0 0 10px"><button class="btn xl" onclick="goTab('ocx')" title="Abre la pestaña con la matriz ítem × proveedor y los borradores de orden de compra que genera este mix óptimo">🧾 Ver las órdenes de compra del mix óptimo →</button><span class="small muted">Matriz ítem × proveedor y Excel de borradores, en una pestaña aparte (las recomendadas siguen en el paso 7).</span></div>
+  <details><summary class="small"><b>Ver el mix óptimo por proveedor (${S.arr.length})</b> · la suma verifica 100% y el total</summary><div class="tbl-wrap" style="margin-top:6px;max-height:none"><table><thead><tr><th>#</th><th>Proveedor</th><th class="n">Ítems</th><th class="n">% del gasto</th><th class="n">Monto nominal</th><th class="n">Valor actual</th></tr></thead><tbody>${S.arr.map((x,i)=>`<tr${x.sh>cap+1e-9?' style="background:#fdecec"':''}><td>${i+1}</td><td>${esc(x.s.n)}${x.s===Sc.W?' <span class="chip">ganador</span>':''}${x.sh>cap+1e-9?' <span class="chip err">⚠ supera el tope elegido</span>':''}</td><td class="n">${info.get(x.s).n}</td><td class="n">${fmt(RR.P[i]/100,2)}%</td><td class="n">${money(RR.M[i])}</td><td class="n">${money(VA[i])}</td></tr>`).join('')}</tbody><tfoot><tr style="font-weight:700;border-top:2px solid #333"><td></td><td>Total</td><td class="n">${L.length}</td><td class="n">${fmt(RR.P.reduce((a,b)=>a+b,0)/100,2)}%</td><td class="n">${money(RR.M.reduce((a,b)=>a+b,0))}</td><td class="n">${money(VA.reduce((a,b)=>a+b,0))}</td></tr></tfoot></table></div></details></div>`; }
+
+/* ---------- Pestaña aparte: órdenes de compra del mix óptimo (cada ítem al menor valor actual, sin tope) ---------- */
+function ocxModel(R){ const sv=st.gl.oc; st.gl.oc='D'; try{ return ocModel(R); } finally{ st.gl.oc=sv; } }
+function ocRecModel(R){ const sv=st.gl.oc; st.gl.oc='rec'; try{ return ocModel(R); } finally{ st.gl.oc=sv; } }
+function renderOCX(R){
+  if(!$('ocxMat')||!R) return; const O=ocxModel(R), RC=ocRecModel(R); window.__OCX=O;
+  if(!O.lines.length){ ['ocxKpis','ocxSup','ocxNoq','ocxMsg'].forEach(i=>$(i).innerHTML=''); $('ocxMat').innerHTML='<tr><td class="muted">No hay ítems con cantidad a comprar en el alcance elegido.</td></tr>'; return; }
+  const Sc=O.Sc, recC=(RC.rec==='C'?Sc.C:Sc.A), gap=recC.v-Sc.D.v, recBy=new Map(RC.lines.map(l=>[l.it,l.s])), chg=O.lines.filter(l=>recBy.get(l.it)!==l.s).length, top=O.sup[0];
+  $('ocxKpis').innerHTML=[kpi('Órdenes de compra',O.sup.length,'una por proveedor'+(st.co==='AMBAS'?' y empresa':'')+` · recomendada: ${RC.sup.length}`),
+    kpi('Ítems a comprar',O.lines.length,`${fmt(O.lines.reduce((a,l)=>a+l.q,0))} unidades`),
+    kpi('Monto total (precio cotizado)',money(O.T),'sin IVA'),
+    kpi('Costo en valor actual',money(Sc.D.v),gap>0.5?`<b style="color:var(--good)">${money(gap)} menos</b> que la recomendada`:'igual a la recomendada'),
+    kpi('Proveedor principal',esc(top.s.n),`${pct(O.T?top.tot/O.T:0,1)} del monto: es el límite que fija el óptimo${O.T&&top.tot/O.T>O.cap+1e-9?` · <b style="color:var(--bad)">supera el tope elegido de ${capTxt(O.cap)}%</b>`:''}`),
+    kpi('Ítems que cambian de proveedor',chg,`respecto de la recomendada (paso 7)`)].join('');
+  $('ocxMsg').innerHTML=`<div class="alert"><b>Referencia, no reemplaza a la recomendada.</b> Comprar así cuesta ${gap>0.5?`${money(gap)} menos en valor actual (${pct(gap/recC.v,2)})`:'lo mismo'} que las órdenes recomendadas, pero ${O.sup.length>RC.sup.length?`suma ${O.sup.length-RC.sup.length} órdenes más para administrar y`:''} reparte el volumen sin tener en cuenta el puntaje de calidad, servicio y riesgo. Usala para negociar (cada ítem muestra quién lo cotiza más conveniente) o si el comprador decide adjudicar al mínimo costo.</div>`;
+  $('ocxSup').innerHTML=`<table><thead><tr><th>#</th><th>Proveedor (orden de compra)</th><th class="n">Ítems</th><th class="n">Unidades</th><th class="n">Monto</th><th style="width:28%">% del monto</th><th>Plazo de pago cotizado</th></tr></thead><tbody>${O.sup.map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.s.n)}</b>${x.s===Sc.W?' <span class="chip">ganador del scoring</span>':''}</td><td class="n">${x.n}</td><td class="n">${fmt(x.u)}</td><td class="n"><b>${money(x.tot)}</b></td><td><div style="display:flex;align-items:center;gap:6px"><div style="flex:1;background:#eef2f6;height:10px;border-radius:4px"><div style="width:${O.T?100*x.tot/O.T:0}%;height:10px;border-radius:4px;background:${O.T&&x.tot/O.T>O.cap+1e-9?'#d92d20':'#1a7f37'}"></div></div><span>${pct(O.T?x.tot/O.T:0,1)}</span></div></td><td class="small">${esc(x.s.termTxt||'sin dato')}</td></tr>`).join('')}<tr class="tot"><td></td><td>Total</td><td class="n">${O.lines.length}</td><td class="n">${fmt(O.lines.reduce((a,l)=>a+l.q,0))}</td><td class="n">${money(O.T)}</td><td></td><td></td></tr></tbody></table>`;
+  const q=($('ocxSearch').value||'').toUpperCase(), cols=O.sup.map(x=>x.s), rows=O.lines.filter(l=>!q||(l.it.d+' '+l.it.c).toUpperCase().includes(q)), abbr=n=>esc(n.length>14?n.slice(0,13)+'…':n);
+  $('ocxMat').innerHTML=`<thead><tr><th style="position:sticky;left:0;background:#f6f8fa;z-index:2">Código</th><th style="position:sticky;left:70px;background:#f6f8fa;z-index:2;min-width:260px">Insumo</th>${st.co==='AMBAS'?'<th>Empresa</th>':''}<th class="n">Cant.</th><th>Se le compra a</th>${cols.map(s=>`<th class="n" title="${esc(s.n)}">${abbr(s.n)}</th>`).join('')}<th class="n">Precio unit.</th><th class="n">Total</th><th>En la recomendada</th></tr></thead><tbody>${rows.map(l=>{ const rs=recBy.get(l.it), ch=rs!==l.s;
+      return `<tr><td style="position:sticky;left:0;background:#fff">${esc(l.it.c)}</td><td style="position:sticky;left:70px;background:#fff">${esc(l.it.d)}${l.n===1?' <span class="chip err" title="una sola cotización">única</span>':''}</td>${st.co==='AMBAS'?`<td>${l.it.co==='E'?'EcoClean':'Corpal'}</td>`:''}<td class="n">${fmt(l.q)}</td><td><b>${esc(l.s.n)}</b></td>${cols.map(s=>s===l.s?`<td class="n" style="background:#dcfce7;font-weight:700" title="${esc(s.n)} · ${fmt(l.q)} × ${money(l.price)} = ${money(l.tot)}">${fmt(l.q)}</td>`:'<td></td>').join('')}<td class="n">${money(l.price)}</td><td class="n">${money(l.tot)}</td><td class="small"${ch?' style="background:#fff4e5"':''}>${rs?esc(rs.n):'—'}${ch?' ↔':' ='}</td></tr>`; }).join('')}
+    <tr class="tot"><td style="position:sticky;left:0;background:#eef2f6"></td><td style="position:sticky;left:70px;background:#eef2f6">Monto por proveedor${q?' (filtrado)':''}</td>${st.co==='AMBAS'?'<td></td>':''}<td class="n">${fmt(rows.reduce((a,l)=>a+l.q,0))}</td><td></td>${cols.map(s=>`<td class="n">${money(rows.filter(l=>l.s===s).reduce((a,l)=>a+l.tot,0))}</td>`).join('')}<td></td><td class="n">${money(rows.reduce((a,l)=>a+l.tot,0))}</td><td></td></tr></tbody>`;
+  $('ocxNoq').innerHTML=O.noq.length?`<div class="alert">${O.noq.length} ítem(s) con cantidad a comprar no tienen una cotización válida en esta compulsa: ${O.noq.slice(0,8).map(r=>`${esc(r.it.d)} (${fmt(r.it.q)})`).join('; ')}${O.noq.length>8?'…':''}. Pedir cotización aparte antes de emitir las órdenes.</div>`:'<div class="alert good">✔ Todos los ítems a comprar tienen proveedor asignado.</div>';
+  $('ocxSearch').oninput=()=>renderOCX(window.__R);
+  $('btnOcxXls').onclick=()=>downloadOC(R,ocxModel(R),{msg:'ocxDl',tag:'MixOptimo',lab:'Mix óptimo sin tope: cada ítem a la oferta de menor valor actual (referencia; no es la recomendada)'}); }
+{ const __r2=render; render=function(){ __r2(); try{ renderOCX(window.__R); }catch(e){ console.error(e); } }; }
+
+/* ---------- Estrategia por ítem y proveedor según Kraljic (pestaña aparte) ---------- */
+const KQ=['EST','CUE','APA','RUT'];
+const KP={
+ EST:{obj:'Asegurar el suministro y el costo total a largo plazo: asociación con el proveedor.',rel:'Socio estratégico: contrato marco de 6 a 12 meses con precio indexado por un índice público (IPIM o IPC del INDEC) y revisión trimestral con la dirección.',mod:'Contrato marco con entregas programadas + segunda fuente homologada con un 10–20% del volumen.',pol:'Revisión continua: punto de pedido con cantidad fija (s, Q).',adm:'Stock propio; evaluar consignación o stock administrado por el proveedor (VMI) si acepta tener mercadería en planta y facturar al consumo.',ped:'Cantidad fija al llegar al punto de pedido, dentro del contrato.',ss:'Alto: es caro quedarse sin el ítem y hay pocas alternativas.',kpi:'Entregas a tiempo y completas ≥ 95%; días de cobertura; % del volumen con segunda fuente; variación de precio vs. índice.',act:'Firmar contrato marco; compartir el pronóstico mensual con el proveedor; homologar segunda fuente; revisar trimestralmente.'},
+ CUE:{obj:'No quedarse sin el ítem: el precio es secundario.',rel:'Asegurar: acuerdo de disponibilidad y plazo de entrega por escrito; desarrollar alternativas.',mod:'Órdenes por lote grande; acuerdo de disponibilidad; buscar un sustituto o estandarizar la especificación para tener más proveedores.',pol:'Revisión continua: punto de pedido con lote grande (s, Q) o sistema de dos cajas (kanban).',adm:'Stock propio con stock de resguardo; consignación si el proveedor acepta.',ped:'Cantidad fija (lote grande) al llegar al punto de pedido.',ss:'Alto en días: el ítem cuesta poco, así que el stock extra es barato y protege la operación.',kpi:'Quiebres de stock = 0; cantidad de proveedores homologados; plazo de entrega.',act:'Subir el stock de resguardo; invitar a proveedores nuevos y pedir muestras; evaluar productos sustitutos.'},
+ APA:{obj:'Bajar el precio usando la competencia: hay mucho gasto y varias alternativas.',rel:'Competitivo: compulsa en cada período, ronda final y precio objetivo = mejor cotización.',mod:'Compulsa / licitación con ronda final; consolidar el volumen de EcoClean y Corpal; contratos cortos (3 a 6 meses) a precio fijo; repartir entre 2 proveedores respetando el tope.',pol:'Revisión periódica: cada R días se pide hasta un nivel máximo (R, S).',adm:'Stock propio (EcoClean administra).',ped:'Período fijo: pedido programado, cantidad = nivel máximo − stock disponible.',ss:'Bajo: si un proveedor falla hay otros que cotizan.',kpi:'Precio pagado vs. mejor cotización; ahorro logrado; participación del principal ≤ tope.',act:'Ronda final con precio objetivo; consolidar volumen; adjudicar por período corto y volver a cotizar.'},
+ RUT:{obj:'Gastar el mínimo de tiempo de gestión.',rel:'Simplificar: pocos proveedores, catálogo con precios acordados.',mod:'Orden abierta mensual o catálogo con precios fijos por 3 a 6 meses; agrupar en el proveedor principal; no hace falta compulsa cada mes si el precio se mantiene.',pol:'Revisión periódica: pedido fijo por período (R, S).',adm:'Stock administrado por el proveedor (VMI): repone hasta el máximo acordado; si no lo ofrece, stock propio con reposición automática.',ped:'Período fijo (mensual), junto con el resto de los ítems del mismo proveedor.',ss:'Bajo.',kpi:'Horas de gestión y cantidad de órdenes por mes; cumplimiento del catálogo.',act:'Armar catálogo con precios acordados; orden abierta; reposición automática o VMI.'}};
+const KDEF={ss:{EST:15,CUE:20,APA:5,RUT:3},lot:{EST:30,CUE:60},rev:{APA:15,RUT:30}};
+function krjPar(){ st.gl.krj=st.gl.krj||{}; const P=st.gl.krj; ['ss','lot','rev'].forEach(k=>{ P[k]=Object.assign({},KDEF[k],P[k]||{}); }); return P; }
+function krjModel(R){
+  const L=awardLines(R), K=kraljic(L), P=krjPar(), RC=ocRecModel(R), by=new Map(RC.lines.map(l=>[l.it,l])), N=num(st.G.frecDef)||30, T=K.T;
+  const shareBy=new Map(RC.sup.map(x=>[x.s,RC.T?x.tot/RC.T:0]));
+  let cum=0;
+  const rows=K.rows.map(x=>{ const l=x.l, it=l.it, a=by.get(it), s=a?a.s:l.o[0].s, best=l.o.reduce((m,y)=>y.p<m.p?y:m,l.o[0]); cum+=x.sp;
+    const ltR=num(s.p&&s.p.lt), lt=ltR!=null?ltR:(num(st.G.ltDef)||7), d=l.q/N, q=x.qd, ss=Math.ceil(d*P.ss[q]);
+    let rop=null,lot=null,smax=null,rev=null;
+    if(q==='EST'||q==='CUE'){ rop=Math.ceil(d*lt)+ss; lot=Math.ceil(d*P.lot[q]); } else { rev=P.rev[q]; smax=Math.ceil(d*(rev+lt))+ss; lot=Math.ceil(d*rev); }
+    const alt=l.o.filter(y=>y.s!==s).sort((u,v)=>u.p-v.p)[0]||null, sh=shareBy.get(s)||0, cap=RC.cap;
+    const acts=[];
+    if(q==='EST'||q==='CUE'){
+      if(x.n<=1) acts.push(`Fuente única (${esc(s.n)}): invitar al menos a 2 proveedores nuevos en la próxima compulsa y pedir muestras; mientras tanto, acuerdo de precio y disponibilidad por escrito.`);
+      else acts.push(`Solo 2 cotizaciones con mucha diferencia (×${fmt(x.disp,2)}): validar que coticen lo mismo (especificación, presentación) y negociar con ${esc(s.n)} usando ${money(best.raw)} de ${esc(best.s.n)} como referencia.`);
+      acts.push(q==='EST'?`Contrato marco 6–12 meses con ${esc(s.n)}, indexado y con revisión trimestral; segunda fuente con 10–20% del volumen.`:`Mantener ${fmt(ss)} u. de stock de resguardo (${P.ss[q]} días); evaluar sustituto o estandarizar la especificación.`);
+    } else if(q==='APA'){
+      if(s!==best.s) acts.push(`Se le compra a ${esc(s.n)} a ${money(a?a.price:0)}, pero ${esc(best.s.n)} cotizó ${money(best.raw)}: pedir en la ronda final que iguale (precio objetivo).`);
+      else acts.push(`${esc(s.n)} ya tiene el mejor precio: adjudicar por 3–6 meses a precio fijo y volver a cotizar.`);
+      acts.push(`${x.n} cotizaciones: usar la competencia; consolidar el volumen de las dos empresas.`);
+    } else {
+      acts.push(`Incluir en el catálogo de ${esc(s.n)} con precio acordado por 3–6 meses; orden abierta mensual${s!==best.s?`; el más barato es ${esc(best.s.n)} (${money(best.raw)}), revisarlo al renovar el catálogo`:''}.`);
+    }
+    if(sh>cap+1e-9) acts.push(`⚠ ${esc(s.n)} concentra el ${pct(sh,1)} del gasto, por encima del tope de ${capTxt(cap)}%.`);
+    return {x,l,it,q,s,a,best,alt,lt,ltSup:ltR==null,d,ss,rop,lot,smax,rev,sp:x.sp,cumSh:T?cum/T:0,acts,sh}; });
+  const act=new Set(R.act), noq=R.rows.filter(r=>r.it.q>0&&!L.some(l=>l.r===r));
+  // por proveedor
+  const sm=new Map(); rows.forEach(r=>{ const o=sm.get(r.s)||{s:r.s,n:{EST:0,CUE:0,APA:0,RUT:0},sp:{EST:0,CUE:0,APA:0,RUT:0},tot:0,it:0}; o.n[r.q]++; o.sp[r.q]+=r.sp; o.tot+=r.a?r.a.tot:r.sp; o.it++; sm.set(r.s,o); });
+  const sup=[...sm.values()].sort((a,b)=>b.tot-a.tot).map(o=>{ const top=KQ.find(k=>o.n[k]>0); return {...o,top,sh:shareBy.get(o.s)||0}; });
+  return {rows,sup,K,T,N,P,noq,cap:RC.cap}; }
+function supHow(o){ const a=['EST','CUE'].filter(k=>o.n[k]), b=['APA','RUT'].filter(k=>o.n[k]); return [a.length?`${a.map(k=>QD[k].n).join(' y ')} (${a.reduce((s,k)=>s+o.n[k],0)} ítems): punto de pedido con cantidad fija (s, Q)`:'',b.length?`${b.map(k=>QD[k].n).join(' y ')} (${b.reduce((s,k)=>s+o.n[k],0)} ítems): período fijo hasta nivel máximo (R, S), en un solo pedido periódico`:''].filter(Boolean).join(' · '); }
+const SUPSTR={EST:'Socio estratégico: contrato marco indexado, reunión trimestral de resultados, pronóstico compartido y plan de segunda fuente para sus ítems críticos.',CUE:'Proveedor crítico de ítems chicos: acuerdo de disponibilidad, stock de resguardo y búsqueda activa de alternativas.',APA:'Proveedor competitivo: adjudicar por períodos cortos, ronda final con precio objetivo y comparar en cada compulsa.',RUT:'Proveedor de catálogo: precios acordados, orden abierta y reposición automática o VMI.'};
+function renderKrj(R){
+  if(!$('krjTbl')||!R) return; const M=krjModel(R); window.__KRJ=M; const P=M.P;
+  if(!M.rows.length){ ['krjKpis','krjSup','krjNoq'].forEach(i=>$(i).innerHTML=''); $('krjTbl').innerHTML='<tr><td class="muted">No hay ítems con cantidad a comprar en el alcance elegido.</td></tr>'; }
+  const ag={}; KQ.forEach(k=>ag[k]={n:0,sp:0}); M.rows.forEach(r=>{ ag[r.q].n++; ag[r.q].sp+=r.sp; });
+  $('krjKpis').innerHTML=KQ.map(k=>`<div class="kpi" style="background:${QD[k].c};cursor:pointer" data-krjgo="${k}" title="Filtrar la tabla por este cuadrante"><div class="l">${QD[k].n}</div><div class="v">${ag[k].n} ítems</div><div class="s">${pct(M.T?ag[k].sp/M.T:0,1)} del gasto · ${QD[k].t}</div></div>`).join('')+kpi('Ítems clasificados',M.rows.length,`gasto ${money(M.T)} a mejor precio`)+kpi('Proveedores con orden',M.sup.length,`tope ${capTxt(M.cap)}%`);
+  $('krjPlay').innerHTML=`<div class="tbl-wrap" style="max-height:none"><table><thead><tr><th style="min-width:130px">Cuadrante</th><th>Objetivo</th><th>Relación con el proveedor</th><th>Forma de comprar</th><th>Política de inventario</th><th>Quién administra el stock</th><th>Tipo de pedido</th><th>Stock de seguridad</th><th>Indicadores</th></tr></thead><tbody>${KQ.map(k=>`<tr style="background:${QD[k].c}"><td><b>${QD[k].n}</b><div class="small">${QD[k].t}</div><div class="small"><b>${ag[k].n} ítems</b></div></td><td class="small">${KP[k].obj}</td><td class="small">${KP[k].rel}</td><td class="small">${KP[k].mod}</td><td class="small"><b>${KP[k].pol}</b></td><td class="small">${KP[k].adm}</td><td class="small">${KP[k].ped}</td><td class="small">${KP[k].ss}</td><td class="small">${KP[k].kpi}</td></tr>`).join('')}</tbody></table></div>`;
+  const inp=(g,k,tt)=>`<input class="in" type="number" min="0" max="365" step="1" style="width:64px" data-krjp="${g}.${k}" value="${P[g][k]}" title="${tt}">`;
+  $('krjPar').innerHTML=`<p class="small" style="margin:0 0 8px">Demanda diaria = cantidad de la compulsa ÷ <b>${M.N} días</b> (frecuencia de compra por defecto, se cambia en Datos y supuestos). Lead time = el del proveedor asignado (Datos y supuestos); si no está cargado se usa ${num(st.G.ltDef)||7} días y se marca “supuesto”. Los días de abajo son supuestos de política: ajustalos a la realidad de la planta.</p>
+   <div class="tbl-wrap" style="max-height:none"><table><thead><tr><th>Cuadrante</th><th>Política</th><th class="n">Stock de seguridad (días de consumo)</th><th class="n">Lote por pedido (días de consumo)</th><th class="n">Revisión cada (días)</th><th>Fórmulas</th></tr></thead><tbody>
+   ${KQ.map(k=>`<tr><td><b>${QD[k].n}</b></td><td class="small">${KP[k].pol}</td><td class="n">${inp('ss',k,'Días de consumo que cubre el stock de seguridad')}</td><td class="n">${P.lot[k]!=null?inp('lot',k,'Días de consumo que cubre cada pedido'):'—'}</td><td class="n">${P.rev[k]!=null?inp('rev',k,'Cada cuántos días se revisa el stock y se pide'):'—'}</td><td class="small">${k==='EST'||k==='CUE'?'SS = d × días SS · <b>Punto de pedido</b> = d × lead time + SS · <b>Lote Q</b> = d × días de lote':'SS = d × días SS · <b>Nivel máximo S</b> = d × (R + lead time) + SS · <b>Pedido típico</b> = d × R (en cada revisión: S − stock disponible)'}</td></tr>`).join('')}</tbody></table></div>
+   <div class="row" style="margin-top:6px"><button class="btn sec" id="btnKrjDef" title="Vuelve a los valores sugeridos">Volver a los valores sugeridos</button></div>`;
+  document.querySelectorAll('[data-krjp]').forEach(el=>el.onchange=()=>{ const [g,k]=el.dataset.krjp.split('.'), v=num(el.value); st.gl.krj[g][k]=v==null?KDEF[g][k]:clamp(Math.round(v),0,365); save(); render(); });
+  $('btnKrjDef').onclick=()=>{ st.gl.krj=JSON.parse(JSON.stringify(KDEF)); save(); render(); };
+  const f=st.gl.krjF||'ALL';
+  $('krjF').innerHTML=['ALL',...KQ].map(k=>`<button class="btn ${f===k?'':'sec'}" data-krjgo="${k}" style="padding:3px 8px;font-size:12px" title="Filtrar por cuadrante">${k==='ALL'?'Todos':QD[k].n} (${k==='ALL'?M.rows.length:ag[k].n})</button>`).join(' ');
+  document.querySelectorAll('[data-krjgo]').forEach(b=>b.onclick=()=>{ st.gl.krjF=b.dataset.krjgo; save(); render(); });
+  const qq=($('krjSearch').value||'').toUpperCase(), rows=M.rows.filter(r=>(f==='ALL'||r.q===f)&&(!qq||(r.it.d+' '+r.it.c+' '+r.s.n).toUpperCase().includes(qq)));
+  if(M.rows.length) $('krjTbl').innerHTML=`<thead><tr><th>#</th><th>Código</th><th style="min-width:240px">Insumo</th><th>Rubro</th><th class="n">Cant.</th><th class="n" title="Cantidad × mejor precio válido">Gasto (mejor precio)</th><th class="n" title="% acumulado del gasto, de mayor a menor: hasta 80% = impacto alto">% acum.</th><th class="n" title="Cotizaciones válidas (excluye precios > 3× el mejor)">Cotiz.</th><th class="n" title="Precio más alto ÷ más bajo">Dispersión</th><th>Cuadrante</th><th style="min-width:120px">Proveedor asignado</th><th class="n">Precio</th><th style="min-width:120px">Mejor precio</th><th style="min-width:120px">Alternativa</th><th style="min-width:130px">Relación</th><th style="min-width:210px">Política de inventario</th><th style="min-width:220px">Quién administra el stock</th><th class="n" title="Cantidad ÷ días que cubre la compulsa">Demanda diaria</th><th class="n">Lead time (días)</th><th class="n" title="d × días de stock de seguridad">Stock de seguridad</th><th class="n" title="(s,Q): d × lead time + SS">Punto de pedido</th><th class="n" title="(R,S): d × (R + lead time) + SS">Nivel máximo</th><th class="n" title="(s,Q): d × días de lote · (R,S): d × R">Cantidad por pedido</th><th class="n">Revisión (días)</th><th style="min-width:320px">Acciones concretas</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${M.rows.indexOf(r)+1}</td><td>${esc(r.it.c)}</td><td>${esc(r.it.d)}</td><td class="small">${esc(SEGN[r.it.s]||r.it.s||'')}</td><td class="n">${fmt(r.l.q)}</td><td class="n">${money(r.sp)}</td><td class="n">${pct(r.cumSh,1)}</td><td class="n">${r.x.n}</td><td class="n">${fmt(r.x.disp,2)}</td><td style="background:${QD[r.q].c};white-space:nowrap"><b>${QD[r.q].n}</b></td><td><b>${esc(r.s.n)}</b>${r.sh>M.cap+1e-9?' <span class="chip err">⚠ tope</span>':''}</td><td class="n">${r.a?money(r.a.price):'—'}</td><td class="small">${esc(r.best.s.n)} ${money(r.best.raw)}</td><td class="small">${r.alt?`${esc(r.alt.s.n)} ${money(r.alt.raw)}`:'<span style="color:var(--bad)">ninguna</span>'}</td><td class="small">${KP[r.q].rel.split(':')[0]}</td><td class="small">${KP[r.q].pol.split(':')[1]||KP[r.q].pol}</td><td class="small">${KP[r.q].adm.split(';')[0]}</td><td class="n">${fmt(r.d,1)}</td><td class="n">${fmt(r.lt,0)}${r.ltSup?' <span class="small muted" title="no cargado: se usa el lead time por defecto">sup.</span>':''}</td><td class="n">${fmt(r.ss)}</td><td class="n">${r.rop!=null?fmt(r.rop):'—'}</td><td class="n">${r.smax!=null?fmt(r.smax):'—'}</td><td class="n">${fmt(r.lot)}</td><td class="n">${r.rev!=null?r.rev:'continua'}</td><td class="small">${r.acts.join('<br>')}</td></tr>`).join('')}</tbody>`;
+  $('krjNoq').innerHTML=M.noq.length?`<div class="alert">${M.noq.length} ítem(s) con cantidad a comprar no tienen cotización válida y no se clasifican: ${M.noq.slice(0,8).map(r=>esc(r.it.d)).join('; ')}${M.noq.length>8?'…':''}. Tratarlos como cuello de botella hasta conseguir cotizaciones.</div>`:'';
+  $('krjSup').innerHTML=M.sup.length?`<table><thead><tr><th>#</th><th>Proveedor</th><th class="n">Ítems</th>${KQ.map(k=>`<th class="n" style="background:${QD[k].c}">${QD[k].n}</th>`).join('')}<th class="n">% del gasto (órdenes)</th><th>Estrategia con el proveedor</th><th>Cómo pedirle</th></tr></thead><tbody>${M.sup.map((o,i)=>`<tr><td>${i+1}</td><td><b>${esc(o.s.n)}</b></td><td class="n">${o.it}</td>${KQ.map(k=>`<td class="n">${o.n[k]?`${o.n[k]} <span class="small muted">${money(o.sp[k])}</span>`:''}</td>`).join('')}<td class="n">${pct(o.sh,1)}${o.sh>M.cap+1e-9?' <span class="chip err">⚠ tope</span>':''}</td><td class="small"><b>${QD[o.top].n}:</b> ${SUPSTR[o.top]}</td><td class="small">${supHow(o)}</td></tr>`).join('')}<tr class="tot"><td></td><td>Total</td><td class="n">${M.rows.length}</td>${KQ.map(k=>`<td class="n">${ag[k].n}</td>`).join('')}<td class="n">100%</td><td></td><td></td></tr></tbody></table>`:'';
+  $('krjSearch').oninput=()=>renderKrj(window.__R);
+  $('btnKrjXls').onclick=()=>downloadKrj(R);
+  // enlace desde la matriz resumida (Riesgo)
+  const rk=$('rkKraljic'); if(rk&&!rk.querySelector('.krjlnk')) rk.insertAdjacentHTML('beforeend',`<div class="row krjlnk" style="margin-top:10px"><button class="btn xl" onclick="st.gl.krjF='ALL';goTab('krj')" title="Abre la pestaña con la estrategia de compra e inventario de cada ítem y proveedor según su cuadrante">📋 Ver la estrategia de compra e inventario por ítem y proveedor →</button><span class="small muted">Tabla ítem por ítem con cuadrante, proveedor, política de stock, punto de pedido y acciones; exportable a Excel.</span></div>`);
+}
+async function downloadKrj(R){
+  const msg=$('krjDl'); if(typeof XLSX==='undefined'){ msg.innerHTML='<span style="color:var(--bad)">No cargó la librería de Excel (sin conexión a cdnjs).</span>'; return; }
+  const M=krjModel(R), wb=XLSX.utils.book_new(), r2=x=>Math.round(x*100)/100, P=M.P;
+  const head=[['Estrategia de compra e inventario por ítem (matriz de Kraljic)'],['Pedido',pedCode()],['Alcance',`${st.co} · ${st.seg==='ALL'?'todos los rubros':(SEGN[st.seg]||st.seg)}`],['Tope por proveedor',`${capTxt(M.cap)}%`],['Días que cubre la compulsa',M.N],['Generado',fdt(Date.now())],[]];
+  XLSX.utils.book_append_sheet(wb,aoaSheet([...head,['#','Código','Insumo','Rubro','Cantidad','Gasto (mejor precio)','% acumulado','Cotizaciones','Dispersión','Cuadrante','Proveedor asignado','Precio asignado','Mejor precio (proveedor)','Mejor precio','Alternativa','Precio alternativa','Relación con el proveedor','Forma de comprar','Política de inventario','Quién administra el stock','Tipo de pedido','Demanda diaria','Lead time (días)','Lead time supuesto','Stock de seguridad','Punto de pedido','Nivel máximo','Cantidad por pedido','Revisión (días)','Acciones'],
+    ...M.rows.map((r,i)=>[i+1,r.it.c,r.it.d,SEGN[r.it.s]||r.it.s||'',r.l.q,r2(r.sp),Math.round(r.cumSh*1000)/10,r.x.n,r2(r.x.disp),QD[r.q].n,r.s.n,r.a?r2(r.a.price):'',r.best.s.n,r2(r.best.raw),r.alt?r.alt.s.n:'',r.alt?r2(r.alt.raw):'',KP[r.q].rel,KP[r.q].mod,KP[r.q].pol,KP[r.q].adm,KP[r.q].ped,r2(r.d),r.lt,r.ltSup?'sí':'',r.ss,r.rop??'',r.smax??'',r.lot,r.rev??'continua',r.acts.map(a=>a.replace(/<[^>]+>/g,'')).join(' | ')])],
+    [5,10,46,14,9,14,10,9,9,16,24,12,24,12,24,12,40,50,40,40,36,10,9,9,10,10,10,10,10,90]),'Por ítem');
+  XLSX.utils.book_append_sheet(wb,aoaSheet([...head,['Proveedor','Ítems',...KQ.map(k=>QD[k].n+' (ítems)'),...KQ.map(k=>QD[k].n+' (gasto)'),'% del gasto','Cuadrante que manda','Estrategia','Cómo pedirle'],...M.sup.map(o=>[o.s.n,o.it,...KQ.map(k=>o.n[k]),...KQ.map(k=>r2(o.sp[k])),Math.round(o.sh*1000)/10,QD[o.top].n,SUPSTR[o.top],supHow(o)])],[28,8,10,10,10,10,14,14,14,14,10,16,70,60]),'Por proveedor');
+  XLSX.utils.book_append_sheet(wb,aoaSheet([['Cuadrante','Criterio','Objetivo','Relación con el proveedor','Forma de comprar','Política de inventario','Quién administra el stock','Tipo de pedido','Stock de seguridad','Indicadores','Acciones'],...KQ.map(k=>[QD[k].n,QD[k].t,KP[k].obj,KP[k].rel,KP[k].mod,KP[k].pol,KP[k].adm,KP[k].ped,KP[k].ss,KP[k].kpi,KP[k].act])],[16,24,40,50,60,40,50,40,40,50,50]),'Reglas por cuadrante');
+  XLSX.utils.book_append_sheet(wb,aoaSheet([['Cuadrante','Stock de seguridad (días)','Lote (días)','Revisión (días)'],...KQ.map(k=>[QD[k].n,P.ss[k],P.lot[k]??'',P.rev[k]??'']),[],['Demanda diaria = cantidad ÷ días que cubre la compulsa',M.N],['Impacto alto = ítems que suman el primer 80% del gasto (a mejor precio)'],['Riesgo alto = 1 cotización válida, o 2 con precio máx/mín > 1,5'],['(s,Q): punto de pedido = d × lead time + SS; lote = d × días de lote'],['(R,S): nivel máximo = d × (R + lead time) + SS; pedido = S − stock disponible (típico d × R)']],[60,20,12,14]),'Parámetros');
+  msg.innerHTML=esc(await saveFile(`Estrategia_Kraljic_${pedCode()}_${st.co}.xlsx`,XLSX.write(wb,{type:'array',bookType:'xlsx'})));
+}
+{ const __r3=render; render=function(){ __r3(); try{ renderKrj(window.__R); }catch(e){ console.error(e); } }; }
+
+/* ---------- Qué trae la API y para qué se usa (Económico-financiero) ---------- */
+function renderMacroUse(R){
+  const el=$('macroUse'); if(!el||!R) return; const tea=R.tea, id=Math.pow(1+tea,1/365)-1, tem=Math.pow(1+tea,1/12)-1, inf=Number(M.inflM.v)/100, rem=Number(M.rem.v)/100;
+  const d30=1-Math.pow(1+id,-30), d3=1-pvFactor([30,60,90],tea), rr=(1+tea)/(1+rem)-1, v30=M.tcVar30.v;
+  const rows=[
+   ['TAMAR privados (TEA)'+(st.rate==='badlar'?' · se usa BADLAR':st.rate==='manual'?' · se usa la tasa manual':''),`${pct(tea,2)} TEA`,'Es la <b>tasa de descuento</b> de todo el valor actual: VA de cada cuota según el plazo de pago, costo del stock inmovilizado, costo del anticipo y del IVA pagado antes de recuperarlo. Define el <b>pilar Financiero</b>, el costo en valor actual de cada escenario y el <b>mix óptimo</b>.',`Cuánto vale el plazo: pagar a 30 días equivale a ${pct(d30,2)} de descuento y a 30-60-90 a ${pct(d3,2)}. Un proveedor que ofrece contado tiene que dar <b>al menos ese descuento</b>; si da menos, conviene el plazo. Sirve para pedir plazo o descuento por pronto pago.`],
+   ['Inflación mensual (IPC, INDEC vía BCRA)',`${fmt(M.inflM.v,1)}%`,'Entra en el <b>pilar Económico</b> como riesgo de reprecio: si la oferta vale menos de 30 días, se suma inflación × (30 − validez) ÷ 30 al costo. Y define la <b>tasa real mensual</b> (TAMAR mensual vs. inflación).',`Tasa real mensual ${pct((1+tem)/(1+inf)-1,2)}: ${((1+tem)/(1+inf)-1)<0?'negativa → estirar plazos y adelantar compras con precio fijo':'positiva → el plazo tiene valor real; el contado solo con descuento suficiente'}. Pedir validez de oferta ≥ 30 días.`],
+   ['Inflación esperada 12 meses (REM del BCRA)',`${fmt(M.rem.v,1)}%`,'Tasa real ex-ante (Fisher) para el valor actual en <b>términos reales</b> (opción del valor actual de la canasta) y para comparar contratos a precio fijo contra precios que se ajustan.',`Tasa real esperada ${pct(rr,2)} anual. Para un contrato a precio fijo de 3–6 meses, el ajuste que acepte el comprador no debería superar el REM del período (≈ ${pct(Math.pow(1+rem,0.25)-1,1)} trimestral).`],
+   ['Dólar mayorista (A3500) y su variación a 30 días',`$ ${fmt(M.tcMay.v,0)} · ${v30==null?'—':fmt(v30,1)+'%'} en 30 días`,'No cambia el costo mínimo directamente. Se usa como <b>alerta</b> cuando el dólar sube más que la inflación mensual: riesgo de reprecio de insumos con componente importado.',`${v30!=null&&v30>Number(M.inflM.v)?'<b style="color:var(--bad)">Alerta activa</b>: pedir precio fijo o validez extendida en EPP, maquinaria y repuestos.':'Sin alerta hoy: el dólar no sube más que la inflación.'}`]];
+  el.innerHTML=`<details open><summary class="small"><b>Qué trae la API y para qué se usa cada dato</b> · solo lo mínimo y necesario para el costo mínimo y la renegociación</summary>
+   <div class="tbl-wrap" style="max-height:none;margin-top:6px"><table><thead><tr><th style="min-width:180px">Variable (se actualiza sola)</th><th>Valor</th><th style="min-width:300px">Dónde entra en el costo mínimo</th><th style="min-width:300px">Qué decide en la renegociación</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${r[0]}</b></td><td class="n" style="white-space:nowrap">${r[1]}</td><td class="small">${r[2]}</td><td class="small">${r[3]}</td></tr>`).join('')}</tbody></table></div>
+   <p class="small" style="margin:6px 0 0"><b>Lo que la API no trae, a propósito:</b> riesgo país, CER, brecha cambiaria, dólar minorista e inflación interanual. Ninguno entra en el cálculo del valor actual, del pilar financiero ni del mix óptimo: la TAMAR ya incorpora el costo del dinero en pesos, el IPC mensual mide el reprecio de corto plazo y el REM la inflación esperada. BADLAR se consulta solo si se la elige como tasa de descuento. De las mismas series se toma también su evolución reciente (TAMAR y dólar a 30 días, IPC de los 3 meses anteriores) para el <b>riesgo de precio</b> (paso 4, sección E). El IPIM y la paritaria, que no tienen una API oficial al día, se cargan a mano allí.</p>
+   <p class="small muted" style="margin:4px 0 0">El resto del costo mínimo sale de las propuestas, no de la API: precio, plazo de pago, anticipo, validez de oferta, lead time y flete de cada proveedor (pestaña 2 · Datos y supuestos).</p></details>`; }
+{ const __r4=render; render=function(){ __r4(); try{ renderMacroUse(window.__R); }catch(e){ console.error(e); } }; }
+
+/* ---------- Presión de precios: movimientos macro que justifican subas (guardia alta) o descuentos (argumentos) ----------
+   Usa la historia de las mismas 4 series que ya se consultan (TAMAR, IPC, REM, dólar mayorista) y, opcionales,
+   dos índices que se cargan a mano: IPIM mensual (INDEC) y paritaria del sector. */
+function macN(k){ const x=M[k]; return x&&x.v!=null&&isFinite(Number(x.v))?Number(x.v):null; }
+function macroSignals(R){
+  const G=st.gl.mac=st.gl.mac||{}, ipc=macN('inflM'), prev=macN('inflPrev'), tc=macN('tcVar30'), dT=macN('tamarVar30'), rem=macN('rem'), ipim=num(G.ipim), par=num(G.par);
+  const S=[], add=(dir,k,t,ev,acc,rub)=>S.push({dir,k,t,ev,acc,rub});
+  const ipcA=ipc!=null?(Math.pow(1+ipc/100,12)-1)*100:null;
+  // 1 dólar vs. inflación
+  if(tc!=null&&ipc!=null){ if(tc>ipc+0.5) add('up','tc','El dólar mayorista sube más que la inflación',`+${fmt(tc,1)}% en 30 días vs. IPC ${fmt(ipc,1)}% mensual.`,'Esperar pedidos de aumento en insumos con componente importado. Cerrar ahora precio fijo o validez extendida; pedir que el aumento se limite a la parte importada del costo, no al precio total.',['EPP','M']);
+    else if(tc<ipc-0.5) add('down','tc','El dólar sube menos que la inflación (o baja)',`${tc>=0?'+':''}${fmt(tc,1)}% en 30 días vs. IPC ${fmt(ipc,1)}% mensual.`,`No hay justificación cambiaria para aumentos. En insumos importados, pedir mantener el precio o un descuento: el costo en pesos del componente importado subió menos que la inflación.`,['EPP','M']); }
+  // 2 tendencia de la inflación
+  if(ipc!=null&&prev!=null){ if(ipc>prev+0.3) add('up','ipc','La inflación mensual se acelera',`IPC ${fmt(ipc,1)}% vs. ${fmt(prev,1)}% promedio de los 3 meses anteriores.`,'Bloquear precios ahora: contratos a precio fijo por 3–6 meses en los ítems de mayor gasto; pedir validez de oferta ≥ 30 días.',['L','EPP','M']);
+    else if(ipc<prev-0.3) add('down','ipc','La inflación mensual se desacelera',`IPC ${fmt(ipc,1)}% vs. ${fmt(prev,1)}% promedio de los 3 meses anteriores.`,`Rechazar aumentos por encima del ${fmt(ipc,1)}% mensual. En contratos con ajuste, pedir que se ajuste por el último IPC (no por el promedio pasado) o con tope.`,['L','EPP','M']); }
+  // 3 expectativas (REM) vs. ritmo actual
+  if(rem!=null&&ipcA!=null){ if(rem<ipcA-3) add('down','rem','El mercado espera menos inflación que la actual',`REM 12 meses ${fmt(rem,1)}% vs. ritmo actual ${fmt(ipcA,1)}% anualizado.`,`Argumento para no aceptar listas que trasladan la inflación pasada: proponer contratos con ajuste tope REM (≈ ${fmt((Math.pow(1+rem/100,1/12)-1)*100,1)}% mensual).`,['L','EPP','M']);
+    else if(rem>ipcA+3) add('up','rem','El mercado espera más inflación que la actual',`REM 12 meses ${fmt(rem,1)}% vs. ritmo actual ${fmt(ipcA,1)}% anualizado.`,'Conviene fijar precios ahora y por más tiempo: el precio fijo de hoy vale más que un ajuste mensual.',['L','EPP','M']); }
+  // 4 tasa (costo del plazo para el proveedor)
+  if(dT!=null){ if(dT>2) add('up','tamar','Sube la tasa: el plazo de pago le cuesta más al proveedor',`TAMAR TEA +${fmt(dT,1)} puntos en 30 días.`,'Esperar pedidos de acortar plazos o de recargo por plazo. Defender el plazo actual: para EcoClean también vale más. Si piden contado, exigir un descuento al menos igual a la tasa del período.',['L','EPP','M']);
+    else if(dT<-2) add('down','tamar','Baja la tasa: financiar el plazo le cuesta menos al proveedor',`TAMAR TEA ${fmt(dT,1)} puntos en 30 días.`,'Pedir más plazo de pago sin recargo, o el mismo plazo con menor precio. Los recargos por pago diferido deberían bajar.',['L','EPP','M']); }
+  // 5 manuales: IPIM y paritaria
+  if(ipim!=null&&ipc!=null){ if(ipim>ipc+0.3) add('up','ipim','Los precios mayoristas suben más que la inflación',`IPIM ${fmt(ipim,1)}% vs. IPC ${fmt(ipc,1)}% (cargado a mano${G.ipimF?', '+esc(G.ipimF):''}).`,'Esperar pedidos de aumento en químicos, papel y plásticos (limpieza). Aceptar como máximo el IPIM del mes y solo contra lista detallada.',['L']);
+    else if(ipim<ipc-0.3) add('down','ipim','Los precios mayoristas suben menos que la inflación',`IPIM ${fmt(ipim,1)}% vs. IPC ${fmt(ipc,1)}% (cargado a mano${G.ipimF?', '+esc(G.ipimF):''}).`,`Un aumento mayor al ${fmt(ipim,1)}% no está justificado por costos mayoristas. Pedir mantener precios en limpieza.`,['L']); }
+  if(par!=null&&ipc!=null&&par>ipc+0.5) add('up','par','La paritaria del sector supera la inflación',`Paritaria ${fmt(par,1)}% mensual vs. IPC ${fmt(ipc,1)}% (cargado a mano).`,'Esperar traslado de costo laboral en proveedores con mucha mano de obra (servicios, fabricación local). Pedir que se justifique con la incidencia real del salario en el costo.',['L','EPP','M']);
+  return S; }
+/* aumento máximo justificable por rubro (referencia para la negociación) */
+function maxJust(rub){ const G=st.gl.mac||{}, ipc=macN('inflM'), tc=macN('tcVar30'), ipim=num(G.ipim), w=clamp(num(G.wImp)??50,0,100)/100;
+  if(ipc==null) return null;
+  if(rub==='L') return {v:ipim!=null?ipim:ipc,f:ipim!=null?'IPIM del mes (cargado a mano)':'IPC del mes (cargar el IPIM para afinar)'};
+  return {v:tc!=null?(1-w)*ipc+w*Math.max(tc,0):ipc,f:tc!=null?`${fmt((1-w)*100,0)}% IPC + ${fmt(w*100,0)}% suba del dólar 30 días (componente importado, supuesto editable)`:'IPC del mes'}; }
+function renderPrice(R){
+  const host=$('rkPrice'), host2=$('negMacro'); if(!R||(!host&&!host2)) return;
+  const G=st.gl.mac=st.gl.mac||{}, S=macroSignals(R), up=S.filter(s=>s.dir==='up'), dn=S.filter(s=>s.dir==='down');
+  const RC=ocRecModel(R), rubT={}, rubS={}; RC.lines.forEach(l=>{ const r=l.it.s||'L'; rubT[r]=(rubT[r]||0)+l.tot; (rubS[r]=rubS[r]||new Map()).set(l.s,((rubS[r]||new Map()).get(l.s)||0)+l.tot); });
+  const T=RC.T||0, rubTxt=rs=>rs.filter(r=>rubT[r]).map(r=>`${SEGN[r]||r} (${pct(T?rubT[r]/T:0,0)} del gasto)`).join(', ')||'—';
+  const supTxt=rs=>{ const m=new Map(); rs.forEach(r=>rubS[r]&&rubS[r].forEach((v,s)=>m.set(s,(m.get(s)||0)+v))); return [...m.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5).map(([s,v])=>`${esc(s.n)} ${money(v)}`).join(' · ')||'—'; };
+  const card=s=>`<div style="border-left:4px solid ${s.dir==='up'?'#d92d20':'#1a7f37'};background:${s.dir==='up'?'#fef3f2':'#ecfdf3'};border-radius:8px;padding:8px 12px;margin:6px 0"><b>${s.dir==='up'?'▲ Guardia alta':'▼ Argumento para pedir descuento'} · ${s.t}</b><div class="small">${s.ev}</div><div class="small" style="margin-top:3px"><b>Qué hacer:</b> ${s.acc}</div><div class="small muted" style="margin-top:3px">Afecta: ${rubTxt(s.rub)} · principales proveedores: ${supTxt(s.rub)}</div></div>`;
+  const mj=['L','EPP','M'].filter(r=>rubT[r]).map(r=>{ const x=maxJust(r); return `<tr><td>${SEGN[r]||r}</td><td class="n">${money(rubT[r])}</td><td class="n"><b>${x?fmt(x.v,1)+'%':'—'}</b></td><td class="small">${x?x.f:'sin IPC'}</td><td class="n">${x?money(rubT[r]*x.v/100):'—'}</td></tr>`; }).join('');
+  const html=`<div class="grid g6" style="margin:6px 0 10px">${kpi('Señales para arriba',up.length,'guardia alta')}${kpi('Señales para abajo',dn.length,'argumentos de descuento')}${kpi('Inflación del mes',macN('inflM')==null?'—':fmt(macN('inflM'),1)+'%',macN('inflPrev')!=null?`prom. 3 meses previos ${fmt(macN('inflPrev'),1)}%`:'sin historia (API)')}${kpi('Dólar 30 días',macN('tcVar30')==null?'—':fmt(macN('tcVar30'),1)+'%','mayorista A3500')}${kpi('TAMAR 30 días',macN('tamarVar30')==null?'—':(macN('tamarVar30')>=0?'+':'')+fmt(macN('tamarVar30'),1)+' pp','cambio de la TEA')}${kpi('REM 12 meses',macN('rem')==null?'—':fmt(macN('rem'),1)+'%','inflación esperada')}</div>
+   ${S.length?up.map(card).join('')+dn.map(card).join(''):'<div class="alert good">Sin movimientos fuertes: ninguna variable se movió lo suficiente como para justificar aumentos ni para pedir descuentos por razones macro.</div>'}
+   <h3 style="margin:12px 0 4px;font-size:14px">Aumento máximo justificable este mes, por rubro</h3>
+   <p class="small" style="margin:0 0 6px">Referencia para la ronda: un pedido de aumento por encima de este porcentaje no se explica por la evolución de los costos. Se calcula sobre el gasto de las órdenes recomendadas.</p>
+   <div class="tbl-wrap" style="max-height:none"><table><thead><tr><th>Rubro</th><th class="n">Gasto (órdenes)</th><th class="n">Aumento máximo</th><th>Base</th><th class="n">Impacto en $</th></tr></thead><tbody>${mj}</tbody></table></div>`;
+  if(host) host.innerHTML=html+`<details style="margin-top:8px"><summary class="small"><b>Índices que se cargan a mano (opcionales)</b> · no hay una API oficial que los entregue al día</summary>
+   <div class="row small" style="margin-top:6px;gap:12px">
+    <label title="Variación mensual del Índice de Precios Internos al por Mayor (INDEC, se publica a mediados de mes)">IPIM mensual % <input class="in" type="number" step="0.1" style="width:80px" data-mac="ipim" value="${G.ipim??''}"></label>
+    <label title="Mes al que corresponde el IPIM cargado">mes <input class="in t" style="width:90px" data-mac="ipimF" value="${esc(G.ipimF||'')}" placeholder="oct-2026"></label>
+    <label title="Aumento mensual acordado en la paritaria del sector de los proveedores (por ejemplo, químicos o comercio)">Paritaria mensual % <input class="in" type="number" step="0.1" style="width:80px" data-mac="par" value="${G.par??''}"></label>
+    <label title="Peso del componente importado en el costo de EPP y mantenimiento/máquinas (supuesto)">Componente importado EPP y máquinas % <input class="in" type="number" step="5" style="width:70px" data-mac="wImp" value="${G.wImp??50}"></label></div>
+   <p class="small muted" style="margin:4px 0 0">El IPIM es el mejor indicador del costo de químicos, papel y plásticos; el INDEC lo publica a mediados de cada mes. La paritaria pesa en proveedores con mucha mano de obra.</p></details>`;
+  if(host2) host2.innerHTML=html+`<p class="small muted" style="margin:6px 0 0">Los índices a mano y el peso del componente importado se cargan en Riesgo y dependencia (paso 4).</p>`;
+  document.querySelectorAll('[data-mac]').forEach(el=>el.onchange=()=>{ const k=el.dataset.mac; G[k]=k==='ipimF'?el.value.trim():num(el.value); save(); render(); }); }
+{ const __r5=render; render=function(){ __r5(); try{ renderPrice(window.__R); }catch(e){ console.error(e); } }; }
 
 if(!document.querySelector('#nav button[data-tab="'+st.tab+'"]')) st.tab='con';
 setTab(st.tab||'con');
